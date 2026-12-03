@@ -10,6 +10,7 @@ Usage
   node scripts/hook-ai.mjs session plan <source> [--scope-file <file>]
   node scripts/hook-ai.mjs session start <source> --request-file <file> [--storage <directory>] [--scope-file <file>] [--plan-id <id>]
   node scripts/hook-ai.mjs session list [--storage <directory>]
+  node scripts/hook-ai.mjs session prune [--storage <directory>] [--older-than-days <days>] [--keep-latest <count>] [--dry-run] [--include-unreviewed]
   node scripts/hook-ai.mjs session status <session-directory>
   node scripts/hook-ai.mjs session stop <session-directory>
   node scripts/hook-ai.mjs session restore <session-directory>
@@ -104,6 +105,34 @@ async function execute(command,args) {
       const options=readOptions(args,['--storage']);
       const {listSessions}=await import('../src/operator-session.mjs');
       return {sessions:await listSessions(options['--storage'])};
+    }
+    case 'prune': {
+      const options={};
+      for(let index=0;index<args.length;index++) {
+        const name=args[index];
+        if(name==='--dry-run' || name==='--include-unreviewed') {
+          if(Object.hasOwn(options,name)) usageError('Duplicate option '+JSON.stringify(name));
+          options[name]=true;
+          continue;
+        }
+        if(['--storage','--older-than-days','--keep-latest'].includes(name)) {
+          const value=args[++index];
+          if(Object.hasOwn(options,name) || !value || value.startsWith('--')) usageError('Invalid option '+JSON.stringify(name));
+          options[name]=value;
+          continue;
+        }
+        usageError('Invalid option '+JSON.stringify(name));
+      }
+      const olderThanDays=options['--older-than-days']!==undefined?Number(options['--older-than-days']):0;
+      const keepLatest=options['--keep-latest']!==undefined?Number(options['--keep-latest']):0;
+      const {pruneSessions}=await import('../src/session-prune.mjs');
+      return pruneSessions({
+        storage:options['--storage'],
+        olderThanDays,
+        keepLatest,
+        dryRun:Boolean(options['--dry-run']),
+        includeUnreviewed:Boolean(options['--include-unreviewed'])
+      });
     }
     case 'status':
     case 'stop':

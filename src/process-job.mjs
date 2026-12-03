@@ -4,6 +4,7 @@ import {execFileSync,spawn} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {projectStorage} from './storage.mjs';
+import {compileCachedHelper} from './native-cache.mjs';
 
 const leaseFile='producer-job.json';
 const binaryFile='producer-job.exe';
@@ -60,31 +61,9 @@ export function assertManagedProducerStopped(directory) {
 }
 
 function compileSupervisor(directory) {
-  const compiler=path.join(process.env.SystemRoot,'Microsoft.NET','Framework64','v4.0.30319','csc.exe');
   const source=fileURLToPath(new URL('./process-job/ProcessJob.cs',import.meta.url));
-  const staging=path.join(directory,'producer-supervisor-'+randomUUID()+'.exe');
   const binary=path.join(directory,binaryFile);
-  // Framework csc also creates temporary files alongside its output. Use the
-  // manager's protected project metadata rather than the nested session path.
-  fs.mkdirSync(projectStorage,{recursive:true});
-  const build=fs.mkdtempSync(path.join(fs.realpathSync.native(projectStorage),'.job-'));
-  const compiled=path.join(build,'job.exe');
-  let copied=false;
-  try {
-    execFileSync(compiler,['/nologo','/target:exe','/optimize+','/out:'+compiled,source],{
-      windowsHide:true,stdio:['ignore','pipe','pipe'],timeout:30000
-    });
-    fs.copyFileSync(compiled,staging,fs.constants.COPYFILE_EXCL);
-    copied=true;
-    const handle=fs.openSync(staging,'r+');
-    try { fs.fsyncSync(handle); } finally { fs.closeSync(handle); }
-    fs.renameSync(staging,binary);
-  } finally {
-    if(copied) fs.rmSync(staging,{force:true});
-    fs.rmSync(compiled,{force:true});
-    fs.rmdirSync(build);
-  }
-  return binary;
+  return compileCachedHelper({name:'process-job',sourcePath:source,outputPath:binary,optimize:true}).binary;
 }
 
 function resolveExecutable(executable,cwd) {

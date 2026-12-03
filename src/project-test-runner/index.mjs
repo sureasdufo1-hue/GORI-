@@ -4,6 +4,7 @@ import {spawn,execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {createHash,randomUUID} from 'node:crypto';
 import {dataRoot} from '../storage.mjs';
+import {compileCachedHelper} from '../native-cache.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const nativeSource=fileURLToPath(new URL('./ProjectTestRunner.cs',import.meta.url));
@@ -42,9 +43,8 @@ export async function runProjectTestContainer({runDirectory,workspace,scratch,te
         !inside(workspace,testPath)||!/\.(?:mjs|cjs|js)$/i.test(testPath)) throw new Error('Test container paths outside owned scope');
     tree(workspace);tree(scratch);
     fs.writeFileSync(path.join(runDirectory,'container-prepared'),'',{flag:'wx',flush:true});
-    const compiler=path.join(process.env.SystemRoot,'Microsoft.NET','Framework64','v4.0.30319','csc.exe');
     binary=path.join(runDirectory,'project-test-runner.exe');
-    execFileSync(compiler,['/nologo','/target:exe','/optimize+','/out:'+binary,nativeSource],{windowsHide:true,stdio:'pipe',timeout:30000});
+    compileCachedHelper({name:'project-test-runner',sourcePath:nativeSource,outputPath:binary,optimize:true});
     const name='hookai-test-'+randomUUID(),sid=native(binary,['sid',name]);
     if(!/^S-1-15-2-(?:\d+-){6}\d+$/.test(sid)) throw new Error('Invalid container SID proof');
     const runtime=path.join(runDirectory,'runtime');fs.mkdirSync(runtime);

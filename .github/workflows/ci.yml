@@ -1,0 +1,34 @@
+name: Windows CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check runtime versions
+        shell: pwsh
+        run: |
+          node --version
+          git --version
+
+      - name: Run regression test suite (serial)
+        shell: pwsh
+        run: node --test --test-concurrency=1 test/*.test.mjs
+
+      - name: Verify release ZIP build
+        shell: pwsh
+        run: node scripts/build-release.mjs

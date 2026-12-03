@@ -6,6 +6,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {dataRoot} from './storage.mjs';
 import {isolateWindowsSession} from './windows-isolation.mjs';
+import {compileCachedHelper} from './native-cache.mjs';
 
 const commonRights=0x000d0110; // DELETE, WRITE_DAC, WRITE_OWNER, attributes and extended attributes.
 const addOrWrite=0x6, deleteChild=0x40;
@@ -144,11 +145,7 @@ function executeTokenProbes(entries,accounts) {
     const control=path.join(workspace,'permission-control.txt');
     fs.writeFileSync(control,'permission control');
     const binary=path.join(folder,'permission-probe.exe');
-    const compiler=path.join(process.env.SystemRoot,'Microsoft.NET','Framework64','v4.0.30319','csc.exe');
-    execFileSync(compiler,['/nologo','/target:exe','/out:'+binary,helper('PermissionProbe.cs')],{
-      windowsHide:true,stdio:'pipe',timeout:30000
-    });
-    const digest=hash(fs.readFileSync(binary));
+    const {sha256:digest}=compileCachedHelper({name:'permission-probe',sourcePath:helper('PermissionProbe.cs'),outputPath:binary,optimize:false});
     execFileSync(path.join(process.env.SystemRoot,'System32','icacls.exe'),[binary,'/grant',
       '*'+accounts.offline+':(RX)','*'+accounts.online+':(RX)'],{windowsHide:true,stdio:'pipe',timeout:10000});
     const cli=process.env.CODEX_SANDBOX_BIN||'codex';

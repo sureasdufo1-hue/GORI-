@@ -16,6 +16,7 @@ import {checkSession,currentSessionChecks,testSession} from './review.mjs';
 import {reviewConflict,resolveConflict} from './apply.mjs';
 import {defaultSavedProjectStorage,listProjects,saveProject,removeProject} from './saved-projects.mjs';
 import {getStorageReport} from './storage-report.mjs';
+import {pruneSessions} from './session-prune.mjs';
 
 const ID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const APPROVAL=/^(?:[a-f0-9]{64}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/;
@@ -30,6 +31,10 @@ const staticFiles=new Map([
   ['/styles.css',['styles.css','text/css; charset=utf-8']],
   ['/dashboard.mjs',['dashboard.mjs','text/javascript; charset=utf-8']],
   ['/workflow.mjs',['workflow.mjs','text/javascript; charset=utf-8']],
+  ['/labels.mjs',['labels.mjs','text/javascript; charset=utf-8']],
+  ['/api.mjs',['api.mjs','text/javascript; charset=utf-8']],
+  ['/audit-view.mjs',['audit-view.mjs','text/javascript; charset=utf-8']],
+  ['/checks-view.mjs',['checks-view.mjs','text/javascript; charset=utf-8']],
   ['/gori-icon.png',['gori-icon.png','image/png']],
   ...['idle','working','approval','review','recovery','applied'].map(pose=>{
     const file='mascot/'+pose+'.png';
@@ -345,6 +350,20 @@ export async function listenDashboard({port=0,storage=defaultStorage,savedProjec
         if(route==='/api/project/plan') {
           fields(body,['source','scope'],['source']);schema(text(body.source),'Expected a project source path');
           send(200,previewScope(body.source,scoped(body)));return;
+        }
+        if(route==='/api/storage/prune') {
+          fields(body,['olderThanDays','keepLatest','dryRun','includeUnreviewed'],[]);
+          if(body.olderThanDays!==undefined) schema(typeof body.olderThanDays==='number' && Number.isFinite(body.olderThanDays) && body.olderThanDays>=0 && body.olderThanDays<=36500,'Invalid olderThanDays');
+          if(body.keepLatest!==undefined) schema(Number.isInteger(body.keepLatest) && body.keepLatest>=0 && body.keepLatest<=10000,'Invalid keepLatest');
+          if(body.dryRun!==undefined) schema(typeof body.dryRun==='boolean','Invalid dryRun');
+          if(body.includeUnreviewed!==undefined) schema(typeof body.includeUnreviewed==='boolean','Invalid includeUnreviewed');
+          send(200,pruneSessions({
+            storage,
+            olderThanDays:body.olderThanDays??0,
+            keepLatest:body.keepLatest??0,
+            dryRun:body.dryRun??false,
+            includeUnreviewed:body.includeUnreviewed??false
+          }));return;
         }
         if(route==='/api/sessions') { send(202,await create(body));return; }
         const match=/^\/api\/sessions\/([^/]+)\/([^/]+)$/.exec(route);

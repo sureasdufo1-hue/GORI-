@@ -1,6 +1,14 @@
 import {attentionFor, fileKindLabel, nextStep, reviewSections} from './workflow.mjs';
+import {
+  actionButton, actionLabel, activeStates, badge, byId, checkStatusFor,
+  dateFormat, decisionLabel, diffView, fileList, fileSummary, formatBytes,
+  formatDate, messageOf, node, notice, operationLabel, projectName,
+  projectStatusFor, put, resultLine, scopeLabel, statusFor
+} from './labels.mjs';
+import {createApiClient, sessionEndpoint} from './api.mjs';
+import {renderLedgerView} from './audit-view.mjs';
+import {checkIdentity, failedChecks, renderChecksView} from './checks-view.mjs';
 
-const byId = id => document.getElementById(id);
 const view = {
   connection: byId('connection-status'), list: byId('session-list'), start: byId('start-panel'),
   form: byId('start-form'), source: byId('source'), request: byId('request'),
@@ -9,63 +17,6 @@ const view = {
   dialog: byId('action-dialog')
 };
 
-const statusLabel = {
-  ready: ['준비됨', 'neutral'], running: ['실행 중', 'active'],
-  'awaiting-approval': ['승인 대기', 'warning'], completed: ['실행 완료', 'success'],
-  stopped: ['중지됨', 'neutral'], restored: ['복구 완료', 'success'],
-  interrupted: ['실행 중단', 'warning'], 'recovery-pending': ['복구 필요', 'warning'],
-  recovery_failed: ['복구 실패', 'error'], failed: ['실행 실패', 'error'],
-  blocked: ['차단됨', 'error'], unavailable: ['조회 불가', 'error'],
-  'checkpoint-invalid': ['체크포인트 오류', 'error']
-};
-const operationLabel = {read: '읽기', write: '쓰기', delete: '삭제', rename: '이름 변경'};
-const eventLabel = {
-  'session.started': '시작 체크포인트',
-  'action.requested': '요청 접수', 'action.allowed': '정책 허용', 'action.denied': '정책 차단',
-  'action.approval_required': '승인 요청', 'action.approval_decided': '승인 응답',
-  'action.executed': '실행 확인', 'action.failed': '실행 실패',
-  'session.checked': '변경 검사',
-  'recovery.started': '작업 사본 복구 시작', 'recovery.verified': '작업 사본 복구 검증'
-};
-const decisionLabel = {
-  pending: '승인 대기', approved: '승인됨', denied: '거절됨', cancelled: '취소됨',
-  stale: '상태 변경', expired: '만료됨', consumed: '적용 중', executed: '실행 완료', failed: '실행 실패'
-};
-const omittedLabel = {
-  sensitive: '민감 정보가 포함되어 diff를 숨겼습니다.', binary: '바이너리 파일입니다.',
-  'size-limit': '파일 크기가 diff 표시 한도를 초과했습니다.', 'unsupported file type': '이 파일 형식은 복원할 수 없습니다.'
-};
-const scopeLabel = {editable: '수정 가능', protected: '보호', excluded: '제외'};
-const checkStatusLabel = {
-  passed: ['문법 검사 통과', 'success'], failed: ['문법 검사 실패', 'error'],
-  'not-run': ['문법 검사 미실행', 'neutral'], unavailable: ['문법 검사 확인 불가', 'warning']
-};
-const projectStatusLabel = {
-  passed: ['프로젝트 테스트 통과', 'success'], failed: ['프로젝트 테스트 실패', 'error'],
-  'not-run': ['프로젝트 테스트 미실행', 'neutral'], unavailable: ['프로젝트 테스트 확인 불가', 'warning']
-};
-const checkKindLabel = {'json-syntax': 'JSON 문법', 'javascript-syntax': 'JavaScript 문법'};
-const checkReasonLabel = {
-  'syntax-error': '문법 오류가 있습니다.', 'invalid-utf8': 'UTF-8 텍스트로 읽을 수 없습니다.',
-  'size-limit': '파일이 검사 크기 한도를 초과했습니다.', 'invalid-snapshot-content': '파일 상태를 확인할 수 없습니다.',
-  'invalid-package-config': 'JavaScript 문법 형식을 결정할 package.json을 읽을 수 없습니다.',
-  'checker-start-failed': '검사 도구를 시작하지 못했습니다.', 'checker-timeout': '검사 시간이 초과됐습니다.',
-  'checker-input-failed': '검사 도구에 파일을 전달하지 못했습니다.',
-  'checker-exit-unconfirmed': '검사 도구의 종료 결과를 확인하지 못했습니다.', 'check-limit': '이번 검사의 실행 한도에 도달했습니다.',
-  'workspace-unverified': '작업 사본을 확인할 수 없습니다. 복구 상태와 감사 기록을 확인하세요.'
-};
-const actionLabel = {
-  approve: '승인', deny: '거절', stop: '세션 중지', restore: '작업 사본을 세션 시작으로 복구',
-  check: '문법 검사', test: '프로젝트 테스트',
-  review: '최종 diff 검토', commit: '세션에 변경 확정', apply: '원본에 반영',
-  'commit-preview': '확정한 변경 보기', 'recover-apply': '중단된 원본 반영 복구',
-  'review-conflict': '충돌 검토', 'resolve-conflict': '충돌 해결'
-};
-const activeStates = new Set(['running', 'awaiting-approval']);
-const timeFormat = new Intl.DateTimeFormat('ko-KR', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
-const dateFormat = new Intl.DateTimeFormat('ko-KR', {
-  month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-});
 const state = {
   token: null, connected: false, sessions: [], selected: null, detail: null, startingView: false, filter: 'all', tab: 'changes',
   busy: null, preview: null, previewing: false, starting: false, records: new Map(),
@@ -82,97 +33,15 @@ let checksSignature = '';
 let resolveConfirmation;
 let restoreSelection = true;
 const lastSessionKey = 'hookai.lastSession';
-
-function node(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
-}
-
-function put(id, text) {
-  const element = byId(id);
-  if (element.textContent !== text) element.textContent = text;
-}
-
-function notice(id, message, tone = '') {
-  const element = byId(id);
-  element.hidden = !message;
-  element.className = tone ? 'notice ' + tone : 'notice';
-  put(id, message || '');
-}
-
-function formatDate(value, formatter = dateFormat) {
-  const date = new Date(value || '');
-  return Number.isNaN(date.getTime()) ? '—' : formatter.format(date);
-}
-
-function statusFor(session) {
-  const value = session.errorCode === 'BASELINE_INTEGRITY' ? 'checkpoint-invalid' : session.status;
-  return Object.hasOwn(statusLabel, value) ? statusLabel[value] : [value || '상태 확인 중', 'neutral'];
-}
-
-function checkStatusFor(value) {
-  return checkStatusLabel[value] || ['검사 상태 확인 필요', 'warning'];
-}
-
-function projectStatusFor(value = 'not-run') {
-  return Object.hasOwn(projectStatusLabel, value) ? projectStatusLabel[value] : projectStatusLabel.unavailable;
-}
+const api = createApiClient(() => state.token, () => { state.token = null; });
 
 function checksFor(record) {
   return state.detail?.checks || record.checks || record.review?.checks || {status: 'not-run', files: []};
 }
 
-function checkIdentity(checks) { return typeof checks?.checkId === 'string' ? checks.checkId : null; }
-
-function failedChecks(checks) {
-  return checks?.status === 'failed' || checks?.files?.some(file => file.status === 'failed') ||
-    checks?.projectTests?.status === 'failed' || checks?.projectTests?.results?.some(file => file.status === 'failed');
-}
-
-function badge(label, tone = 'neutral') {
-  const element = node('span', 'badge', label);
-  element.dataset.tone = tone;
-  return element;
-}
-
-function projectName(session) {
-  return session?.source?.split(/[\\/]+/).filter(Boolean).at(-1) || session?.sessionId?.slice(0, 8) || '세션';
-}
-
 function localRecord(id = state.selected) {
   if (!state.records.has(id)) state.records.set(id, {});
   return state.records.get(id);
-}
-
-function sessionEndpoint(id, action) {
-  return '/api/sessions/' + encodeURIComponent(id) + (action ? '/' + action : '');
-}
-
-async function api(url, body) {
-  const options = {cache: 'no-store', credentials: 'same-origin'};
-  if (body !== undefined) {
-    options.method = 'POST';
-    options.headers = {'Content-Type': 'application/json', 'x-hookai-token': state.token};
-    options.body = JSON.stringify(body);
-  }
-  const response = await fetch(url, options);
-  const data = await response.json().catch(() => null);
-  if (!response.ok || !data) {
-    if (body !== undefined && response.status === 403) state.token = null;
-    const message = data?.error || '서버 응답을 확인할 수 없습니다. (' + response.status + ')';
-    throw Object.assign(new Error(message), {status: response.status, code: data?.code, details: data?.details});
-  }
-  return data;
-}
-
-function messageOf(error) {
-  if (error instanceof TypeError) return '로컬 서버에 연결할 수 없습니다. HookAI를 열고 다시 시도하세요.';
-  if (error.code === 'EXTERNAL_PROJECT_UNSAFE') return '이 폴더의 보호 권한을 확인할 수 없습니다. 지원되는 로컬 Git 프로젝트를 선택하거나 프로젝트 권한을 확인하세요.';
-  if (error.code === 'BASELINE_INTEGRITY') return '세션 시작 상태의 무결성을 확인할 수 없습니다. 감사 기록에서 세션 상태를 확인하세요.';
-  if (error.code === 'ORIGINAL_WORKER_UNAVAILABLE') return '원본 작업이 중단됐습니다. 세션 상태를 새로고침해 복구가 필요한지 확인하세요.';
-  return error.message || '요청을 처리하지 못했습니다.';
 }
 
 function setConnection(label, tone) {
@@ -249,13 +118,6 @@ async function removeSavedProject() {
     notice('project-feedback', '저장한 목록에서 제거했습니다. 프로젝트 파일과 세션은 유지됩니다.', 'success');
   } catch (error) { notice('project-feedback', messageOf(error), 'error'); }
   finally { state.projectBusy = false;updateProjectControls(); }
-}
-
-function formatBytes(value) {
-  if (!Number.isFinite(value) || value < 0) return '확인 불가';
-  const units = ['B','KB','MB','GB','TB'];let index = 0;
-  while (value >= 1024 && index < units.length - 1) { value /= 1024;index++; }
-  return new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 1}).format(value) + ' ' + units[index];
 }
 
 function renderStorage(report) {
@@ -521,183 +383,11 @@ async function startSession(event) {
   }
 }
 
-function diffView(patch, label) {
-  const pre = node('pre', 'diff');
-  pre.tabIndex = 0;
-  pre.setAttribute('aria-label', label);
-  const code = node('code');
-  pre.append(code);
-  const lines = patch.split('\n');
-  if (lines.length > 5000) {
-    code.className = 'plain';
-    code.textContent = patch;
-    return pre;
-  }
-  const fragments = document.createDocumentFragment();
-  for (const [index, line] of lines.entries()) {
-    let kind = '';
-    if (/^(diff |index |@@|--- |\+\+\+ |\\ No newline)/.test(line)) kind = ' meta';
-    else if (line.startsWith('+')) kind = ' added';
-    else if (line.startsWith('-')) kind = ' deleted';
-    if (line || index < lines.length - 1) fragments.append(node('span', 'diff-line' + kind, line));
-    if (index < lines.length - 1) fragments.append(document.createTextNode('\n'));
-  }
-  code.append(fragments);
-  return pre;
-}
-
-function changeView(change) {
-  const item = node('div', 'change');
-  const heading = node('div', 'change-heading');
-  const label = {added: '추가', deleted: '삭제', modified: '수정'}[change.kind];
-  if (label) heading.append(badge(label, change.kind === 'deleted' ? 'error' : 'success'));
-  if (change.path) heading.append(node('code', '', change.path));
-  if (change.before || change.after) {
-    const sizes = (change.before ? change.before.bytes + ' B' : '없음') + ' → ' +
-      (change.after ? change.after.bytes + ' B' : '없음');
-    heading.append(node('span', 'field-hint', sizes));
-  }
-  if (heading.childNodes.length) item.append(heading);
-  if (typeof change.diff === 'string') item.append(diffView(change.diff, (change.path || '파일') + ' diff'));
-  else if (change.omitted) item.append(node('p', 'change-omit', omittedLabel[change.omitted] || change.omitted));
-  if (change.truncated) item.append(node('p', 'change-truncated', '행동 감사의 diff는 표시 한도까지 제공됩니다.'));
-  if (change.before?.sha256 || change.after?.sha256) {
-    const metadata = node('details', 'minor-details');
-    metadata.append(node('summary', '', '파일 SHA-256'));
-    if (change.before?.sha256) metadata.append(node('div', '', '변경 전 '), node('code', '', change.before.sha256));
-    if (change.after?.sha256) metadata.append(node('div', '', '변경 후 '), node('code', '', change.after.sha256));
-    item.append(metadata);
-  }
-  return item;
-}
-
-function eventGroups(events) {
-  const groups = new Map();
-  for (const event of events) {
-    const key = event.actionId ? 'action/' + event.actionId : 'event/' + event.sequence;
-    if (!groups.has(key)) groups.set(key, {key, events: [], changes: []});
-    const group = groups.get(key);
-    group.events.push(event);
-    group.latest = event;
-    if (event.actionId && event.request && typeof event.request === 'object') group.request = event.request;
-    if (event.policy?.rule) group.policy = event.policy.rule;
-    if (Array.isArray(event.changes)) group.changes = event.changes;
-  }
-  return [...groups.values()].sort((left, right) => right.latest.sequence - left.latest.sequence);
-}
-
-function groupOutcome(group) {
-  const event = group.latest;
-  switch (event.type) {
-    case 'action.denied': return ['차단', 'error'];
-    case 'action.approval_required': return ['승인 대기', 'warning'];
-    case 'action.approval_decided': return [decisionLabel[event.outcome] || '승인 응답', 'warning'];
-    case 'action.failed': return ['실패', 'error'];
-    case 'action.executed': return [group.changes.length ? '변경 확인' : '실행 확인', 'success'];
-    case 'action.allowed': return ['허용', 'active'];
-    case 'action.requested': return ['요청', 'neutral'];
-    case 'recovery.started': return ['복구 중', 'warning'];
-    case 'recovery.verified': return ['복구 확인', 'success'];
-    case 'session.started': return ['체크포인트', 'neutral'];
-    case 'session.checked':
-      if (event.checks?.status === 'failed' || !event.checks?.projectTests?.status ||
-          event.checks.projectTests.status === 'not-run') return checkStatusFor(event.checks?.status);
-      return projectStatusFor(event.checks.projectTests.status);
-    default: return ['기록', 'neutral'];
-  }
-}
-
-function ledgerRow(group) {
-  const {latest, policy, request} = group;
-  const row = node('details', 'ledger-row');
-  row.dataset.entry = group.key;
-  const summary = node('summary', 'ledger-summary');
-  const title = node('span', 'ledger-primary');
-  const caption = request ? (operationLabel[request.operation] || request.operation || '파일 작업')
-    : (eventLabel[latest.type] || latest.type);
-  title.append(node('strong', '', caption));
-  if (request?.path) title.append(node('code', '', request.path));
-  if (request?.destination) title.append(node('span', '', '→'), node('code', '', request.destination));
-  const outcome = node('span', 'ledger-outcome');
-  outcome.append(badge(...groupOutcome(group)));
-  if (policy) outcome.append(node('small', '', policy));
-  const time = node('time', 'ledger-time', formatDate(latest.at, timeFormat));
-  if (latest.at) time.dateTime = latest.at;
-  summary.append(title, outcome, time);
-  row.append(summary);
-  const body = node('div', 'ledger-body');
-  const trail = node('ol', 'event-trail');
-  for (const event of group.events) {
-    const titleText = eventLabel[event.type] || event.type;
-    const outcomeText = decisionLabel[event.outcome] || event.reason || event.code;
-    trail.append(node('li', '', outcomeText ? titleText + ' (' + outcomeText + ')' : titleText));
-  }
-  body.append(trail);
-  if (typeof request?.preview === 'string' && request.preview) {
-    const preview = request.preview === '[redacted]' ? '민감한 요청 내용을 숨겼습니다.' : request.preview;
-    const requested = node('details', 'minor-details');
-    requested.append(node('summary', '', '요청 내용'),
-      node('p', 'request-preview', preview + (request.truncated ? '…' : '')));
-    body.append(requested);
-  }
-  for (const change of group.changes) body.append(changeView(change));
-  if (latest.read?.sha256) body.append(node('p', 'field-hint', '공유 파일 읽기 ' + latest.read.bytes + ' B'));
-  if (!group.changes.length && latest.type === 'action.executed' && !latest.read) {
-    body.append(node('p', 'field-hint', '이 작업으로 기록된 파일 변경은 없습니다.'));
-  }
-  if (latest.baselineHash) {
-    const metadata = node('details', 'minor-details');
-    metadata.append(node('summary', '', '체크포인트 SHA-256'), node('code', '', latest.baselineHash));
-    body.append(metadata);
-  }
-  if (latest.checks) {
-    body.append(node('p', 'field-hint', checkStatusFor(latest.checks.status)[0] +
-      ' · 파일 ' + (latest.checks.files?.length || 0) + '개'));
-    body.append(projectEvidence(latest.checks.projectTests));
-  }
-  row.append(body);
-  return row;
-}
-
 function renderLedger(events) {
   const key = JSON.stringify([state.selected, state.filter, events]);
   if (key === ledgerSignature) return;
   ledgerSignature = key;
-  const sameSession = view.ledger.dataset.sessionId === state.selected;
-  const open = new Set();
-  const known = new Set();
-  if (sameSession) {
-    for (const entry of view.ledger.querySelectorAll('.ledger-row')) {
-      known.add(entry.dataset.entry);
-      if (entry.open) open.add(entry.dataset.entry);
-    }
-  }
-  view.ledger.dataset.sessionId = state.selected;
-  const all = eventGroups(events);
-  const groups = all.filter(group => state.filter === 'all' ||
-    (state.filter === 'changes' ? group.changes.length : group.latest.type === 'action.denied'));
-  put('audit-count', String(all.length));
-  if (!groups.length) {
-    view.ledger.replaceChildren(node('p', 'ledger-empty', events.length ? '표시할 항목이 없습니다.' : '감사 기록이 아직 없습니다.'));
-    return;
-  }
-  const header = node('div', 'ledger-header');
-  for (const label of ['작업 및 파일', '정책 및 결과', '시각']) header.append(node('span', '', label));
-  const preferred = groups.find(group => group.changes.length)?.key;
-  view.ledger.replaceChildren(header, ...groups.map(group => {
-    const row = ledgerRow(group);
-    row.open = open.has(group.key) || (!known.has(group.key) && group.key === preferred);
-    return row;
-  }));
-}
-
-function actionButton(action, text, fields = {}, disabled = false, style = '') {
-  const button = node('button', 'button small' + (style ? ' ' + style : ''), text);
-  button.type = 'button';
-  button.disabled = disabled;
-  button.dataset.action = action;
-  Object.assign(button.dataset, fields);
-  return button;
+  renderLedgerView(view.ledger, state.selected, state.filter, events);
 }
 
 function renderApprovals(approvals, session, loaded) {
@@ -734,28 +424,6 @@ function renderApprovals(approvals, session, loaded) {
   }));
 }
 
-function resultLine(label, value) {
-  const line = node('p', 'result-line', label + ' ');
-  line.append(node('code', '', value));
-  return line;
-}
-
-function fileList(files) {
-  const list = node('ul', 'effect-files');
-  for (const file of files) {
-    const row = node('li');
-    row.append(node('code', '', file.path), node('span', 'file-kind', fileKindLabel[file.kind] || '변경'));
-    list.append(row);
-  }
-  return list;
-}
-
-function fileSummary(files) {
-  const counts = {added: 0, modified: 0, deleted: 0};
-  for (const {kind} of files) if (Object.hasOwn(counts, kind)) counts[kind]++;
-  return `${files.length}개 파일 · 추가 ${counts.added} · 수정 ${counts.modified} · 삭제 ${counts.deleted}`;
-}
-
 function renderReviewedPatch(review, result, record) {
   const files = reviewSections(result.patch, result.files);
   if (!files.length) {
@@ -789,93 +457,11 @@ function renderReviewedPatch(review, result, record) {
   review.append(split);
 }
 
-function actionIdDetails(actionIds) {
-  if (!Array.isArray(actionIds) || !actionIds.length) return null;
-  const details = node('details', 'check-actions');
-  details.append(node('summary', '', '관련 요청 ID ' + actionIds.length + '개'));
-  const list = node('ul');
-  for (const id of actionIds) {
-    const entry = node('li');
-    entry.append(node('code', '', id));
-    list.append(entry);
-  }
-  details.append(list);
-  return details;
-}
-
-function appendProjectDetails(container, evidence, latest = false) {
-  if (Number.isInteger(evidence.exitCode)) container.append(resultLine(latest ? '마지막 시도 종료 코드' : '종료 코드', evidence.exitCode));
-  if (evidence.reason) container.append(resultLine('확인 정보', evidence.reason));
-  const facts = [];
-  if (typeof evidence.processTreeStopped === 'boolean') {
-    facts.push(evidence.processTreeStopped ? '실행 프로세스 없음 확인' : '프로세스 트리 종료 미확인');
-  }
-  if (typeof evidence.lowPrivilege === 'boolean') facts.push(evidence.lowPrivilege ? '제한된 실행 권한 확인' : '제한된 실행 권한 미확인');
-  if (facts.length) container.append(node('p', 'field-hint', facts.join(' · ')));
-  const actions = actionIdDetails(evidence.actionIds);
-  if (actions) container.append(actions);
-}
-
-function projectEvidence(evidence = {status: 'not-run'}) {
-  const box = node('div', 'project-result');
-  box.append(badge(...projectStatusFor(evidence.status)));
-  if (evidence.attemptStatus) {
-    const attempt = node('p', 'last-test-attempt', '마지막 시도 ');
-    attempt.append(badge(...projectStatusFor(evidence.attemptStatus)));box.append(attempt);
-  }
-  const results = Array.isArray(evidence.results) ? evidence.results : [];
-  if (evidence.path) box.append(resultLine('마지막 시도 파일', evidence.path));
-  appendProjectDetails(box, evidence, true);
-  if (results.length) {
-    const list = node('ul', 'project-test-files');
-    for (const result of results) {
-      const row = node('li');
-      const heading = node('div', 'check-file-heading');
-      heading.append(node('code', '', result.path), badge(...projectStatusFor(result.status)));
-      row.append(heading);
-      appendProjectDetails(row, result);
-      list.append(row);
-    }
-    box.append(list);
-  }
-  return box;
-}
-
 function renderChecks(checks) {
   const key = JSON.stringify([state.selected, checks]);
   if (key === checksSignature) return;
   checksSignature = key;
-  const result = byId('check-result');
-  const summary = node('div', 'check-summary');
-  summary.append(badge(...checkStatusFor(checks.status)));
-  const files = Array.isArray(checks.files) ? checks.files : [];
-  summary.append(node('p', '', '검사한 파일 ' + files.length + '개'));
-  result.replaceChildren(summary);
-  byId('check-tests-status').replaceChildren(projectEvidence(checks.projectTests));
-  if (checks.stale) result.append(node('p', 'field-hint', '작업 사본이 바뀌었습니다. 검사 또는 테스트를 다시 실행하세요.'));
-  if (checks.reason) result.append(node('p', 'field-hint', checkReasonLabel[checks.reason] || checks.reason));
-  if (!files.length) {
-    result.append(node('p', 'field-hint', checks.checkId && checks.status !== 'not-run' ? '표시할 파일별 문법 검사 결과가 없습니다.'
-      : '현재 변경에 대한 문법 검사 파일 기록이 없습니다.'));
-  } else {
-    const list = node('ul', 'check-files');
-    for (const file of files) {
-      const item = node('li', 'check-file');
-      const heading = node('div', 'check-file-heading');
-      heading.append(node('code', '', file.path), badge(...checkStatusFor(file.status)));
-      item.append(heading, node('p', 'field-hint', checkKindLabel[file.kind] || file.kind));
-      if (file.reason) item.append(node('p', 'field-hint', checkReasonLabel[file.reason] || file.reason));
-      const actions = actionIdDetails(file.actionIds);
-      if (actions) item.append(actions);
-      list.append(item);
-    }
-    result.append(list);
-  }
-  if (checks.checkId) {
-    const metadata = node('details', 'minor-details');
-    metadata.append(node('summary', '', '검사 기록 ID'), node('code', '', checks.checkId));
-    result.append(metadata);
-  }
+  renderChecksView(checks);
 }
 
 function renderResults(record, artifacts, canAct) {
