@@ -43,13 +43,18 @@ export const projectStatusLabel = {
   'not-run': ['프로젝트 테스트 미실행', 'neutral'], unavailable: ['프로젝트 테스트 확인 불가', 'warning']
 };
 
-export const checkKindLabel = {'json-syntax': 'JSON 문법', 'javascript-syntax': 'JavaScript 문법'};
+export const checkKindLabel = {
+  'json-syntax': 'JSON 문법',
+  'javascript-syntax': 'JavaScript 문법',
+  'typescript-syntax': 'TypeScript 문법',
+  'python-syntax': 'Python 문법'
+};
 
 export const checkReasonLabel = {
   'syntax-error': '문법 오류가 있습니다.', 'invalid-utf8': 'UTF-8 텍스트로 읽을 수 없습니다.',
   'size-limit': '파일이 검사 크기 한도를 초과했습니다.', 'invalid-snapshot-content': '파일 상태를 확인할 수 없습니다.',
   'invalid-package-config': 'JavaScript 문법 형식을 결정할 package.json을 읽을 수 없습니다.',
-  'checker-start-failed': '검사 도구를 시작하지 못했습니다.', 'checker-timeout': '검사 시간이 초과됐습니다.',
+  'checker-start-failed': '검사 도구를 시작하지 못했습니다.', 'checker-unavailable': '이 언어의 검사 도구가 시스템에 설치되어 있지 않습니다.', 'checker-timeout': '검사 시간이 초과됐습니다.',
   'checker-input-failed': '검사 도구에 파일을 전달하지 못했습니다.',
   'checker-exit-unconfirmed': '검사 도구의 종료 결과를 확인하지 못했습니다.', 'check-limit': '이번 검사의 실행 한도에 도달했습니다.',
   'workspace-unverified': '작업 사본을 확인할 수 없습니다. 복구 상태와 감사 기록을 확인하세요.'

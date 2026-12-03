@@ -6,6 +6,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 
 export const runtimeScripts=['install.mjs','launch-installed.mjs','dashboard.mjs','hook-ai.mjs','session-git.mjs',
   'audit.mjs','resume-recovery.mjs','publish-write-helpers.mjs'];
+export const optionalRuntimeScripts=['mcp-server.mjs'];
 export const desktopSetupName='HookAI-Setup.cmd';
 export const desktopOpenName='HookAI-Open.cmd';
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -66,7 +67,8 @@ export function applicationDirectory(value=defaultAppDirectory()) {
 function relativeFile(name) {
   return typeof name==='string' && name.length<=240 && name.split('/').every(part=>
     /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(part) && !/[. ]$/.test(part)) &&
-    (name==='package.json' || name===desktopSetupName || name===desktopOpenName || runtimeScripts.some(script=>name==='scripts/'+script) ||
+    (name==='package.json' || name===desktopSetupName || name===desktopOpenName ||
+      runtimeScripts.some(script=>name==='scripts/'+script) || optionalRuntimeScripts.some(script=>name==='scripts/'+script) ||
       (name.startsWith('src/') && (allowedSource.test(name) || dashboardImage.test(name))));
 }
 function readFile(root,name,limit=8*1024*1024) {
@@ -94,9 +96,9 @@ export function helperCatalog(root) {
 export function packageManifest(root) {
   root=path.resolve(root);plainPath(root);
   const names=['package.json',...runtimeScripts.map(name=>'scripts/'+name)];
-  // Older releases had no desktop entry. Their recorded manifests stay valid.
-  for(const name of [desktopSetupName,desktopOpenName]) {
-    if(fs.lstatSync(path.join(root,name),{throwIfNoEntry:false})) names.push(name);
+  // Older releases had no desktop entry or MCP server. Their recorded manifests stay valid.
+  for(const name of [desktopSetupName,desktopOpenName,...optionalRuntimeScripts.map(script=>'scripts/'+script)]) {
+    if(fs.lstatSync(path.join(root,...name.split('/')),{throwIfNoEntry:false})) names.push(name);
   }
   let entries=0;
   function visit(relative) {
