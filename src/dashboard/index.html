@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>고리 작업 관리</title>
   <link rel="icon" type="image/png" href="/gori-icon.png">
   <link rel="stylesheet" href="/styles.css">
@@ -18,8 +18,11 @@
     </div>
     <div class="topbar-tools">
       <span class="connection" id="connection-status" role="status">연결 확인 중</span>
+      <button class="icon-button" id="toggle-theme" type="button" aria-label="테마 전환" title="다크/라이트 테마 전환">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
       <button class="icon-button" id="refresh-sessions" type="button" aria-label="새로고침" title="새로고침">
-        <span aria-hidden="true">↻</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
       </button>
     </div>
   </header>
@@ -53,6 +56,20 @@
               <button class="button small" id="refresh-storage" type="button">다시 확인</button>
             </div>
             <div id="storage-report" aria-live="polite"></div>
+            <div class="storage-prune">
+              <div class="storage-prune-controls">
+                <label for="prune-days">보관 기준
+                  <select id="prune-days">
+                    <option value="0">완료된 전체 세션</option>
+                    <option value="7" selected>7일 이상 지난 세션</option>
+                    <option value="30">30일 이상 지난 세션</option>
+                  </select>
+                </label>
+                <button class="button small" id="preview-prune" type="button">정리 미리보기</button>
+                <button class="button small danger" id="run-prune" type="button" hidden>정리 실행</button>
+              </div>
+              <p class="prune-summary" id="prune-summary" aria-live="polite" hidden></p>
+            </div>
             <p class="notice" id="storage-feedback" role="status" hidden></p>
           </div>
         </details>
@@ -165,6 +182,12 @@
               <button class="button danger" id="stop-session" type="button" data-action="stop">세션 중지</button>
             </div>
           </div>
+          <ol class="session-stepper" id="session-stepper" aria-label="세션 진행 단계">
+            <li data-step="run" data-state="pending"><span class="step-dot" aria-hidden="true">1</span><span>격리 실행</span></li>
+            <li data-step="review" data-state="pending"><span class="step-dot" aria-hidden="true">2</span><span>검토·검사</span></li>
+            <li data-step="commit" data-state="pending"><span class="step-dot" aria-hidden="true">3</span><span>세션 확정</span></li>
+            <li data-step="apply" data-state="pending"><span class="step-dot" aria-hidden="true">4</span><span>원본 반영</span></li>
+          </ol>
           <p class="notice error" id="detail-error" role="alert" hidden></p>
           <p class="notice attention" id="integrity-notice" role="status" hidden></p>
           <p class="notice" id="action-feedback" role="status" hidden></p>
@@ -196,7 +219,7 @@
             <dl class="session-meta">
               <div><dt>시작</dt><dd id="session-started"></dd></div>
               <div><dt>연결</dt><dd id="session-adapter"></dd></div>
-              <div><dt>세션 ID</dt><dd><code id="session-id"></code></dd></div>
+              <div><dt>세션 ID</dt><dd><span class="session-id-wrap"><code id="session-id"></code><button class="copy-id-btn" id="copy-session-id" type="button">복사</button></span></dd></div>
             </dl>
           </div>
 
@@ -230,7 +253,7 @@
               </div>
               <button class="button" id="check-session" type="button" data-action="check" aria-describedby="check-scope-hint">문법 검사 실행</button>
             </div>
-            <p class="field-hint" id="check-scope-hint">변경된 JSON과 JavaScript의 문법만 확인합니다.</p>
+            <p class="field-hint" id="check-scope-hint">변경된 JSON, JavaScript, TypeScript, Python 파일의 문법을 확인합니다.</p>
             <div id="check-result" aria-live="polite" aria-atomic="true"></div>
             <section class="project-test-panel" aria-labelledby="project-test-heading">
               <h3 id="project-test-heading">프로젝트 테스트</h3>
@@ -298,5 +321,6 @@
       </div>
     </form>
   </dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
 </body>
 </html>

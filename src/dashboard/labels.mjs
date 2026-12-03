@@ -170,28 +170,62 @@ export function fileSummary(files) {
 }
 
 export function diffView(patch, label) {
+  const lines = patch.split('\n');
+  const frame = node('div', 'diff-frame');
   const pre = node('pre', 'diff');
   pre.tabIndex = 0;
   pre.setAttribute('aria-label', label);
   const code = node('code');
   pre.append(code);
-  const lines = patch.split('\n');
   if (lines.length > 5000) {
     code.className = 'plain';
     code.textContent = patch;
-    return pre;
+    frame.append(pre);
+    return frame;
   }
+  let added = 0, deleted = 0, oldLine = null, newLine = null;
   const fragments = document.createDocumentFragment();
   for (const [index, line] of lines.entries()) {
-    let kind = '';
-    if (/^(diff |index |@@|--- |\+\+\+ |\\ No newline)/.test(line)) kind = ' meta';
-    else if (line.startsWith('+')) kind = ' added';
-    else if (line.startsWith('-')) kind = ' deleted';
-    if (line || index < lines.length - 1) fragments.append(node('span', 'diff-line' + kind, line));
+    if (!line && index === lines.length - 1) continue;
+    let kind = '', leftNum = '', rightNum = '';
+    const hunk = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/.exec(line);
+    if (hunk) {
+      kind = ' meta';
+      oldLine = Number(hunk[1]);
+      newLine = Number(hunk[2]);
+    } else if (/^(diff |index |--- |\+\+\+ |\\ No newline)/.test(line)) {
+      kind = ' meta';
+    } else if (line.startsWith('+')) {
+      kind = ' added';
+      added++;
+      if (newLine !== null) rightNum = String(newLine++);
+    } else if (line.startsWith('-')) {
+      kind = ' deleted';
+      deleted++;
+      if (oldLine !== null) leftNum = String(oldLine++);
+    } else {
+      if (oldLine !== null) leftNum = String(oldLine++);
+      if (newLine !== null) rightNum = String(newLine++);
+    }
+    const row = node('span', 'diff-row' + kind);
+    row.append(
+      node('span', 'diff-gutter', leftNum),
+      node('span', 'diff-gutter', rightNum),
+      node('span', 'diff-text diff-line' + kind, line)
+    );
+    fragments.append(row);
     if (index < lines.length - 1) fragments.append(document.createTextNode('\n'));
   }
+  if (added || deleted) {
+    const toolbar = node('div', 'diff-toolbar');
+    const stats = node('span', 'diff-stats');
+    stats.append(node('span', 'diff-stat-add', '+' + added), node('span', 'diff-stat-del', '-' + deleted));
+    toolbar.append(node('span', 'field-hint', label), stats);
+    frame.append(toolbar);
+  }
   code.append(fragments);
-  return pre;
+  frame.append(pre);
+  return frame;
 }
 
 export function changeView(change) {

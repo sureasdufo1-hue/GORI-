@@ -659,6 +659,7 @@ function renderSession() {
   renderWorkflow(nextStep({loaded, session, artifacts, busy: state.busy?.action, checksFailed: failedChecks(checks),
     canReview: !byId('review-session').disabled, canCommit: !byId('commit-session').disabled,
     canApply: !byId('apply-session').disabled, hasReview: Boolean(record.review), hasConflict: Boolean(record.applyConflicts?.length)}));
+  renderStepper(session, artifacts, record, checks);
   renderApprovals(approvals, session, loaded);
   renderLedger(detail?.audit?.events || []);
   renderChecks(checks);
@@ -1028,6 +1029,135 @@ byId('audit-filters').addEventListener('click', event => {
   renderLedger(state.detail?.audit?.events || []);
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
+
+function renderStepper(session, artifacts, record, checks) {
+  const stepper = byId('session-stepper');
+  if (!stepper) return;
+  const states = {run: 'pending', review: 'pending', commit: 'pending', apply: 'pending'};
+  const active = activeStates.has(session.status);
+  const broken = ['failed', 'blocked', 'interrupted', 'recovery-pending', 'recovery_failed', 'checkpoint-invalid'].includes(session.status);
+  if (active) {
+    states.run = session.status === 'awaiting-approval' ? 'warning' : 'current';
+  } else if (broken) {
+    states.run = 'warning';
+  } else if (session.status === 'completed' || session.status === 'restored' || session.status === 'stopped') {
+    states.run = 'done';
+    if (artifacts.apply) {
+      states.review = 'done';
+      states.commit = 'done';
+      states.apply = 'done';
+    } else if (artifacts.applyPending || record.applyConflicts?.length) {
+      states.review = 'done';
+      states.commit = 'done';
+      states.apply = 'warning';
+    } else if (artifacts.commit) {
+      states.review = 'done';
+      states.commit = 'done';
+      states.apply = 'current';
+    } else if (failedChecks(checks)) {
+      states.review = 'warning';
+    } else if (record.review) {
+      states.review = 'done';
+      states.commit = 'current';
+    } else if (session.status === 'completed') {
+      states.review = 'current';
+    }
+  }
+  for (const item of stepper.querySelectorAll('li[data-step]')) {
+    item.dataset.state = states[item.dataset.step] || 'pending';
+  }
+}
+
+function showToast(message, tone = '') {
+  const region = byId('toast-region');
+  if (!region || !message) return;
+  const toast = node('div', tone ? 'toast ' + tone : 'toast', message);
+  region.append(toast);
+  setTimeout(() => toast.remove(), 3400);
+}
+
+const themeKey = 'hookai.theme';
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const button = byId('toggle-theme');
+  if (button) {
+    button.setAttribute('aria-pressed', String(theme === 'dark'));
+    button.title = theme === 'dark' ? '라이트 테마로 전환' : '다크 테마로 전환';
+  }
+}
+
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem(themeKey); } catch {}
+  const preferred = saved === 'dark' || saved === 'light'
+    ? saved
+    : (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(preferred);
+}
+
+let prunePreviewState = null;
+async function previewPrune() {
+  const days = Number(byId('prune-days')?.value || 0);
+  const summary = byId('prune-summary');
+  const runButton = byId('run-prune');
+  if (!state.token) return;
+  try {
+    const result = await api('/api/storage/prune', {olderThanDays: days, dryRun: true});
+    prunePreviewState = {olderThanDays: days, result};
+    summary.hidden = false;
+    summary.textContent = result.pruned.length
+      ? `정리 대상 ${result.pruned.length}개 (${formatBytes(result.freedBytes)} 확보 예정) · 보호/유지 ${result.skipped.length + result.kept.length}개`
+      : `정리할 수 있는 세션이 없습니다. (보호/유지 ${result.skipped.length + result.kept.length}개)`;
+    runButton.hidden = result.pruned.length === 0;
+  } catch (error) {
+    notice('storage-feedback', messageOf(error), 'error');
+  }
+}
+
+async function executePrune() {
+  if (!prunePreviewState || !state.token) return;
+  const {olderThanDays} = prunePreviewState;
+  const runButton = byId('run-prune');
+  runButton.disabled = true;
+  try {
+    const result = await api('/api/storage/prune', {olderThanDays, dryRun: false});
+    prunePreviewState = null;
+    runButton.hidden = true;
+    const summary = byId('prune-summary');
+    summary.hidden = false;
+    summary.textContent = `세션 ${result.pruned.length}개를 정리해 ${formatBytes(result.freedBytes)}를 확보했습니다.`;
+    showToast(`오래된 세션 ${result.pruned.length}개를 정리했습니다.`, 'success');
+    await Promise.all([refresh(), refreshManagement(true)]);
+  } catch (error) {
+    notice('storage-feedback', messageOf(error), 'error');
+  } finally {
+    runButton.disabled = false;
+  }
+}
+
+initTheme();
+byId('toggle-theme')?.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem(themeKey, next); } catch {}
+});
+byId('preview-prune')?.addEventListener('click', () => void previewPrune());
+byId('run-prune')?.addEventListener('click', () => void executePrune());
+byId('prune-days')?.addEventListener('change', () => {
+  prunePreviewState = null;
+  const runButton = byId('run-prune');
+  if (runButton) runButton.hidden = true;
+});
+byId('copy-session-id')?.addEventListener('click', async () => {
+  const text = byId('session-id')?.textContent?.trim();
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('세션 ID를 복사했습니다.', 'success');
+  } catch {
+    showToast('클립보드 복사에 실패했습니다.', 'error');
+  }
+});
 
 async function poll() {
   await refresh();
