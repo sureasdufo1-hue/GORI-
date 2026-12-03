@@ -12,6 +12,7 @@ import {runCodex} from './codex.mjs';
 import {inspectExternalProject,recheckExternalProject} from './external-project.mjs';
 import {safeRelativePath} from './scope.mjs';
 import {readScopedFile,scopedTarget} from './scoped-target.mjs';
+import {verifyBaselineIntegrity} from './snapshot-store.mjs';
 
 const ID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
 const STOP='stop-request.json';
@@ -39,12 +40,7 @@ function saveRun(directory,sessionId,status,errorCode) {
 }
 
 function checkpointMatches(directory,expectedHash) {
-  const name='baseline.json';
-  try {
-    // Allow for base64 content and legacy snapshots with long Windows paths.
-    const bytes=readScopedFile(scopedTarget(directory,name),name,128*1024*1024);
-    return bytes!==null && createHash('sha256').update(bytes).digest('hex')===expectedHash;
-  } catch { return false; }
+  return verifyBaselineIntegrity(directory,expectedHash);
 }
 
 function auditedNetChanges(events) {

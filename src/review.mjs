@@ -8,6 +8,7 @@ import { requireCompleteAudit } from './action-intent.mjs';
 import { normalizeScope, scopeRule } from './scope.mjs';
 import { policyRule } from './audit.mjs';
 import { scopedWorkspaceSnapshot, snapshot } from './session.mjs';
+import { parseBaselineEntries } from './snapshot-store.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 export const diffArgs = ['diff','--binary','--full-index','--no-color','--no-ext-diff','--no-textconv','--no-renames'];
@@ -44,7 +45,7 @@ function inspect(directory) {
   if (start.baselineHash !== hash(baselineText)) throw new Error('Invalid session baseline');
   const scope=start.policyVersion==='file-policy/3'?normalizeScope(start.scope):null;
   if(scope && hash(JSON.stringify(scope))!==start.scopeHash) throw new Error('Scope checkpoint integrity failure');
-  const baseline = JSON.parse(baselineText);
+  const baseline = parseBaselineEntries(directory, baselineText);
   const expected = files(baseline);
   const pending = new Map();
   for (const event of history.slice(1)) {
@@ -90,7 +91,11 @@ function inspect(directory) {
       if(scope && scopeRule(change.path,scope)!=='editable') throw new Error('Change is outside editable scope');
       if (change.path.toLowerCase() !== item.request.path.toLowerCase() ||
           expected.get(change.path) !== change.before?.sha256 ||
-          (item.request.operation === 'write' ? change.after?.sha256 !== item.request.sha256 : change.after !== null)) {
+          (item.request.operation === 'write'
+            ? change.after?.sha256 !== item.request.sha256
+            : item.request.operation === 'patch'
+              ? (!sha256Id(event.patchResultSha256) || change.after?.sha256 !== event.patchResultSha256)
+              : change.after !== null)) {
         throw new Error('File change does not match the audited request');
       }
       if (change.after) expected.set(change.path,change.after.sha256);
@@ -334,7 +339,7 @@ export function previewAcceptedCommit(directory,commitId) {
   const {git}=repository(directory,{initialize:false});
   if(hash(baseline)!==start.baselineHash || git(['rev-parse','--verify',ref]).toString().trim()!==commitId ||
       git(['rev-list','--parents','-n','1',commitId]).toString().trim()!==commitId+' '+record.parent ||
-      !matchesBaseline(git,record.parent,JSON.parse(baseline))) {
+      !matchesBaseline(git,record.parent,parseBaselineEntries(directory,baseline))) {
     throw new Error('Accepted commit verification failed');
   }
   const patch=git([...diffArgs,record.parent,commitId,'--']);

@@ -22,7 +22,7 @@ Usage
   node scripts/hook-ai.mjs session test <session-directory> <relative-test-file>
   node scripts/hook-ai.mjs session review <session-directory>
   node scripts/hook-ai.mjs session commit <session-directory> <review-id>
-  node scripts/hook-ai.mjs session apply <session-directory> <commit-id>
+  node scripts/hook-ai.mjs session apply <session-directory> <commit-id> [--paths <file1,file2>]
   node scripts/hook-ai.mjs session recover-apply <session-directory>
   node scripts/hook-ai.mjs session review-conflict <session-directory> <file>
   node scripts/hook-ai.mjs session resolve-conflict <session-directory> <file> <keep|restore> <review-id>
@@ -186,9 +186,15 @@ async function execute(command,args) {
       return reviewOrCommit(args[0],args[1]);
     }
     case 'apply': {
-      exactArguments(args,2);
+      if(!args[0] || args[0].startsWith('--') || !args[1] || args[1].startsWith('--')) {
+        usageError('Expected session directory and commit ID');
+      }
+      const options=readOptions(args.slice(2),['--paths']);
+      const paths=options['--paths']!==undefined
+        ?options['--paths'].split(',').map(item=>item.trim()).filter(Boolean)
+        :undefined;
       const {applyCommit}=await import('../src/apply.mjs');
-      return applyCommit(args[0],args[1]);
+      return applyCommit(args[0],args[1],{paths});
     }
     case 'recover-apply': {
       exactArguments(args,1);

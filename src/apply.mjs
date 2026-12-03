@@ -10,6 +10,7 @@ import {readScopedFile,scopedTarget} from './scoped-target.mjs';
 import {policyRule,fileDiff} from './audit.mjs';
 import {readSessionAudit} from './audit-log.mjs';
 import {requireCompleteAudit} from './action-intent.mjs';
+import {parseBaselineEntries} from './snapshot-store.mjs';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 const equal = (a,b) => a===null || b===null ? a===b : a.equals(b);
@@ -37,7 +38,22 @@ function readOperation(op) {
   catch(error) { throw new UnsupportedTarget(error.message); }
 }
 
-function plan(directory,commit) {
+function selectApplyEntries(entries,selectedPaths) {
+  if(selectedPaths===undefined) return {selected:entries,partial:false};
+  if(!Array.isArray(selectedPaths) || !selectedPaths.length || selectedPaths.length>1000) {
+    throw new Error('Selected apply paths must be a non-empty array');
+  }
+  const available=new Set(entries), chosen=new Set();
+  for(const item of selectedPaths) {
+    if(typeof item!=='string' || !available.has(item)) throw new Error('Selected apply path is not in the committed diff: '+String(item));
+    if(chosen.has(item)) throw new Error('Duplicate selected apply path: '+item);
+    chosen.add(item);
+  }
+  const selected=entries.filter(name=>chosen.has(name));
+  return {selected,partial:selected.length<entries.length};
+}
+
+function plan(directory,commit,selectedPaths) {
   directory=fs.realpathSync(directory);
   if (!/^[a-f0-9]{40}([a-f0-9]{24})?$/.test(commit)) throw new Error('Expected full commit ID');
   const record=JSON.parse(fs.readFileSync(path.join(directory,'commit-audit.json')));
@@ -46,9 +62,10 @@ function plan(directory,commit) {
       record.type!=='session.committed' || record.commit!==commit) throw new Error('Missing original project binding or accepted commit');
   const {git,tree}=repository(directory);
   const baseline=fs.readFileSync(path.join(directory,'baseline.json'));
+  const baselineEntries=parseBaselineEntries(directory,baseline);
   if (sha(baseline)!==start.baselineHash || git(['rev-parse','refs/heads/session']).toString().trim()!==commit ||
       git(['rev-list','--parents','-n','1',commit]).toString().trim()!==commit+' '+record.parent ||
-      tree(JSON.parse(baseline))!==git(['rev-parse',record.parent+'^{tree}']).toString().trim() ||
+      tree(baselineEntries)!==git(['rev-parse',record.parent+'^{tree}']).toString().trim() ||
       sha(git([...diffArgs,record.parent,commit,'--']))!==record.diffSha256) throw new Error('Accepted commit verification failed');
   const source=start.origin.path;
   if (fs.realpathSync.native(source)!==source) throw new Error('Original project path changed');
@@ -58,8 +75,9 @@ function plan(directory,commit) {
   const scope=start.policyVersion==='file-policy/3'?normalizeScope(start.scope):null;
   if(scope && sha(JSON.stringify(scope))!==start.scopeHash) throw new Error('Scope checkpoint integrity failure');
   const rootIdentity=scope?[current.device,current.inode].join('/'):null;
-  const entries=git(['diff-tree','--no-commit-id','--no-renames','--name-only','-r','-z',record.parent,commit]).toString().split('\0').filter(Boolean);
-  const initial=new Map(JSON.parse(baseline).filter(e=>e.type==='file').map(e=>[e.path,e]));
+  const allEntries=git(['diff-tree','--no-commit-id','--no-renames','--name-only','-r','-z',record.parent,commit]).toString().split('\0').filter(Boolean);
+  const {selected:entries,partial}=selectApplyEntries(allEntries,selectedPaths);
+  const initial=new Map(baselineEntries.filter(e=>e.type==='file').map(e=>[e.path,e]));
   const conflicts=[];
   const operations=entries.map(name=>{
     if (scope?scopeRule(name,scope)!=='editable':policyRule({operation:'delete',path:name})!=='allow.workspace-delete') throw new Error('Unsupported commit path');
@@ -73,7 +91,7 @@ function plan(directory,commit) {
     const exists=git(['--literal-pathspecs','ls-tree',commit,'--',name]).length>0;
     return {name,file,before,after:exists?git(['cat-file','blob',commit+':'+name]):null};
   });
-  return {operations, conflicts, rootIdentity, result:{type:'session.applied',sessionId:start.sessionId,source,commit,paths:entries}};
+  return {operations, conflicts, rootIdentity, result:{type:'session.applied',sessionId:start.sessionId,source,commit,paths:entries,...(partial&&{partial:true})}};
 }
 
 function save(file,value) {
@@ -157,7 +175,7 @@ function loadPending(directory) {
   }
   if(journal.version!==3) throw new Error('Unsupported apply journal version: '+JSON.stringify(journal.version));
   requireHelper(journal.helperVersion);
-  const {result,operations,rootIdentity}=plan(directory,journal.commit);
+  const {result,operations,rootIdentity}=plan(directory,journal.commit,journal.partial?journal.paths:undefined);
   if(journal.source!==result.source || journal.sessionId!==result.sessionId ||
       JSON.stringify(journal.paths)!==JSON.stringify(result.paths) ||
       !Array.isArray(journal.completed) || !Array.isArray(journal.restored) ||
@@ -244,7 +262,7 @@ export function recoverApply(directory) {
   });
 }
 
-export function applyCommit(directory,commit) {
+export function applyCommit(directory,commit,{paths}={}) {
   directory=fs.realpathSync(directory);
   return withProject(directory,claim=>{
     requireCompleteAudit(directory,readSessionAudit(directory).tail);
@@ -252,7 +270,7 @@ export function applyCommit(directory,commit) {
     const pending=path.join(directory,'apply-pending.json'), receipt=path.join(directory,'apply-audit.json');
     if(fs.existsSync(receipt)) throw new Error('Session commit already applied');
     if(fs.existsSync(pending)) throw new Error('Interrupted apply; run recover-apply');
-    const {result,operations,conflicts,rootIdentity}=plan(directory,commit);
+    const {result,operations,conflicts,rootIdentity}=plan(directory,commit,paths);
     if(process.platform!=='win32') throw new Error('Guarded file writes require Windows');
     for(const op of operations) {
       if(rootIdentity) {

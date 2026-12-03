@@ -177,13 +177,15 @@ function jsonBody(request) {
   });
 }
 
-function runSessionOperation(directory, action, value) {
+function runSessionOperation(directory, action, value, extra) {
   return new Promise((resolve,reject)=>{
     const reviewing=action==='review' || action==='commit' || action==='commit-preview';
     const unavailable=()=>reviewing
       ?failure(503,'The session review process did not complete','REVIEW_WORKER_UNAVAILABLE')
       :failure(503,'The original-project process did not complete; refresh session status','ORIGINAL_WORKER_UNAVAILABLE');
-    const args=value===undefined?[action,directory]:[action,directory,value];
+    const args=[action,directory];
+    if(value!==undefined) args.push(value);
+    if(extra!==undefined) args.push(extra);
     const worker=fork(sessionWorker,args,{
       execArgv:[],windowsHide:true,serialization:'advanced',stdio:['ignore','ignore','ignore','ipc']
     });
@@ -217,9 +219,17 @@ function action(directory,name,body,runOriginalOperation) {
     case 'commit-preview':
       fields(body,['commitId']);schema(typeof body.commitId==='string' && COMMIT.test(body.commitId),'Expected the full commit ID');
       return runSessionOperation(directory,name,body.commitId);
-    case 'apply':
-      fields(body,['commitId']);schema(typeof body.commitId==='string' && COMMIT.test(body.commitId),'Expected the full commit ID');
-      return runOriginalOperation(directory,name,body.commitId);
+    case 'apply': {
+      fields(body,['commitId','paths'],['commitId']);
+      schema(typeof body.commitId==='string' && COMMIT.test(body.commitId),'Expected the full commit ID');
+      let extra;
+      if(body.paths!==undefined) {
+        schema(Array.isArray(body.paths) && body.paths.length>0 && body.paths.length<=1000 && body.paths.every(safeRelativePath),
+          'Expected a non-empty array of relative file paths');
+        extra=JSON.stringify(body.paths);
+      }
+      return runOriginalOperation(directory,name,body.commitId,extra);
+    }
     case 'recover-apply': fields(body,[]);return runOriginalOperation(directory,name);
     case 'review-conflict':
       fields(body,['file']);schema(safeRelativePath(body.file),'Expected a literal relative file path');return reviewConflict(directory,body.file);
@@ -240,10 +250,10 @@ export async function listenDashboard({port=0,storage=defaultStorage,savedProjec
   const csrfToken=randomBytes(32).toString('base64url');
   const originalOperations=new Map();
   let origin,host;
-  async function runOriginalOperation(directory,name,value) {
+  async function runOriginalOperation(directory,name,value,extra) {
     if(originalOperations.has(directory)) throw failure(409,'An original-project operation is already in progress');
     originalOperations.set(directory,name);
-    try { return await runSessionOperation(directory,name,value); }
+    try { return await runSessionOperation(directory,name,value,extra); }
     finally { originalOperations.delete(directory); }
   }
   function sessionDirectory(id) {

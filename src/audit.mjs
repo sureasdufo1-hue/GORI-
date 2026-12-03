@@ -2,6 +2,23 @@ import {mayReadContext,scopeRule} from './scope.mjs';
 import { createHash } from 'node:crypto';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export function normalizePatchEdits(action) {
+  if(!action || typeof action!=='object') return null;
+  const raw=Array.isArray(action.edits)?action.edits:
+    (typeof action.oldText==='string' && typeof action.newText==='string'?[{oldText:action.oldText,newText:action.newText}]:null);
+  if(!raw || !raw.length || raw.length>32) return null;
+  let totalBytes=0;
+  const edits=[];
+  for(const item of raw) {
+    if(!item || typeof item!=='object' || typeof item.oldText!=='string' || !item.oldText.length || typeof item.newText!=='string') return null;
+    totalBytes+=Buffer.byteLength(item.oldText)+Buffer.byteLength(item.newText);
+    if(totalBytes>65536) return null;
+    edits.push({oldText:item.oldText,newText:item.newText});
+  }
+  return edits;
+}
+
 export function policyRule(action, version = 'file-policy/1', scope) {
   if(version==='file-policy/3') {
     const access=scopeRule(action?.path,scope);
@@ -17,6 +34,7 @@ export function policyRule(action, version = 'file-policy/1', scope) {
       return 'approval.workspace-rename';
     }
     if(action.operation==='delete') return 'approval.workspace-delete';
+    if(action.operation==='patch') return normalizePatchEdits(action)?'allow.workspace-patch':'deny.invalid-content';
     if(action.operation!=='write') return 'deny.unsupported-operation';
     if(typeof action.content!=='string' || Buffer.byteLength(action.content)>65536) return 'deny.invalid-content';
     return 'allow.workspace-write';
@@ -26,8 +44,9 @@ export function policyRule(action, version = 'file-policy/1', scope) {
       name.endsWith('.') || /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i.test(name)) return 'deny.invalid-path';
   if (version === 'file-policy/2' && sensitive(name, '')) return 'deny.sensitive-path';
   if (name.toLowerCase() === 'protected.txt') return 'deny.protected-file';
-  if (!['write','delete'].includes(action.operation)) return 'deny.unsupported-operation';
+  if (!['write','delete','patch'].includes(action.operation)) return 'deny.unsupported-operation';
   if (action.operation === 'write' && (typeof action.content !== 'string' || Buffer.byteLength(action.content) > 65536)) return 'deny.invalid-content';
+  if (action.operation === 'patch' && !normalizePatchEdits(action)) return 'deny.invalid-content';
   if (version === 'file-policy/2' && action.operation === 'delete') return 'approval.workspace-delete';
   return 'allow.workspace-' + action.operation;
 }
@@ -72,6 +91,18 @@ export function requestSummary(action) {
     request.sha256 = sha(action.content);
     request.preview = sensitive(action.path,action.content) ? '[redacted]' : action.content.slice(0,160);
     request.truncated = action.content.length > 160;
+  }
+  if (operation === 'patch') {
+    const edits=normalizePatchEdits(action);
+    if(edits) {
+      const encoded=JSON.stringify(edits);
+      request.editCount=edits.length;
+      request.bytes=Buffer.byteLength(encoded);
+      request.sha256=sha(encoded);
+      const joined=edits.map(e=>e.oldText+'\n'+e.newText).join('\n');
+      request.preview=sensitive(action.path,joined)?'[redacted]':edits[0].newText.slice(0,160);
+      request.truncated=edits.length>1 || edits[0].newText.length>160;
+    }
   }
   return request;
 }

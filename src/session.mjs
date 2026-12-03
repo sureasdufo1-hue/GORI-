@@ -10,7 +10,8 @@ import { renameReviewed, restoreReviewed, restoreWorkspaceDirectory, requireHelp
 import { readSessionAudit, repairAuditTail } from './audit-log.mjs';
 import { beginAction, clearAction, pendingAction } from './action-intent.mjs';
 import { setTimeout as delay } from 'node:timers/promises';
-import { changesBetween, hasSensitiveActionEndpoint, isSensitiveContent, policyRule, requestSummary } from './audit.mjs';
+import { changesBetween, hasSensitiveActionEndpoint, isSensitiveContent, normalizePatchEdits, policyRule, requestSummary } from './audit.mjs';
+import { parseBaselineEntries, verifyBaselineIntegrity, writeBaseline } from './snapshot-store.mjs';
 import * as fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -44,7 +45,8 @@ function contains(parent, child) {
 }
 function overlaps(a, b) { return contains(a, b) || contains(b, a); }
 
-const snapshotByteLimit=10 * 1024 * 1024;
+const snapshotByteLimit=50 * 1024 * 1024;
+const snapshotEntryLimit=5000;
 const directoryId=stat=>[stat.dev,stat.ino].join('/');
 
 // Scoped snapshots discard the result when a file or its directory identity changes.
@@ -52,7 +54,7 @@ export function snapshot(root, skipGit = false, {select,rootIdentity,captureIden
   const entries = []; let bytes = 0;
   function visit(relative) {
     if(relative && select && !select(relative)) return;
-    if(entries.length>=1000) throw new Error('Snapshot entry limit');
+    if(entries.length>=snapshotEntryLimit) throw new Error('Snapshot entry limit');
     const absolute = path.join(root, relative);
     const stat = fs.lstatSync(absolute);
     if (stat.isSymbolicLink()) throw new Error('Links are not supported');
@@ -126,7 +128,7 @@ export function previewScope(source, scope) {
   return {source,scope:normalized,planId,entries};
 }
 
-export function createSession(source, storage = defaultStorage, { writableRoots = [], request = null, adapter = null, policyVersion = 'file-policy/1', scope: scopeInput, planId, externalBoundary } = {}) {
+export function createSession(source, storage = defaultStorage, { writableRoots = [], request = null, adapter = null, policyVersion = 'file-policy/1', scope: scopeInput, planId, externalBoundary, snapshotFormat = 'cas' } = {}) {
   if (!['file-policy/1', 'file-policy/2','file-policy/3'].includes(policyVersion)) throw new Error('Unsupported file policy');
   source = fs.realpathSync(source);
   storage = canonical(path.resolve(storage));
@@ -146,11 +148,11 @@ export function createSession(source, storage = defaultStorage, { writableRoots 
   if(planId!==undefined && planId!==selection?.planId) throw new Error('Scope plan is stale; review the source scope again');
   const scope=selection?.scope;
   const baseline=selection?.baseline??snapshot(source,true);
+  const baselineEntriesText = encode(baseline);
   const baselinePath = path.join(directory, 'baseline.json');
-  const baselineText = encode(baseline), baselineHash = hash(baselineText);
   const auditPath = path.join(directory, 'audit.jsonl');
   const origin=sourceState(source,{external:!!externalBoundary});
-  let workspaceId;
+  let workspaceId, baselineHash;
   fs.mkdirSync(storage,{recursive:true});
   const staging=fs.mkdtempSync(path.join(storage,'.creating-'));
   try {
@@ -158,10 +160,8 @@ export function createSession(source, storage = defaultStorage, { writableRoots 
     fs.mkdirSync(stagedWorkspace);
     materialize(stagedWorkspace,baseline);
     workspaceId=directoryId(fs.statSync(stagedWorkspace,{bigint:true}));
-    const stagedBaseline=path.join(staging,'baseline.json');
-    fs.writeFileSync(stagedBaseline,baselineText,{flag:'wx',flush:true});
-    if(hash(fs.readFileSync(stagedBaseline))!==baselineHash ||
-        encode(scope?scopedWorkspaceSnapshot(stagedWorkspace,scope,workspaceId):snapshot(stagedWorkspace))!==baselineText) {
+    ({baselineHash}=writeBaseline(staging,baseline,{format:snapshotFormat}));
+    if(encode(scope?scopedWorkspaceSnapshot(stagedWorkspace,scope,workspaceId):snapshot(stagedWorkspace))!==baselineEntriesText) {
       throw new Error('Initial snapshot mismatch');
     }
     const scopeInfo=selection?{scope,scopeHash:hash(encode(scope)),planId:selection.planId,workspaceId,
@@ -190,7 +190,7 @@ export function createSession(source, storage = defaultStorage, { writableRoots 
   const stopRequested = signal => signal?.aborted || fs.existsSync(path.join(directory, 'stop-request.json'));
 
   function verifyBaseline() {
-    if (hash(fs.readFileSync(baselinePath, 'utf8')) !== baselineHash) throw new Error('Baseline integrity failure');
+    if (!verifyBaselineIntegrity(directory, baselineHash)) throw new Error('Baseline integrity failure');
   }
 
   function priorResult(actionId, fingerprint) {
@@ -229,24 +229,37 @@ export function createSession(source, storage = defaultStorage, { writableRoots 
     catch { /* A failed append leaves the audit and intent available for recovery. */ }
   }
 
-  function applyAction(actionId, action, fingerprint, policy, before, approval, guard) {
+  function applyPatchText(originalText, edits) {
+    let text = originalText;
+    for (const { oldText, newText } of edits) {
+      const first = text.indexOf(oldText);
+      if (first === -1) return { error: 'patch-not-found' };
+      if (text.indexOf(oldText, first + 1) !== -1) return { error: 'patch-ambiguous' };
+      text = text.slice(0, first) + newText + text.slice(first + oldText.length);
+    }
+    if (Buffer.byteLength(text) > 65536) return { error: 'patch-size-limit' };
+    return { content: text, sha256: hash(text) };
+  }
+
+  function applyAction(actionId, action, fingerprint, policy, before, approval, guard, patchResultSha256) {
     const target = path.join(workspace, action.path);
     if (fs.existsSync(target) && !fs.lstatSync(target).isFile()) throw new Error('Target is not a file');
     beginAction(directory,actionId);
     audit('action.allowed', { actionId, policy, ...(approval && { approvalId: approval.approvalId }) });
+    const writing = action.operation === 'write' || action.operation === 'patch';
     if(scope) {
       const expected=approval?.guard??guard;
       const old=findFile(before,action.path);
       if(!!old!==(expected.identity!==null)) throw new Error('Target changed during validation');
       const oldHash=old?hash(Buffer.from(old.content,'base64')):null;
-      restoreReviewed(target,expected.identity,oldHash,action.operation==='write'?Buffer.from(action.content):null,
+      restoreReviewed(target,expected.identity,oldHash,writing?Buffer.from(action.content):null,
         directory,'3',expected,{workspace:true});
     }
-    else if (action.operation === 'write') fs.writeFileSync(target, action.content);
+    else if (writing) fs.writeFileSync(target, action.content);
     else if (approval) restoreReviewed(target, approval.targetIdentity, approval.targetSha256, null, directory,undefined,undefined,{workspace:true});
     else if (fs.existsSync(target)) fs.unlinkSync(target);
     const after = workspaceSnapshot(), digest = hash(encode(after));
-    audit('action.executed', { actionId, digest, changes: changesBetween(before, after) });
+    audit('action.executed', { actionId, digest, changes: changesBetween(before, after), ...(patchResultSha256 && { patchResultSha256 }) });
     if(!approval) clearAction(directory);
     return complete(actionId, fingerprint, { status: 'executed', digest });
   }
@@ -298,6 +311,18 @@ export function createSession(source, storage = defaultStorage, { writableRoots 
         audit('action.executed',{actionId,digest:hash(encode(before)),changes:[],
           read:{bytes:bytes.length,sha256:hash(bytes)}});
         return complete(actionId,fingerprint,{status:'executed',content});
+      }
+      if(action.operation==='patch') {
+        const entry=findFile(before,action.path);
+        if(!entry) return deny(actionId,fingerprint,policy,'missing-target');
+        const bytes=Buffer.from(entry.content,'base64'), originalText=bytes.toString('utf8');
+        if(bytes.length>65536 || bytes.includes(0) || !Buffer.from(originalText).equals(bytes)) {
+          return deny(actionId,fingerprint,policy,'unsupported-target');
+        }
+        const edits=normalizePatchEdits(action);
+        const patched=applyPatchText(originalText,edits);
+        if(patched.error) return deny(actionId,fingerprint,policy,patched.error);
+        return applyAction(actionId,{...action,content:patched.content},fingerprint,policy,before,undefined,guard,patched.sha256);
       }
       return applyAction(actionId, action, fingerprint, policy, before,undefined,guard);
     } catch (error) {
@@ -455,7 +480,8 @@ function captureRecoveryWorkspace(workspace,scope,rootIdentity) {
 }
 
 function scopedRecoveryPlan(directory,workspace,scope,rootIdentity,text) {
-  const baseline=JSON.parse(text),next=new Map();
+  const baseline=parseBaselineEntries(directory,text),next=new Map();
+  const baselineSerialized=encode(baseline);
   if(!Array.isArray(baseline)) throw new Error('Invalid scoped baseline');
   for(const entry of baseline) {
     if(!safeRelativePath(entry?.path) || scopeRule(entry.path,scope)==='excluded' || next.has(entry.path) ||
@@ -506,7 +532,7 @@ function scopedRecoveryPlan(directory,workspace,scope,rootIdentity,text) {
     for(const entry of written) write(entry,false);
     const actual=captureRecoveryWorkspace(workspace,scope,rootIdentity);
     const managed=actual.entries.filter(entry=>entry.type!=='directory' || next.has(entry.path) || !actual.scaffolds.has(entry.path));
-    if(encode(managed)!==text) throw new Error('Scoped recovery verification failed');
+    if(encode(managed)!==baselineSerialized) throw new Error('Scoped recovery verification failed');
     return {preservedExcludedPaths:actual.excluded};
   }};
 }
@@ -533,7 +559,7 @@ function restore(directory, auditState) {
     fs.writeFileSync(temporary,encode(journal),{flag:'wx',flush:true});
     fs.renameSync(temporary,journalPath);
   } finally { fs.rmSync(temporary,{force:true}); }
-  finishRecovery(directory,journal,auditState,scoped?.replay??(()=>replayWorkspace(workspace,current,text,journal.baselineHash)),false);
+  finishRecovery(directory,journal,auditState,scoped?.replay??(()=>replayWorkspace(directory,workspace,current,text)),false);
 }
 
 export function restoreSavedSession(directory) {
@@ -562,9 +588,10 @@ function finishRecovery(directory,journal,{events,tail},replay,resumed) {
   fs.unlinkSync(path.join(directory,'recovery.json'));
 }
 
-function replayWorkspace(workspace, current, text, expectedHash) {
-  if (hash(encode(current)) === expectedHash) return;
-  const entries = JSON.parse(text);
+function replayWorkspace(directory, workspace, current, text) {
+  const entries = parseBaselineEntries(directory, text);
+  const expectedContentHash = hash(encode(entries));
+  if (hash(encode(current)) === expectedContentHash) return;
   for (const entry of entries) {
     if (!['file', 'directory'].includes(entry.type) ||
         entry.path.split('/').some(part => !part || part === '.' || part === '..' || /[\\:]/.test(part))) {
@@ -577,7 +604,7 @@ function replayWorkspace(workspace, current, text, expectedHash) {
     else fs.rmdirSync(target);
   }
   materialize(workspace, entries);
-  if (hash(encode(snapshot(workspace))) !== expectedHash) throw new Error('Recovery verification failed');
+  if (hash(encode(snapshot(workspace))) !== expectedContentHash) throw new Error('Recovery verification failed');
 }
 
 // Offline maintenance entry point for a trusted session after its owner exits.
@@ -621,6 +648,6 @@ function resumeWorkspaceRecovery(directory) {
   }
   const scoped=scope?scopedRecoveryPlan(directory,workspace,scope,start.workspaceId,text):null;
   const current=scoped?null:snapshot(workspace);
-  const replay=scoped?.replay??(()=>replayWorkspace(workspace,current,text,journal.baselineHash));
+  const replay=scoped?.replay??(()=>replayWorkspace(directory,workspace,current,text));
   finishRecovery(directory,journal,auditState,replay,true);
 }

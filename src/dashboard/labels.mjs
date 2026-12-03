@@ -10,7 +10,7 @@ export const statusLabel = {
   'checkpoint-invalid': ['체크포인트 오류', 'error']
 };
 
-export const operationLabel = {read: '읽기', write: '쓰기', delete: '삭제', rename: '이름 변경'};
+export const operationLabel = {read: '읽기', write: '쓰기', patch: '부분 수정', delete: '삭제', rename: '이름 변경'};
 
 export const eventLabel = {
   'session.started': '시작 체크포인트',

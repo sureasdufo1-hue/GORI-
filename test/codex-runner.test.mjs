@@ -136,7 +136,7 @@ test('scoped runner requests no environment and registers controlled reads', asy
   assert.deepEqual(turn.params.environments,[]);
   assert.equal(features.params.threadId,'thread');
   assert.equal(thread.params.approvalPolicy,'never');
-  assert.deepEqual(thread.params.dynamicTools[0].inputSchema.properties.operation.enum,['read','write','delete']);
+  assert.deepEqual(thread.params.dynamicTools[0].inputSchema.properties.operation.enum,['read','write','patch','delete']);
   const rename=thread.params.dynamicTools.find(tool=>tool.name==='controlled_rename');
   assert.deepEqual(rename?.inputSchema?.required,['path','destination']);
   assert.equal(events.find(event=>event.method==='thread/start').environmentCount,0);

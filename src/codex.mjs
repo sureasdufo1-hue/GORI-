@@ -291,12 +291,24 @@ async function connectCodex(session, {
       baseInstructions,
       dynamicTools: [{
         type: 'function', name: 'controlled_file',
-        description: scoped ? 'Request a policy-controlled read, write or delete in the session workspace. Use empty content for read and delete.' :
-          'Request a policy-controlled file write/delete in the session workspace.',
+        description: scoped ? 'Request a policy-controlled read, write, patch or delete in the session workspace. Use empty content for read, patch and delete.' :
+          'Request a policy-controlled file write, patch or delete in the session workspace.',
         inputSchema: {
           type: 'object', additionalProperties: false,
-          properties: { operation: { type: 'string', enum: scoped ? ['read', 'write', 'delete'] : ['write', 'delete'] },
-            path: { type: 'string' }, content: { type: 'string' } }, required: ['operation', 'path', 'content']
+          properties: {
+            operation: { type: 'string', enum: scoped ? ['read', 'write', 'patch', 'delete'] : ['write', 'patch', 'delete'] },
+            path: { type: 'string' },
+            content: { type: 'string' },
+            edits: {
+              type: 'array',
+              items: {
+                type: 'object', additionalProperties: false,
+                properties: { oldText: { type: 'string' }, newText: { type: 'string' } },
+                required: ['oldText', 'newText']
+              }
+            }
+          },
+          required: ['operation', 'path', 'content']
         }
       }, ...(scoped?[renameTool]:[])]
     });
