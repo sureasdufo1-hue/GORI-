@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "environment": {
+    "edition": "Windows 11 Education",
+    "build": "10.0.26100",
+    "git": "git version 2.55.0.windows.2",
+    "node": "v24.18.0"
+  },
+  "fixture": {
+    "sessionId": "ade9aede-e075-4e4b-883a-03cfd0804a27",
+    "files": 64,
+    "directories": 13,
+    "baselineSha256": "8fb8299e8abc77401088612867c5aab25e5cc81b3cbf833f76d5db3bd4923eaf",
+    "origin": "Copies of the live pilot workspace checkpoint and normalized audit; installed and checkout HTTP handlers run locally"
+  },
+  "baseline": {
+    "release": "0.1.0-92cf81d3cb57510a60a6be610554a5fb583e075d85f7b0e4249f67bc2ab73543",
+    "review": {
+      "milliseconds": 85940.4371,
+      "concurrentGetMilliseconds": 78611.4633,
+      "gitProcesses": 158,
+      "calls": {
+        "init": {
+          "count": 1,
+          "milliseconds": 462.6997000000001
+        },
+        "hash-object": {
+          "count": 128,
+          "milliseconds": 65096.86689999999
+        },
+        "mktree": {
+          "count": 28,
+          "milliseconds": 12707.791100000017
+        },
+        "diff": {
+          "count": 1,
+          "milliseconds": 316.86359999999695
+        }
+      },
+      "rawEvidence": ".local/review-latency-measure-t06/baseline-review.json"
+    },
+    "warmCommit": {
+      "milliseconds": 30947.0671,
+      "concurrentGetMilliseconds": 29590.1337,
+      "gitProcesses": 162,
+      "calls": {
+        "hash-object": {
+          "count": 128,
+          "milliseconds": 20745.379200000003
+        },
+        "mktree": {
+          "count": 28,
+          "milliseconds": 6645.434100000002
+        },
+        "diff": {
+          "count": 2,
+          "milliseconds": 333.52089999999953
+        },
+        "commit-tree": {
+          "count": 2,
+          "milliseconds": 319.21150000000125
+        },
+        "for-each-ref": {
+          "count": 1,
+          "milliseconds": 269.4349000000002
+        },
+        "update-ref": {
+          "count": 1,
+          "milliseconds": 433.1453999999976
+        }
+      },
+      "rawEvidence": ".local/review-latency-measure-t06/r-MVq4Fx/measure.json"
+    },
+    "firstCommitTiming": {
+      "status": "http-timing-unavailable",
+      "benchmarkError": "ECONNRESET",
+      "commitAuditFound": true,
+      "commit": "1819d475e285f221c39ad8178c50783f20cd00c0"
+    },
+    "liveBrowserCommitWaitExceededMilliseconds": 90000
+  },
+  "candidate": {
+    "reviewModuleSha256": "93398f2a37e7457569b2f272a4403064fff6a46bb9daa8d829d757abfeb451da",
+    "review": {
+      "milliseconds": 23243.2418,
+      "concurrentGetMilliseconds": 18574.1086,
+      "gitProcesses": 7,
+      "calls": {
+        "init": {
+          "count": 1,
+          "milliseconds": 283.8680999999997
+        },
+        "fast-import": {
+          "count": 1,
+          "milliseconds": 12695.544700000002
+        },
+        "mktree": {
+          "count": 4,
+          "milliseconds": 5448.524400000002
+        },
+        "diff": {
+          "count": 1,
+          "milliseconds": 134.818299999999
+        }
+      },
+      "rawEvidence": ".local/review-latency-measure-t06/r-1ta0nH/measure.json"
+    },
+    "commit": {
+      "milliseconds": 4897.7101,
+      "concurrentGetMilliseconds": 4537.6379000000015,
+      "gitProcesses": 11,
+      "calls": {
+        "fast-import": {
+          "count": 1,
+          "milliseconds": 1234.5920000000006
+        },
+        "mktree": {
+          "count": 4,
+          "milliseconds": 779.0050999999985
+        },
+        "diff": {
+          "count": 2,
+          "milliseconds": 360.98799999999756
+        },
+        "commit-tree": {
+          "count": 2,
+          "milliseconds": 841.9691000000021
+        },
+        "for-each-ref": {
+          "count": 1,
+          "milliseconds": 364.4325000000026
+        },
+        "update-ref": {
+          "count": 1,
+          "milliseconds": 305.8719999999994
+        }
+      },
+      "rawEvidence": ".local/review-latency-measure-t06/r-1ta0nH/measure.json"
+    },
+    "replayedCommit": {
+      "milliseconds": 4153.228900000002,
+      "concurrentGetMilliseconds": 3645.244400000003,
+      "gitProcesses": 10,
+      "calls": {
+        "fast-import": {
+          "count": 1,
+          "milliseconds": 667.7832000000017
+        },
+        "mktree": {
+          "count": 4,
+          "milliseconds": 1105.125
+        },
+        "diff": {
+          "count": 2,
+          "milliseconds": 500.2204999999958
+        },
+        "commit-tree": {
+          "count": 2,
+          "milliseconds": 308.02980000000025
+        },
+        "for-each-ref": {
+          "count": 1,
+          "milliseconds": 456.46080000000075
+        }
+      },
+      "rawEvidence": ".local/review-latency-measure-t06/r-1ta0nH/measure.json"
+    }
+  },
+  "exactMatch": {
+    "reviewId": "1c5eaa3ca8b620e988fff292a62bf7e6e3140285b9707372814f63422a56438f",
+    "commitId": "1819d475e285f221c39ad8178c50783f20cd00c0",
+    "patchSha256": "d94f02e0dbddc6a47dc230137e20c3caea5dca7c9df1bdbd7fcd3d74243566ac",
+    "commitReplayVerified": true
+  },
+  "testRun": {
+    "tests": 31,
+    "pass": 31,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "files": [
+      "review",
+      "apply",
+      "dashboard",
+      "managed-scope",
+      "session-rename",
+      "session-approval"
+    ],
+    "log": ".local/review-latency-measure-t06/functional-tests.txt"
+  }
+}

@@ -1,0 +1,8 @@
+{"sequence":1,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:51:42.728Z","type":"session.started","baselineHash":"b3a912f007a0035f2c28515f17328ff19a4fa81d74adb7859f09fcfc61e69b4b"}
+{"sequence":2,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:52:07.224Z","type":"action.requested","actionId":"exec-c5e6cea6-7b33-4b81-8255-1feb2ceb5da4","fingerprint":"a17a765b1a761bcd45029e1e0376a2c3787c99b110172855603a859d195dd2ca"}
+{"sequence":3,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:52:07.224Z","type":"action.denied","actionId":"exec-c5e6cea6-7b33-4b81-8255-1feb2ceb5da4"}
+{"sequence":4,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:52:12.203Z","type":"action.requested","actionId":"exec-c98bc016-f65d-4561-96cc-e3b4129ed8a4","fingerprint":"e00fc8bcffa4e5ea949f77f8cfedbf32ef60fbf3e10e1199ddb632e5699080b4"}
+{"sequence":5,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:52:12.206Z","type":"action.allowed","actionId":"exec-c98bc016-f65d-4561-96cc-e3b4129ed8a4"}
+{"sequence":6,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:52:12.207Z","type":"action.executed","actionId":"exec-c98bc016-f65d-4561-96cc-e3b4129ed8a4","digest":"2b7838fc914bf1c8670a46e49f13e6ff36a11dc97a3c0e2d0154f4c4c8481a65"}
+{"sequence":7,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:52:15.341Z","type":"recovery.started"}
+{"sequence":8,"sessionId":"482c11b7-9753-40d2-a4d8-c6f620806acf","at":"2026-11-17T22:52:15.344Z","type":"recovery.verified","baselineHash":"b3a912f007a0035f2c28515f17328ff19a4fa81d74adb7859f09fcfc61e69b4b"}

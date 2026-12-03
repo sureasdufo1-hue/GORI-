@@ -1,0 +1,25 @@
+{
+  "current": "2",
+  "releases": {
+    "1": {
+      "restore-reviewed.ps1": "231ad1f8bad19bab1ed8cab02803c04a76a29a566f48e7949d816911bf04bac2",
+      "ReviewedRestore.cs": "f9c497ce526ad241d7d5953e390df3062e23a342689ef0aad7a70cc8183237f3"
+    },
+    "2": {
+      "restore-reviewed.ps1": "9bcc249ef92c2fc85dca8c2fcff3db373ab89ba64f8bbc50e8a52fed03b4ffa2",
+      "ReviewedRestore.cs": "f9c497ce526ad241d7d5953e390df3062e23a342689ef0aad7a70cc8183237f3"
+    },
+    "3": {
+      "ReviewedRestore.cs": "d316e31b96c1dff2de4fb80e506be4e04f53614e9de33b1cedf66926d7c54f9b",
+      "restore-reviewed.ps1": "25a3c0d32389147ba02f173a2a31db20a21bf1d4c0c2dc58f7456b017978c23e"
+    },
+    "4": {
+      "ReviewedRestore.cs": "82e2bb84d1d76fec600c622386279a78e6d21d02ce5207735b1f5dd96391689d",
+      "restore-reviewed.ps1": "da12269d4328f79dd5b2ac9d4e41b75e19eb736e7b3ed26e71d05b1fdec7f02d"
+    },
+    "5": {
+      "ReviewedRestore.cs": "ce9043898c1bf75ca128b5ecbcf6873820ea2af3804e98233cb838e43837166e",
+      "restore-reviewed.ps1": "495d7018553441e0edd170dd8d898c222b5bf866d62284666199d5d4de06cc7a"
+    }
+  }
+}

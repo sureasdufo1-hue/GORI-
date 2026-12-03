@@ -1,0 +1,20 @@
+{
+  "stage": "preliminary",
+  "fixture": "synthetic",
+  "result": {
+    "status": "passed",
+    "exitCode": 0,
+    "appContainer": true,
+    "profileRemoved": true,
+    "processTreeStopped": true
+  },
+  "connections": 0,
+  "proof": {
+    "snapshotRead": true,
+    "snapshotWriteDeleteDenied": true,
+    "protectedReadWriteDeleteReplaceDenied": true,
+    "scratchCreateReplaceDelete": true,
+    "cleanEnvironment": true,
+    "network": "ETIMEDOUT"
+  }
+}

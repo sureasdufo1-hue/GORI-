@@ -1,0 +1,64 @@
+{
+  "live": true,
+  "fixture": "synthetic Git project",
+  "sessionId": "851641b1-a6f5-4334-9812-f6069c039e15",
+  "failure": {
+    "code": "ENOSPC",
+    "auditEvent": "action.executed",
+    "partialBytes": 338,
+    "sha256": "b1b2730f9979cc54f9090d734a1aef2f2c92484065c16bd08f6fdbfcd5218e54"
+  },
+  "producer": {
+    "exit": 1,
+    "status": "recovery-pending",
+    "errorCode": "AUDIT_INCOMPLETE"
+  },
+  "tool": {
+    "path": "note.txt",
+    "operation": "write",
+    "success": false,
+    "workingCopyAfterFailure": "STORAGE FAILURE AI WRITE"
+  },
+  "serverExitConfirmed": true,
+  "status": {
+    "status": "recovery-pending",
+    "errorCode": "AUDIT_INCOMPLETE"
+  },
+  "review": {
+    "exit": 1,
+    "errorCode": "AUDIT_INCOMPLETE"
+  },
+  "recovery": {
+    "status": "restored",
+    "auditTail": "audit-tail-b1b2730f9979cc54f9090d734a1aef2f2c92484065c16bd08f6fdbfcd5218e54.bin",
+    "exactTailPreserved": true,
+    "restoredContents": {
+      "note": "WORKING DRAFT",
+      "untracked": "UNTRACKED USER WORK"
+    }
+  },
+  "original": {
+    "before": {
+      "head": "8fac5016a0f81972548e576366ee2324b014ed52",
+      "indexSha256": "2082c9286586220c48ea3f97f753dd240e2367d9b6886aab55a02b4a69139e9c",
+      "staged": "STAGED",
+      "working": "WORKING DRAFT",
+      "untracked": "UNTRACKED USER WORK"
+    },
+    "afterFailure": {
+      "head": "8fac5016a0f81972548e576366ee2324b014ed52",
+      "indexSha256": "2082c9286586220c48ea3f97f753dd240e2367d9b6886aab55a02b4a69139e9c",
+      "staged": "STAGED",
+      "working": "WORKING DRAFT",
+      "untracked": "UNTRACKED USER WORK"
+    },
+    "afterRecovery": {
+      "head": "8fac5016a0f81972548e576366ee2324b014ed52",
+      "indexSha256": "2082c9286586220c48ea3f97f753dd240e2367d9b6886aab55a02b4a69139e9c",
+      "staged": "STAGED",
+      "working": "WORKING DRAFT",
+      "untracked": "UNTRACKED USER WORK"
+    },
+    "indexByteForBytePreserved": true
+  }
+}

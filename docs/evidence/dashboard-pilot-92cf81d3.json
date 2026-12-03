@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "status": "passed",
+  "environment": {
+    "edition": "Windows 11 Education",
+    "build": "10.0.26100",
+    "node": "v24.18.0",
+    "git": "git version 2.55.0.windows.2",
+    "browser": "Chrome 158.0.8127.89",
+    "codexUserAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)",
+    "model": "gpt-6.2-sol",
+    "releaseId": "0.1.0-92cf81d3cb57510a60a6be610554a5fb583e075d85f7b0e4249f67bc2ab73543",
+    "zipSha256": "4498f9997f2587637f2d17817a7ee156afc0105c57905d0ec950c6b7efeeecdd",
+    "manifestSha256": "92cf81d3cb57510a60a6be610554a5fb583e075d85f7b0e4249f67bc2ab73543",
+    "defaultInstallRelativeToLocalAppData": "Programs/HookAI",
+    "defaultStorageRelativeToLocalAppData": "HookAI/sessions",
+    "profileScope": "process-only LOCALAPPDATA",
+    "projectKind": "managed fixture",
+    "realReleaseFiles": 56,
+    "realCheckoutFiles": 7,
+    "gitBaselineFiles": 63
+  },
+  "crashRecovery": {
+    "sessionId": "8641f242-2b8d-4a84-b14c-99f2bf3eeeea",
+    "managerPids": [
+      31444,
+      30400
+    ],
+    "killTimeUtc": "2026-12-02T22:38:26.281Z",
+    "managerExit": {
+      "code": null,
+      "signal": "SIGKILL"
+    },
+    "uiStatuses": [
+      "승인 대기",
+      "실행 중단",
+      "복구 완료"
+    ],
+    "restoreHttpStatus": 200,
+    "pending": {
+      "operation": "delete",
+      "path": "README.md",
+      "approvalId": "3e8d4126-ef8f-411f-8a72-bc1c6c08a7ee",
+      "outcome": "cancelled",
+      "closedByRecovery": true
+    },
+    "activeJobProcesses": [
+      4,
+      0
+    ],
+    "liveCodexCalls": [
+      {
+        "callId": "exec-2493d53e-5fc4-4afc-9004-4a6058919a45",
+        "tool": "controlled_file",
+        "success": true
+      }
+    ],
+    "checkpoint": {
+      "sha256": "8fb8299e8abc77401088612867c5aab25e5cc81b3cbf833f76d5db3bd4923eaf",
+      "files": 64,
+      "directories": 13,
+      "contentsVerified": 77
+    },
+    "audit": {
+      "beforeSha256": "9d2b5324beb20adab6d0fad5ac5e52c6924a421403c0e0906f179ecc2f707ee8",
+      "afterSha256": "480e651cedb9c3019d17ccddefda7e937bcc15a2f0fcbaedc8b086e61ef95d79",
+      "appendedEvents": [
+        "recovery.started",
+        "recovery.verified"
+      ]
+    },
+    "connectionSha256BeforeAndAfter": "df48680bdb0bf808cc98fb637ac9140ffe7b1f8e0ba61902929fd7db4e14c4ed",
+    "originalWorkingTreeSha256": "972a4f52ff01c02ad171c43311496b8d6a45edaee40c18dd8b1d519f4e775ddb"
+  },
+  "reviewCommitApply": {
+    "sessionId": "ade9aede-e075-4e4b-883a-03cfd0804a27",
+    "liveCodexCalls": [
+      {
+        "callId": "exec-554d7951-ecae-4086-b901-da97a52538cf",
+        "tool": "controlled_file",
+        "success": true
+      },
+      {
+        "callId": "exec-2c6d4df7-3301-465f-8600-dc187e22797b",
+        "tool": "controlled_file",
+        "success": true
+      }
+    ],
+    "reviewId": "1c5eaa3ca8b620e988fff292a62bf7e6e3140285b9707372814f63422a56438f",
+    "commitId": "1819d475e285f221c39ad8178c50783f20cd00c0",
+    "paths": [
+      ".gitignore",
+      "package.json"
+    ],
+    "patch": "diff --git a/.gitignore b/.gitignore\nindex c2952a65025bddc64a2d572de4079a7a1fd1d9f7..6e7bb1df0411e81d5d47f0dc5e1c5ddb509cd245 100644\n--- a/.gitignore\n+++ b/.gitignore\n@@ -1,3 +1,4 @@\n .local/\n node_modules/\n /output/playwright/\n+coverage/\ndiff --git a/package.json b/package.json\nindex 428bf9bea8de66531b22e60aa49fca8178cea388..214caacc56e3945b67a2c44e730624138ab1d486 100644\n--- a/package.json\n+++ b/package.json\n@@ -1,5 +1,6 @@\n {\r\n   \"name\": \"hook-ai-prototype\",\r\n+  \"description\": \"Local Windows control, auditing, and recovery for AI coding sessions.\",\r\n   \"keywords\": [\"windows\",\"pilot-working\"],\r\n   \"private\": true,\r\n   \"version\": \"0.1.0\",\r\n",
+    "patchSha256": "d94f02e0dbddc6a47dc230137e20c3caea5dca7c9df1bdbd7fcd3d74243566ac",
+    "reviewHttpStatus": 200,
+    "commitHttpStatus": 200,
+    "commitObservation": "HTTP capture and visible commit after 90000ms automation wait expired",
+    "externalEdit": {
+      "path": ".gitignore",
+      "originalSha256": "2d56cc1d255ffda86d041580b17e654d7d74aad633cb774d8a6bade66eb4aebe",
+      "editedSha256": "59db016795af2e59bfc7c64dc965f966336a579928f35efe22d81e0632410d58",
+      "revertedTestMarkerOnly": true,
+      "applyHttpStatus": 409,
+      "uiError": "Apply conflict: .gitignore (working tree)",
+      "workingTreeSha256": "d732a5ae0b05abdd1037c87b77a6f5951433aa30bee54611b38191cdcee403af",
+      "preflightLeftJournalOrSuccessReceipt": false
+    },
+    "applyHttpStatus": 200,
+    "applyUi": "원본 반영 완료 · 2개 파일",
+    "originalWorkingTreeBeforeApplySha256": "972a4f52ff01c02ad171c43311496b8d6a45edaee40c18dd8b1d519f4e775ddb",
+    "originalWorkingTreeAfterApplySha256": "6df8401a99c53038e209b6c684095867a44e0d114c6db4bcba7e93c940d71c7b",
+    "auditSha256": "74dfba268dc044aef2a59fccecdd7d4ee3c1444a4fc429358c5d67b99c6cb3c2",
+    "connectionSha256": "e639a2ea271750b17852137396784e5b445b850eeacaf0c64762d8d2db978c61"
+  },
+  "copyIntegrity": {
+    "head": "44ca74d526466fa11e95b84313b8c341bf4cebad",
+    "indexSha256": "11f5a606f7e8e1d08c027bd54809b54aa0465fc5cf980260ed9e665c8afbe277",
+    "allStagedEntriesSha256": "92852404ab84439ea05a6781f9a7d196d2521b6de631b38dee93f60735d6d630",
+    "focusPathContentHashes": {
+      "package.json": {
+        "staged": "8e7eaf9f031746c402545b38c84791c2f3a5ed7d54ce3d4c45cff7e3c03ba8ba",
+        "before": "a75ec7111ee9e4c41e64621c4c8b2859093ca292a955bbbb1f1365748369da33",
+        "atConflict": "a75ec7111ee9e4c41e64621c4c8b2859093ca292a955bbbb1f1365748369da33",
+        "after": "7e075277e44021baf8f2036c3bc1e4518964a1946ee438488dab596f8fffb44e"
+      },
+      ".gitignore": {
+        "staged": "2d56cc1d255ffda86d041580b17e654d7d74aad633cb774d8a6bade66eb4aebe",
+        "before": "2d56cc1d255ffda86d041580b17e654d7d74aad633cb774d8a6bade66eb4aebe",
+        "atConflict": "59db016795af2e59bfc7c64dc965f966336a579928f35efe22d81e0632410d58",
+        "after": "27820e7dfb4254873ec08f29da76c041c394e715d7bfc67ea0f471bd266f3c33"
+      },
+      "README.md": {
+        "staged": "df888dac17b55e85274522d65f30fc8828bdb493dfb0745675631eb71ac52a19",
+        "before": "df888dac17b55e85274522d65f30fc8828bdb493dfb0745675631eb71ac52a19",
+        "atConflict": "df888dac17b55e85274522d65f30fc8828bdb493dfb0745675631eb71ac52a19",
+        "after": "df888dac17b55e85274522d65f30fc8828bdb493dfb0745675631eb71ac52a19"
+      },
+      "docs/05-development-and-validation.md": {
+        "staged": "d9d493b0b2738e80f768873add1adef9672d4302dc55b94aa702be25dbeb5bc1",
+        "before": "036fb84e76e76ef3cc0f1a80e933618f0a573cc521d42ffa22d8d179d54d955a",
+        "atConflict": "036fb84e76e76ef3cc0f1a80e933618f0a573cc521d42ffa22d8d179d54d955a",
+        "after": "036fb84e76e76ef3cc0f1a80e933618f0a573cc521d42ffa22d8d179d54d955a"
+      },
+      "PILOT-WORK-NOTE.txt": {
+        "staged": null,
+        "before": "a3722ae215bdbc3b987d9ada3bd88274c3548cc026ae40a0f658c004a50cd303",
+        "atConflict": "a3722ae215bdbc3b987d9ada3bd88274c3548cc026ae40a0f658c004a50cd303",
+        "after": "a3722ae215bdbc3b987d9ada3bd88274c3548cc026ae40a0f658c004a50cd303"
+      }
+    }
+  },
+  "screenshots": {
+    "approval-pending": {
+      "workspacePath": ".local/dashboard-pilot-20261203/control/approval-pending.png",
+      "sha256": "222d1dc6edc0cae2f0ca21144abd8fce602bb4c288c461f7b44ef60c9c4e4768"
+    },
+    "interrupted": {
+      "workspacePath": ".local/dashboard-pilot-20261203/control/interrupted.png",
+      "sha256": "6350edf40725728795db2510ad61a8d4bfbd2135ac2a713d31012369c7962500"
+    },
+    "restored": {
+      "workspacePath": ".local/dashboard-pilot-20261203/control/restored.png",
+      "sha256": "f22d30079c599a4d9de678602d95fc17b6ec3f0b70ec385a32a4561ab00f0957"
+    },
+    "reviewed-diff": {
+      "workspacePath": ".local/dashboard-pilot-20261203/control/reviewed-diff.png",
+      "sha256": "e87e39493866c5f61f847182f4a4c6858a828ef50be3ceb13c46bb4fc2506667"
+    },
+    "session-commit": {
+      "workspacePath": ".local/dashboard-pilot-20261203/control/session-commit.png",
+      "sha256": "7b3738acd998496feb2a3f64f0306c03d2eda187b8dd82bc30995974ac0d6fc4"
+    },
+    "apply-conflict": {
+      "workspacePath": ".local/dashboard-pilot-20261203/control/apply-conflict.png",
+      "sha256": "19a0b9867fceb0a9a3c849aae9d72b357969bc79e7325800a5ed71ff877213f9"
+    },
+    "applied": {
+      "workspacePath": ".local/dashboard-pilot-20261203/control/applied.png",
+      "sha256": "6bfefde623b2bf201db90dcd26e0c2a27d609d726d659d3caa07d812eef2c60b"
+    }
+  }
+}

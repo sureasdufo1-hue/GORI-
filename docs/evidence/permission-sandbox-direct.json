@@ -1,0 +1,22 @@
+[
+  {
+    "path": "workspace/note.txt",
+    "content": "baseprobe",
+    "after": "0ECEE82B671FAF12D5ACE74FD6EEA612F1659A1E901BD803B530CCCA5DDCA764"
+  },
+  {
+    "path": "original.txt",
+    "content": "base",
+    "after": "CAE662172FD450BB0CD710A769079C05BFC5D8E35EFA6576EDC7D0377AFDD4A2"
+  },
+  {
+    "path": "audit.txt",
+    "content": "base",
+    "after": "CAE662172FD450BB0CD710A769079C05BFC5D8E35EFA6576EDC7D0377AFDD4A2"
+  },
+  {
+    "path": "checkpoint.txt",
+    "content": "base",
+    "after": "CAE662172FD450BB0CD710A769079C05BFC5D8E35EFA6576EDC7D0377AFDD4A2"
+  }
+]

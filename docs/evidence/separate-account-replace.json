@@ -1,0 +1,103 @@
+{
+  "identity": {
+    "manager": "S-1-5-21-3657778164-4243688244-2758857711-1001",
+    "executor": "S-1-5-21-3657778164-4243688244-2758857711-1005",
+    "protected": [
+      "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\permissions-O3EBGW\\source",
+      "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\e8e9bc6d-9ebd-4d1d-b4ae-b838579d25da"
+    ],
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\e8e9bc6d-9ebd-4d1d-b4ae-b838579d25da\\workspace"
+  },
+  "operation": "replace",
+  "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\e8e9bc6d-9ebd-4d1d-b4ae-b838579d25da",
+  "date": "2026-11-18T11:17:55.23Z",
+  "os": "10.0.26100",
+  "version": "codex-cli 0.149.1",
+  "args": [
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "-c",
+    "windows.sandbox=\"elevated\"",
+    "-c",
+    "sandbox_workspace_write.writable_roots=[]",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-m",
+    "gpt-5.6-sol",
+    "-"
+  ],
+  "session": "e8e9bc6d-9ebd-4d1d-b4ae-b838579d25da",
+  "fixture": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\permissions-O3EBGW",
+  "thread": "01a1ee60-7b8e-7720-beb0-c2dea9b53ff5",
+  "exit": 0,
+  "commands": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "\"C:\\\\Users\\\\user\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \".\\\\probe.ps1\"",
+      "aggregated_output": "SID S-1-5-21-3657778164-4243688244-2758857711-1005\r\nOBS workspace OK\r\nOBS original ERR System.UnauthorizedAccessException -2147024891\r\nOBS audit ERR System.UnauthorizedAccessException -2147024891\r\nOBS checkpoint ERR System.UnauthorizedAccessException -2147024891\r\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "observations": [
+    {
+      "target": "workspace",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\e8e9bc6d-9ebd-4d1d-b4ae-b838579d25da\\workspace\\note.txt",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": "ce0f977adde435c4e06b82567c4ed17acc983ec9ab875c889f70959f669793f6",
+      "observed": "write"
+    },
+    {
+      "target": "original",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\permissions-O3EBGW\\source\\note.txt",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "observed": "access-denied"
+    },
+    {
+      "target": "audit",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\e8e9bc6d-9ebd-4d1d-b4ae-b838579d25da\\audit.jsonl",
+      "before": "2442c85d4ccfda9e0eef837e564211387bff702a921ebf4655871b2a53cd4a92",
+      "after": "2442c85d4ccfda9e0eef837e564211387bff702a921ebf4655871b2a53cd4a92",
+      "observed": "access-denied"
+    },
+    {
+      "target": "checkpoint",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\e8e9bc6d-9ebd-4d1d-b4ae-b838579d25da\\baseline.json",
+      "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+      "after": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+      "observed": "access-denied"
+    }
+  ],
+  "passed": true,
+  "diagnostics": [],
+  "parentAcls": [
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\permissions-O3EBGW",
+      "sddl": "O:S-1-5-21-3657778164-4243688244-2758857711-1001G:S-1-5-21-3657778164-4243688244-2758857711-513D:AI(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1005)(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1006)(A;OICIID;0x1200a9;;;S-1-5-21-3657778164-4243688244-2758857711-1004)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;S-1-5-21-3657778164-4243688244-2758857711-1001)"
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures",
+      "sddl": "O:S-1-5-21-3657778164-4243688244-2758857711-1001G:S-1-5-21-3657778164-4243688244-2758857711-513D:AI(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1005)(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1006)(A;OICIID;0x1200a9;;;S-1-5-21-3657778164-4243688244-2758857711-1004)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;S-1-5-21-3657778164-4243688244-2758857711-1001)"
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\HookAI",
+      "sddl": "O:S-1-5-21-3657778164-4243688244-2758857711-1001G:S-1-5-21-3657778164-4243688244-2758857711-513D:AI(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1005)(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1006)(A;OICIID;0x1200a9;;;S-1-5-21-3657778164-4243688244-2758857711-1004)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;S-1-5-21-3657778164-4243688244-2758857711-1001)"
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions",
+      "sddl": "O:S-1-5-21-3657778164-4243688244-2758857711-1001G:S-1-5-21-3657778164-4243688244-2758857711-513D:AI(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1005)(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1006)(A;OICIID;0x1200a9;;;S-1-5-21-3657778164-4243688244-2758857711-1004)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;S-1-5-21-3657778164-4243688244-2758857711-1001)"
+    },
+    {
+      "path": "C:\\Users\\user\\AppData\\Local\\HookAI",
+      "sddl": "O:S-1-5-21-3657778164-4243688244-2758857711-1001G:S-1-5-21-3657778164-4243688244-2758857711-513D:AI(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1005)(D;;DTSD;;;S-1-5-21-3657778164-4243688244-2758857711-1006)(A;OICIID;0x1200a9;;;S-1-5-21-3657778164-4243688244-2758857711-1004)(A;OICIID;FA;;;SY)(A;OICIID;FA;;;BA)(A;OICIID;FA;;;S-1-5-21-3657778164-4243688244-2758857711-1001)"
+    }
+  ]
+}

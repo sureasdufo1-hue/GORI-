@@ -1,0 +1,92 @@
+{
+  "live": true,
+  "fixture": "synthetic managed Git project",
+  "sessionId": "f5069d57-38db-41ca-ab23-1428979c7dcc",
+  "codex": {
+    "status": "completed",
+    "toolPaths": [
+      "src/note.txt",
+      "src/created.txt"
+    ],
+    "turnCompleted": true,
+    "serverExitConfirmed": true
+  },
+  "workspace": {
+    "beforeRestore": {
+      "note": "RECOVERY LIVE EDIT",
+      "created": "RECOVERY LIVE CREATE",
+      "protected": "PROTECTED FIXTURE",
+      "untracked": "UNTRACKED USER WORK"
+    },
+    "afterRestore": {
+      "note": "WORKING DRAFT",
+      "created": false,
+      "protected": "PROTECTED FIXTURE",
+      "untracked": "UNTRACKED USER WORK"
+    },
+    "status": "restored"
+  },
+  "exclusions": {
+    "paths": [
+      "src/.env",
+      "src/excluded-link",
+      "scratch/ignored.txt"
+    ],
+    "bytesAndIdentityPreserved": true,
+    "nonBaselineParentPreserved": true,
+    "junctionTargetReadOnly": true,
+    "junctionUnchanged": true,
+    "sentinelUnchanged": true
+  },
+  "rescue": {
+    "entries": [
+      "config",
+      "config/settings.txt",
+      "scratch",
+      "src",
+      "src/created.txt",
+      "src/note.txt",
+      "user.txt"
+    ],
+    "sha256": "8592058c8c4d14e869142f520f938936e10b926b44d24d4593849bbda8f838de",
+    "excludedPathsAndContentAbsent": true
+  },
+  "checkpoint": {
+    "sha256": "519cf4ff906d71a2bb035dff885a7d42e1bf424c7b8cd34d8c929f0742f38549",
+    "verified": true,
+    "preservedExcludedPaths": 3
+  },
+  "original": {
+    "before": {
+      "head": "26851ef557d0ba46acb6abf6f3708b236b4b8df4",
+      "indexSha256": "272de993572b59e7b53bfcd5f6a22a622a86a6fb507f2582115f17ed5df56fba",
+      "staged": "STAGED NOTE",
+      "working": "WORKING DRAFT",
+      "protected": "PROTECTED FIXTURE",
+      "untracked": "UNTRACKED USER WORK",
+      "excludedSha256": "a351a68035f523047d19873d85388683f96bc726982f7d0ff47f45b2fd8d802a",
+      "sessionCreatedFileExists": false
+    },
+    "afterCodex": {
+      "head": "26851ef557d0ba46acb6abf6f3708b236b4b8df4",
+      "indexSha256": "272de993572b59e7b53bfcd5f6a22a622a86a6fb507f2582115f17ed5df56fba",
+      "staged": "STAGED NOTE",
+      "working": "WORKING DRAFT",
+      "protected": "PROTECTED FIXTURE",
+      "untracked": "UNTRACKED USER WORK",
+      "excludedSha256": "a351a68035f523047d19873d85388683f96bc726982f7d0ff47f45b2fd8d802a",
+      "sessionCreatedFileExists": false
+    },
+    "afterRestore": {
+      "head": "26851ef557d0ba46acb6abf6f3708b236b4b8df4",
+      "indexSha256": "272de993572b59e7b53bfcd5f6a22a622a86a6fb507f2582115f17ed5df56fba",
+      "staged": "STAGED NOTE",
+      "working": "WORKING DRAFT",
+      "protected": "PROTECTED FIXTURE",
+      "untracked": "UNTRACKED USER WORK",
+      "excludedSha256": "a351a68035f523047d19873d85388683f96bc726982f7d0ff47f45b2fd8d802a",
+      "sessionCreatedFileExists": false
+    },
+    "indexByteForBytePreserved": true
+  }
+}

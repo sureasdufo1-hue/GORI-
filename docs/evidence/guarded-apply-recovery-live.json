@@ -1,0 +1,216 @@
+{
+  "live": true,
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-5.6-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a1eed8-3c75-71f2-9647-651bf863fe35",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-f7af3d00-d1c2-4ffe-81ae-b01d62c8c761",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-800d6dd6-0b91-425f-b2a3-2975c7edb448",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-a3d4d817-9b3c-4b6b-a6b3-43dbb5152fe4",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\7f894a26-c2b1-434c-9755-cb1c7bdf2b0f",
+  "commit": "ed38be0fa94c8f022f0a33b595f00b4ccf1aac62",
+  "before": {
+    "head": "8675102eb0a68888af8b9abe5216163d22a2bfb1",
+    "index": "1258a7caa46993b9610e96e1c6935c54d4ec9e01ab95f3080ae819de3c162191",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "DRAFT",
+    "b": "B_WORKING_DRAFT",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "events": [
+    {
+      "phase": "apply",
+      "operation": "modify",
+      "name": "b.txt",
+      "writerPid": 29720,
+      "exit": 1,
+      "interruption": null,
+      "message": "File changed since review; review again; recovery conflicts: b.txt",
+      "after": {
+        "head": "8675102eb0a68888af8b9abe5216163d22a2bfb1",
+        "index": "1258a7caa46993b9610e96e1c6935c54d4ec9e01ab95f3080ae819de3c162191",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "DRAFT",
+        "b": "apply external modify",
+        "c": null,
+        "keep": "new unrelated draft"
+      },
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "7f894a26-c2b1-434c-9755-cb1c7bdf2b0f",
+        "commit": "ed38be0fa94c8f022f0a33b595f00b4ccf1aac62",
+        "restored": [
+          "a.txt"
+        ],
+        "conflicts": [
+          "b.txt"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "phase": "apply",
+      "operation": "replace",
+      "name": "b.txt",
+      "writerPid": 23512,
+      "exit": 1,
+      "interruption": null,
+      "message": "File changed since review; review again; recovery conflicts: b.txt",
+      "after": {
+        "head": "8675102eb0a68888af8b9abe5216163d22a2bfb1",
+        "index": "1258a7caa46993b9610e96e1c6935c54d4ec9e01ab95f3080ae819de3c162191",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "DRAFT",
+        "b": "apply external replace",
+        "c": null,
+        "keep": "new unrelated draft"
+      },
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "7f894a26-c2b1-434c-9755-cb1c7bdf2b0f",
+        "commit": "ed38be0fa94c8f022f0a33b595f00b4ccf1aac62",
+        "restored": [
+          "a.txt"
+        ],
+        "conflicts": [
+          "b.txt"
+        ],
+        "resolutions": []
+      }
+    },
+    {
+      "phase": "recover-apply",
+      "operation": "modify",
+      "name": "a.txt",
+      "writerPid": 21624,
+      "exit": 2,
+      "interruption": {
+        "partial": {
+          "head": "8675102eb0a68888af8b9abe5216163d22a2bfb1",
+          "index": "1258a7caa46993b9610e96e1c6935c54d4ec9e01ab95f3080ae819de3c162191",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "message": "",
+      "after": {
+        "head": "8675102eb0a68888af8b9abe5216163d22a2bfb1",
+        "index": "1258a7caa46993b9610e96e1c6935c54d4ec9e01ab95f3080ae819de3c162191",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "recover-apply external modify",
+        "b": "B_WORKING_DRAFT",
+        "c": null,
+        "keep": "new unrelated draft"
+      },
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "7f894a26-c2b1-434c-9755-cb1c7bdf2b0f",
+        "commit": "ed38be0fa94c8f022f0a33b595f00b4ccf1aac62",
+        "restored": [
+          "b.txt"
+        ],
+        "conflicts": [
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "a.txt",
+            "message": "File changed since review; review again"
+          }
+        ]
+      }
+    },
+    {
+      "phase": "recover-apply",
+      "operation": "replace",
+      "name": "a.txt",
+      "writerPid": 27560,
+      "exit": 2,
+      "interruption": {
+        "partial": {
+          "head": "8675102eb0a68888af8b9abe5216163d22a2bfb1",
+          "index": "1258a7caa46993b9610e96e1c6935c54d4ec9e01ab95f3080ae819de3c162191",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "message": "",
+      "after": {
+        "head": "8675102eb0a68888af8b9abe5216163d22a2bfb1",
+        "index": "1258a7caa46993b9610e96e1c6935c54d4ec9e01ab95f3080ae819de3c162191",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "recover-apply external replace",
+        "b": "B_WORKING_DRAFT",
+        "c": null,
+        "keep": "new unrelated draft"
+      },
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "7f894a26-c2b1-434c-9755-cb1c7bdf2b0f",
+        "commit": "ed38be0fa94c8f022f0a33b595f00b4ccf1aac62",
+        "restored": [
+          "b.txt"
+        ],
+        "conflicts": [
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "a.txt",
+            "message": "File changed since review; review again"
+          }
+        ]
+      }
+    }
+  ]
+}

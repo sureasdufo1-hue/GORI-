@@ -1,0 +1,106 @@
+{
+  "live": true,
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-5.6-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a1eec8-77d9-7080-a11b-36d2022e9060",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-36bf1b55-254f-4dc1-86f5-571430ba3ab7",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-4a14f21d-160c-4268-a430-603f10475670",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-8d7203dd-4d86-49b2-b1c4-6f5e401cc34e",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\3ae28306-48d4-4d76-881a-95c6911d6557",
+  "commit": "b69316e2c674d3ac9360747ec7d2edef4de11fd1",
+  "before": {
+    "head": "672250c777999ea01ada914dd80038d993acd061",
+    "index": "e8cbbd715713d54bf06532b68dab970147b236616ceb7c87a76091a6b6fa4e99",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "DRAFT",
+    "b": "B_WORKING_DRAFT",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "events": [
+    {
+      "name": "a.txt",
+      "operation": "modify",
+      "writerPid": 29572,
+      "exit": 1,
+      "message": "File changed since review; review again",
+      "after": {
+        "head": "672250c777999ea01ada914dd80038d993acd061",
+        "index": "e8cbbd715713d54bf06532b68dab970147b236616ceb7c87a76091a6b6fa4e99",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "external modify",
+        "b": "replacement after crash",
+        "c": "AI C",
+        "keep": "new unrelated draft"
+      },
+      "conflicts": [
+        "a.txt",
+        "b.txt"
+      ]
+    },
+    {
+      "name": "b.txt",
+      "operation": "replace",
+      "writerPid": 26076,
+      "exit": 1,
+      "message": "File changed since review; review again",
+      "after": {
+        "head": "672250c777999ea01ada914dd80038d993acd061",
+        "index": "e8cbbd715713d54bf06532b68dab970147b236616ceb7c87a76091a6b6fa4e99",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "external modify",
+        "b": "external replace",
+        "c": "AI C",
+        "keep": "new unrelated draft"
+      },
+      "conflicts": [
+        "a.txt",
+        "b.txt"
+      ]
+    }
+  ],
+  "afterFreshReview": {
+    "head": "672250c777999ea01ada914dd80038d993acd061",
+    "index": "e8cbbd715713d54bf06532b68dab970147b236616ceb7c87a76091a6b6fa4e99",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "DRAFT",
+    "b": "external replace",
+    "c": "AI C",
+    "keep": "new unrelated draft"
+  }
+}

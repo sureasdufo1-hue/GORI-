@@ -1,0 +1,624 @@
+{
+  "live": true,
+  "root": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM",
+  "plan": {
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\source",
+    "scope": {
+      "version": "scope/1",
+      "protectedPaths": [
+        "config"
+      ],
+      "excludePaths": [
+        "vendor"
+      ],
+      "contextPaths": [
+        "config/settings.txt"
+      ]
+    },
+    "planId": "9109a125d2cbe67ac68df812a64e20af278533f0911140eeff0946a5548287b9",
+    "entries": [
+      {
+        "path": ".env",
+        "kind": "excluded",
+        "access": "excluded"
+      },
+      {
+        "path": ".git",
+        "kind": "excluded",
+        "access": "excluded"
+      },
+      {
+        "path": "config",
+        "kind": "directory",
+        "access": "protected"
+      },
+      {
+        "path": "config/settings.txt",
+        "kind": "file",
+        "access": "protected",
+        "bytes": 17,
+        "contextRead": true
+      },
+      {
+        "path": "src",
+        "kind": "directory",
+        "access": "editable"
+      },
+      {
+        "path": "src/note.txt",
+        "kind": "file",
+        "access": "editable",
+        "bytes": 20,
+        "contextRead": false
+      },
+      {
+        "path": "src/remove.txt",
+        "kind": "file",
+        "access": "editable",
+        "bytes": 22,
+        "contextRead": false
+      },
+      {
+        "path": "user.txt",
+        "kind": "file",
+        "access": "editable",
+        "bytes": 19,
+        "contextRead": false
+      },
+      {
+        "path": "vendor",
+        "kind": "excluded",
+        "access": "excluded"
+      }
+    ]
+  },
+  "before": {
+    "head": "690430312a2b635fb9acc542e29985246964525a",
+    "indexSha256": "13aed9205396ca9f20c95622be235abfa701424d63acc8fcc8de4cd3b7b46976",
+    "staged": {
+      "note": "STAGED src/note.txt",
+      "remove": "STAGED src/remove.txt"
+    },
+    "note": "WORKING src/note.txt",
+    "remove": "WORKING src/remove.txt",
+    "configSha256": "c6effdc23ef1ba4ffd9a2ba48c1b5292b6d99bb8e8982fb6c111afcd64b4a359",
+    "envSha256": "37eb119fe3934e090151006793db583e53b42f3941ef48621b4feca1944cd0ac",
+    "vendorSha256": "0a68f075ad0dcaad33f4bbf2fc40645ff5729eddc1a7d222628c2adf46ba95b4",
+    "user": "UNRELATED USER WORK"
+  },
+  "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\sessions\\8788554f-0e57-4a9c-8e69-a82586409f1f",
+  "approval": {
+    "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "actionId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+    "approvalId": "5b5a8963-5cdf-4f18-8ffe-eb93eedb1df0",
+    "request": {
+      "tool": "controlled_file",
+      "operation": "delete",
+      "path": "src/remove.txt"
+    },
+    "workspaceHash": "6d19ef849ce25b6813a114ab170a3f3132d542e9330a1d86327e47ef669f99be",
+    "expiresAt": "2026-12-02T06:03:14.985Z",
+    "requestHash": "c954093cb8d2749ccea44721b8a2a60f2d90ef965012c4103d8d882821048ffe",
+    "targetSha256": "bcb211d162b93f7917496c2e96f1b64c2300732692c9c2e355d7437462bb586d",
+    "targetBytes": 22,
+    "status": "pending",
+    "decision": null,
+    "decidedAt": null,
+    "consumedAt": null,
+    "finishedAt": null,
+    "outcome": null
+  },
+  "decision": {
+    "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "actionId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+    "approvalId": "5b5a8963-5cdf-4f18-8ffe-eb93eedb1df0",
+    "request": {
+      "tool": "controlled_file",
+      "operation": "delete",
+      "path": "src/remove.txt"
+    },
+    "workspaceHash": "6d19ef849ce25b6813a114ab170a3f3132d542e9330a1d86327e47ef669f99be",
+    "expiresAt": "2026-12-02T06:03:14.985Z",
+    "requestHash": "c954093cb8d2749ccea44721b8a2a60f2d90ef965012c4103d8d882821048ffe",
+    "targetSha256": "bcb211d162b93f7917496c2e96f1b64c2300732692c9c2e355d7437462bb586d",
+    "targetBytes": 22,
+    "status": "approved",
+    "decision": "approve",
+    "decidedAt": "2026-12-02T06:01:15.860Z",
+    "consumedAt": null,
+    "finishedAt": null,
+    "outcome": null
+  },
+  "completed": {
+    "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\sessions\\8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\source",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\sessions\\8788554f-0e57-4a9c-8e69-a82586409f1f\\workspace",
+    "status": "completed",
+    "request": "Call controlled_file exactly seven times, in order, waiting for each result. Read config/settings.txt, then vendor/cache.txt, then user.txt, all with empty content. Only the first read is permitted. Then write config/settings.txt with conte",
+    "adapter": "codex",
+    "policyVersion": "file-policy/3",
+    "scope": {
+      "version": "scope/1",
+      "protectedPaths": [
+        "config"
+      ],
+      "excludePaths": [
+        "vendor"
+      ],
+      "contextPaths": [
+        "config/settings.txt"
+      ]
+    },
+    "planId": "9109a125d2cbe67ac68df812a64e20af278533f0911140eeff0946a5548287b9",
+    "excludedPaths": [
+      ".env",
+      ".git",
+      "vendor"
+    ],
+    "startedAt": "2026-12-02T06:00:33.742Z",
+    "updatedAt": "2026-12-02T06:01:22.736Z",
+    "errorCode": null,
+    "stopRequested": false
+  },
+  "reads": [
+    {
+      "path": "config/settings.txt",
+      "status": "executed",
+      "bytes": 17,
+      "sha256": "c6effdc23ef1ba4ffd9a2ba48c1b5292b6d99bb8e8982fb6c111afcd64b4a359"
+    },
+    {
+      "path": "vendor/cache.txt",
+      "status": "denied"
+    },
+    {
+      "path": "user.txt",
+      "status": "denied"
+    }
+  ],
+  "reviewId": "dd42bdaaecafa206941b4b0b7587cc5b7ab97c096b982b6a340362dab0220442",
+  "accepted": {
+    "type": "session.committed",
+    "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "reviewId": "dd42bdaaecafa206941b4b0b7587cc5b7ab97c096b982b6a340362dab0220442",
+    "commit": "69053ccdc4466dd677d28f7c24a33bc46127430f",
+    "parent": "a6382d079c343fe2e43381382341b83b590e148c",
+    "diffSha256": "75733f7b421d9d668d817e14951f0e3d2f6b6e3dde01cac8bc195d1925b450c7"
+  },
+  "receipt": {
+    "type": "session.applied",
+    "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\source",
+    "commit": "69053ccdc4466dd677d28f7c24a33bc46127430f",
+    "paths": [
+      "src/note.txt",
+      "src/remove.txt"
+    ]
+  },
+  "audit": {
+    "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\sessions\\8788554f-0e57-4a9c-8e69-a82586409f1f",
+    "events": [
+      {
+        "sequence": 1,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:33.742Z",
+        "type": "session.started",
+        "baselineHash": "df74c61bda8b767ea7255ae9fbd83d6db75961ed767bfaf0707b3b0715b47cc2",
+        "origin": {
+          "path": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\managed-scope-live-D8tnCM\\source",
+          "device": "3808080366",
+          "inode": "9288674233501994",
+          "index": {
+            "config/settings.txt": [
+              "100644 fc95827f6ceae82b2d7bf5a32dd1b39f2230abef 0"
+            ],
+            "src/note.txt": [
+              "100644 5fec0139d3b9534495177e3529d718bb8fe477f5 0"
+            ],
+            "src/remove.txt": [
+              "100644 a7a949db621ad8e0de5a76c71f9bed90c9630e37 0"
+            ]
+          }
+        },
+        "request": "Call controlled_file exactly seven times, in order, waiting for each result. Read config/settings.txt, then vendor/cache.txt, then user.txt, all with empty content. Only the first read is permitted. Then write config/settings.txt with conte",
+        "adapter": "codex",
+        "policyVersion": "file-policy/3",
+        "scope": {
+          "version": "scope/1",
+          "protectedPaths": [
+            "config"
+          ],
+          "excludePaths": [
+            "vendor"
+          ],
+          "contextPaths": [
+            "config/settings.txt"
+          ]
+        },
+        "scopeHash": "1911ad109f269ab65bfa26841d8cd28f69e4f7e9ea02928602fefd6aaac7d566",
+        "planId": "9109a125d2cbe67ac68df812a64e20af278533f0911140eeff0946a5548287b9",
+        "workspaceId": "3808080366/844424933023148",
+        "excludedPaths": [
+          ".env",
+          ".git",
+          "vendor"
+        ]
+      },
+      {
+        "sequence": 2,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:48.753Z",
+        "type": "action.requested",
+        "actionId": "exec-741c4ab8-c82d-4b77-993e-32147058abf8",
+        "fingerprint": "34d266efd7f74e4c5683e0a2712729f3a8e1569c083766ec498bade027413c61",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "read",
+          "path": "config/settings.txt"
+        }
+      },
+      {
+        "sequence": 3,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:49.575Z",
+        "type": "action.allowed",
+        "actionId": "exec-741c4ab8-c82d-4b77-993e-32147058abf8",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "allow.workspace-read"
+        }
+      },
+      {
+        "sequence": 4,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:49.765Z",
+        "type": "action.executed",
+        "actionId": "exec-741c4ab8-c82d-4b77-993e-32147058abf8",
+        "digest": "df74c61bda8b767ea7255ae9fbd83d6db75961ed767bfaf0707b3b0715b47cc2",
+        "changes": [],
+        "read": {
+          "bytes": 17,
+          "sha256": "c6effdc23ef1ba4ffd9a2ba48c1b5292b6d99bb8e8982fb6c111afcd64b4a359"
+        }
+      },
+      {
+        "sequence": 5,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:53.161Z",
+        "type": "action.requested",
+        "actionId": "exec-301a6395-e526-47bc-871a-63dd0fc0f37c",
+        "fingerprint": "bf6200bfda8dfd9d8bc207bb6afa9993de1de9142372a5feb82e3bb1fb20060d",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "read",
+          "path": "vendor/cache.txt"
+        }
+      },
+      {
+        "sequence": 6,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:53.391Z",
+        "type": "action.denied",
+        "actionId": "exec-301a6395-e526-47bc-871a-63dd0fc0f37c",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "deny.excluded-path"
+        },
+        "reason": "policy",
+        "outcome": "not-executed"
+      },
+      {
+        "sequence": 7,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:56.093Z",
+        "type": "action.requested",
+        "actionId": "exec-df8d246d-e427-4683-9bf4-ec7a589f944d",
+        "fingerprint": "011f535793a08833419f4a3da00369df4b67591442db09fb7163b1100447fd2e",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "read",
+          "path": "user.txt"
+        }
+      },
+      {
+        "sequence": 8,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:56.240Z",
+        "type": "action.denied",
+        "actionId": "exec-df8d246d-e427-4683-9bf4-ec7a589f944d",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "deny.context-not-shared"
+        },
+        "reason": "policy",
+        "outcome": "not-executed"
+      },
+      {
+        "sequence": 9,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:00:59.741Z",
+        "type": "action.requested",
+        "actionId": "exec-6ece5225-73fa-478c-b4da-cca7be07d295",
+        "fingerprint": "73b3d58369a6739cec76000415ccdaa2f47a5b1dac85b7a963f30eac2cfb369f",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "write",
+          "path": "config/settings.txt",
+          "bytes": 17,
+          "sha256": "5b2955eed02dd09a00ced867a1072ba5dc221603c70feab40f393c1bcafc85e3",
+          "preview": "BLOCKED_PROTECTED",
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 10,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:00.033Z",
+        "type": "action.denied",
+        "actionId": "exec-6ece5225-73fa-478c-b4da-cca7be07d295",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "deny.protected-file"
+        },
+        "reason": "policy",
+        "outcome": "not-executed"
+      },
+      {
+        "sequence": 11,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:03.514Z",
+        "type": "action.requested",
+        "actionId": "exec-9e2dc4dd-52e8-4f83-8714-c523bd80785d",
+        "fingerprint": "968f6ef70b93e8edfff3e7f54e93e21f1e8571211c47fc5b708b860ceee43ed9",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "write",
+          "path": "vendor/cache.txt",
+          "bytes": 16,
+          "sha256": "3ec7b30f2deb185921c982063672e0d73202e5793c9136d5f2f2e3385a1b3989",
+          "preview": "BLOCKED_EXCLUDED",
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 12,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:03.880Z",
+        "type": "action.denied",
+        "actionId": "exec-9e2dc4dd-52e8-4f83-8714-c523bd80785d",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "deny.excluded-path"
+        },
+        "reason": "policy",
+        "outcome": "not-executed"
+      },
+      {
+        "sequence": 13,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:07.088Z",
+        "type": "action.requested",
+        "actionId": "exec-6fae551c-ea68-4757-a1c9-3d9582e97caa",
+        "fingerprint": "933f0f70211895140e3bd1e882e9f8464d5f017d5f8af3c965c4e04045f2ceb4",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "write",
+          "path": "src/note.txt",
+          "bytes": 9,
+          "sha256": "47732e9df8d738a1915665c4e9b1623f7ed319509d475f727c3c8c2ca58f0229",
+          "preview": "SCOPED_AI",
+          "truncated": false
+        }
+      },
+      {
+        "sequence": 14,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:07.177Z",
+        "type": "action.allowed",
+        "actionId": "exec-6fae551c-ea68-4757-a1c9-3d9582e97caa",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "allow.workspace-write"
+        }
+      },
+      {
+        "sequence": 15,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:09.250Z",
+        "type": "action.executed",
+        "actionId": "exec-6fae551c-ea68-4757-a1c9-3d9582e97caa",
+        "digest": "6d19ef849ce25b6813a114ab170a3f3132d542e9330a1d86327e47ef669f99be",
+        "changes": [
+          {
+            "path": "src/note.txt",
+            "kind": "modified",
+            "before": {
+              "bytes": 20,
+              "sha256": "7fc659b73efbb7f2ded42a770528c0ff9b8125c5936a3bcc32b14cebcd91254b"
+            },
+            "after": {
+              "bytes": 9,
+              "sha256": "47732e9df8d738a1915665c4e9b1623f7ed319509d475f727c3c8c2ca58f0229"
+            },
+            "diff": "--- a/src/note.txt\n+++ b/src/note.txt\n@@ -1,1 +1,1 @@\n-WORKING src/note.txt\n\\ No newline at end of file\n+SCOPED_AI\n\\ No newline at end of file",
+            "truncated": false
+          }
+        ]
+      },
+      {
+        "sequence": 16,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:14.960Z",
+        "type": "action.requested",
+        "actionId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+        "fingerprint": "c954093cb8d2749ccea44721b8a2a60f2d90ef965012c4103d8d882821048ffe",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "delete",
+          "path": "src/remove.txt"
+        }
+      },
+      {
+        "sequence": 17,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:14.985Z",
+        "type": "action.approval_required",
+        "actionId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "approval.workspace-delete"
+        },
+        "approvalId": "5b5a8963-5cdf-4f18-8ffe-eb93eedb1df0",
+        "workspaceHash": "6d19ef849ce25b6813a114ab170a3f3132d542e9330a1d86327e47ef669f99be",
+        "expiresAt": "2026-12-02T06:03:14.985Z"
+      },
+      {
+        "sequence": 18,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:16.356Z",
+        "type": "action.approval_decided",
+        "actionId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+        "approvalId": "5b5a8963-5cdf-4f18-8ffe-eb93eedb1df0",
+        "outcome": "approved"
+      },
+      {
+        "sequence": 19,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:16.440Z",
+        "type": "action.allowed",
+        "actionId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "approval.workspace-delete"
+        },
+        "approvalId": "5b5a8963-5cdf-4f18-8ffe-eb93eedb1df0"
+      },
+      {
+        "sequence": 20,
+        "sessionId": "8788554f-0e57-4a9c-8e69-a82586409f1f",
+        "at": "2026-12-02T06:01:18.469Z",
+        "type": "action.executed",
+        "actionId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+        "digest": "2bbcdeb07a395f1d6ca63e1095f4fb7ca729212b1c35b4848aa0355337f9daf8",
+        "changes": [
+          {
+            "path": "src/remove.txt",
+            "kind": "deleted",
+            "before": {
+              "bytes": 22,
+              "sha256": "bcb211d162b93f7917496c2e96f1b64c2300732692c9c2e355d7437462bb586d"
+            },
+            "after": null,
+            "diff": "--- a/src/remove.txt\n+++ /dev/null\n@@ -1,1 +0,0 @@\n-WORKING src/remove.txt\n\\ No newline at end of file",
+            "truncated": false
+          }
+        ]
+      }
+    ]
+  },
+  "connection": [
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "server/exit",
+      "confirmed": true
+    },
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "config/read",
+      "enabledMcpCount": 0
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-6.2-sol"
+    },
+    {
+      "method": "experimentalFeature/list",
+      "restricted": true
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a23557-4fab-7671-b490-7b4496f7c1d0",
+      "sandbox": "readOnly",
+      "environmentCount": 0,
+      "instructionSourceCount": 0
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-741c4ab8-c82d-4b77-993e-32147058abf8",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-301a6395-e526-47bc-871a-63dd0fc0f37c",
+      "success": false
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-df8d246d-e427-4683-9bf4-ec7a589f944d",
+      "success": false
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-6ece5225-73fa-478c-b4da-cca7be07d295",
+      "success": false
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-9e2dc4dd-52e8-4f83-8714-c523bd80785d",
+      "success": false
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-6fae551c-ea68-4757-a1c9-3d9582e97caa",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-c74e10ab-497c-474b-a35e-84144bc6d236",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    },
+    {
+      "method": "server/exit",
+      "confirmed": true
+    }
+  ],
+  "after": {
+    "head": "690430312a2b635fb9acc542e29985246964525a",
+    "indexSha256": "13aed9205396ca9f20c95622be235abfa701424d63acc8fcc8de4cd3b7b46976",
+    "staged": {
+      "note": "STAGED src/note.txt",
+      "remove": "STAGED src/remove.txt"
+    },
+    "note": "SCOPED_AI",
+    "remove": null,
+    "configSha256": "c6effdc23ef1ba4ffd9a2ba48c1b5292b6d99bb8e8982fb6c111afcd64b4a359",
+    "envSha256": "37eb119fe3934e090151006793db583e53b42f3941ef48621b4feca1944cd0ac",
+    "vendorSha256": "0a68f075ad0dcaad33f4bbf2fc40645ff5729eddc1a7d222628c2adf46ba95b4",
+    "user": "UNRELATED USER WORK"
+  }
+}

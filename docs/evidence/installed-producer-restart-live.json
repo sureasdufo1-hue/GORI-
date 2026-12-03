@@ -1,0 +1,81 @@
+{
+  "live": true,
+  "isolation": {
+    "localAppDataOverride": true,
+    "defaultInstallationUntouched": true
+  },
+  "before": {
+    "head": "17ded4fe734e1f9aee28bd8d639003c4b195cf5b",
+    "indexSha256": "fb09cbc9e009be2e29f2f78c3e645f6d9d2a642274f37cd9d82ee78ec90d1906",
+    "stagedNote": "STAGED note.txt",
+    "stagedRemove": "STAGED remove.txt",
+    "workingNote": "USER NOTE DRAFT",
+    "workingRemove": "USER REMOVE DRAFT",
+    "untracked": "UNRELATED USER WORK"
+  },
+  "installation": {
+    "releaseId": "0.1.0-c46e1410353177f93e3a49a996c64eb8bcc8a998d2ba2b19817dbe5e760b0fff",
+    "version": "0.1.0",
+    "manifestSha256": "c46e1410353177f93e3a49a996c64eb8bcc8a998d2ba2b19817dbe5e760b0fff"
+  },
+  "firstManagerPid": 10200,
+  "sessionId": "51d802ab-1585-48c0-af74-1b7a665ff90d",
+  "pending": {
+    "approvalId": "b86dac4a-6776-4e89-997a-d1b09a6a709a",
+    "actionId": "exec-518f61de-8c09-45c7-89bf-6ab3794213ae",
+    "path": "remove.txt",
+    "status": "pending"
+  },
+  "producer": {
+    "version": 1,
+    "sessionId": "51d802ab-1585-48c0-af74-1b7a665ff90d",
+    "name": "Global\\HookAI-8c076cac-9e17-40af-9cf9-3c702f22b2ed",
+    "helperSha256": "e177192224436349e2026dae38bd9707694a4da3a93a7249cffa78ba2cfb4946",
+    "activeBefore": 4,
+    "activeAfter": 0
+  },
+  "baselineSha256": "43126595d33078fb8685ad2f1d1c8e8bb1d4bef21eadd836a220a5691b4a162b",
+  "auditBeforeSha256": "22decea36e8c64fd153f49005bdbcb4cbbdf3716ebb60bfc18aa9ecc0aac083c",
+  "managerExit": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "secondManagerPid": 20176,
+  "afterRestartStatus": "interrupted",
+  "restoreAttempts": [
+    {
+      "httpStatus": 200,
+      "status": "restored"
+    }
+  ],
+  "approvalAfterRecovery": "cancelled",
+  "workspaceMatchesBaseline": true,
+  "indexByteForBytePreserved": true,
+  "originalAfter": {
+    "head": "17ded4fe734e1f9aee28bd8d639003c4b195cf5b",
+    "indexSha256": "fb09cbc9e009be2e29f2f78c3e645f6d9d2a642274f37cd9d82ee78ec90d1906",
+    "stagedNote": "STAGED note.txt",
+    "stagedRemove": "STAGED remove.txt",
+    "workingNote": "USER NOTE DRAFT",
+    "workingRemove": "USER REMOVE DRAFT",
+    "untracked": "UNRELATED USER WORK"
+  },
+  "finalAuditSha256": "af345731eb665e91efa5e0c3eecebeffc22a7e054bc7ac452ed600b75c0feaf1",
+  "finalStatus": "restored",
+  "lateApprovalHttpStatus": 409,
+  "outcome": "passed",
+  "lastConnectionMethods": [
+    "server/starting",
+    "initialize",
+    "config/read",
+    "model/list",
+    "experimentalFeature/list",
+    "thread/start",
+    "item/tool/call"
+  ],
+  "restored": {
+    "sessionId": "51d802ab-1585-48c0-af74-1b7a665ff90d",
+    "status": "restored",
+    "errorCode": null
+  }
+}

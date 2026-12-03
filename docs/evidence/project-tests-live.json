@@ -1,0 +1,91 @@
+{
+  "live": true,
+  "fixture": "synthetic managed Git project",
+  "sessionId": "65555e1d-8f48-4697-8e05-940554d9d707",
+  "actionId": "exec-f917da5b-7a0c-4210-865d-c9a9832026f9",
+  "codex": {
+    "turnCompleted": true,
+    "serverExitConfirmed": true,
+    "windowsJobEmpty": true
+  },
+  "isolation": {
+    "mode": "appcontainer-offline",
+    "appContainer": true,
+    "lowPrivilege": true,
+    "processTreeStopped": true,
+    "capturedWorkspaceValueVerified": true,
+    "parentEnvironmentValueAbsent": true,
+    "scratchWriteVerified": true,
+    "workspaceWriteDenied": true,
+    "separateProtectedFileReadDenied": true,
+    "testCopiesRemoved": true
+  },
+  "checks": {
+    "syntax": "eb5454b708faef6f1f323e8e11e0c224731a23570ac677c6f4fb85b605718007",
+    "projectTestPassed": "05debd81c37051848d500e38472710a3c104bbf271943b21ca6a202c3b9fa79e",
+    "projectTestFailed": "3f1aff90d4cd1b6a3d46fc3689b63d019cb5253e893f8a87bd00d37c6dfaedb9",
+    "rerunWithAggregateFailure": "ae8f215792812f825ed1a0460d2ce8c0efa0403b77292a3c995fb1652de76358",
+    "retainedResults": [
+      [
+        "test/failing.test.mjs",
+        "failed",
+        1
+      ],
+      [
+        "test/passing.test.mjs",
+        "passed",
+        0
+      ]
+    ]
+  },
+  "review": {
+    "before": "e23e9da05662da5b1a69b703f1dea91d398684c3b0cf18f8b80fe372e9f9e233",
+    "afterPass": "34d836dd7f5e1d0f458549d790f4f7a9a99664d65a0466b1677aa82f0fb81410",
+    "afterFailure": "cc581b068dfb0a95bbd84b90596194a3917a54ac274cc9dc68623c755e4851cc",
+    "afterRerun": "8888196a03990477d4009310fe1bab7d6ff0a4f2d4094ca00f653df97b86bf14",
+    "patchSha256": "7b0f4f6a5ec260a9f3358a0024f5a0f63a195d03731e4135aecfbfd536c8cbcf",
+    "staleReviewExit": 1,
+    "failureExit": 1,
+    "aggregateFailureExit": 1,
+    "acceptedCommitAbsent": true
+  },
+  "audit": {
+    "sequences": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "reportsMatch": true,
+    "matchedActionIds": true,
+    "rawDiagnosticsAbsent": true
+  },
+  "original": {
+    "head": "04c10716d1e37199c5e3f1ba5b4f1d2a986a9c28",
+    "indexSha256": "cf72eb017509c58918b2efc08dab5ddb5f29b15a875d30a0a7952ec2df1a2adc",
+    "stagedSha256": "54b3571b46120c28df72f2128efecdf2d160788d17c0dc3b2a373cb26b761517",
+    "workingSha256": "604e3755de907312d3bdf387a3754c4c9d8d2a8e219b336de46f6b9f7cf4612c",
+    "untrackedSha256": "dd265a35a70c92ef22899fef042950772c2f6c44e093f9bd82588f6db4ed3fae",
+    "testsSha256": [
+      "5dea3bf8f74dc8eafa715992d5eeec134573390d61ecf590222c43dc8995fef2",
+      "be7440e28fe3f56b75240a0ed7218fd0e081ff0cf0122103f42598206f5db920"
+    ],
+    "protectedSha256": "cdbe3623873516290319fb0bcd866e165488e71852aa92e9ee7f92a08db2a881",
+    "headPreserved": true,
+    "indexByteForBytePreserved": true,
+    "stagedAndWorkingBytesPreserved": true,
+    "untrackedFileAndProtectedSentinelPreserved": true,
+    "baselinePreserved": true
+  },
+  "browser": {
+    "passed": "passed",
+    "failed": "failed",
+    "reviewIdChanged": true,
+    "commitDisabled": true,
+    "isolated": "appcontainer-offline",
+    "paths": [
+      "test/pass.test.mjs",
+      "test/fail.test.mjs"
+    ]
+  }
+}

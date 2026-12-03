@@ -1,0 +1,49 @@
+{
+  "scenario": "T14",
+  "releaseId": "0.1.0-d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "manifestSha256": "d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "platform": "Windows",
+  "isolatedInstallationVerified": true,
+  "isolatedSessionData": true,
+  "liveModel": false,
+  "list": {
+    "httpStatus": 200,
+    "status": "checkpoint-invalid",
+    "errorCode": "BASELINE_INTEGRITY"
+  },
+  "detail": {
+    "httpStatus": 200,
+    "statusBeforeAttempt": "checkpoint-invalid",
+    "statusAfterAttempt": "checkpoint-invalid",
+    "errorCode": "BASELINE_INTEGRITY",
+    "sessionIdentityPreserved": true,
+    "auditDiffVisible": true
+  },
+  "browser": {
+    "tool": "Playwright CLI",
+    "listBadge": "체크포인트 오류",
+    "detailBadge": "체크포인트 오류",
+    "integrityNotice": "시작 체크포인트의 무결성을 확인할 수 없습니다.",
+    "auditDiffVisible": true,
+    "reviewDisabled": true,
+    "restoreDisabled": true
+  },
+  "refusal": {
+    "newActionRefused": true,
+    "reviewHttpStatus": 409,
+    "restoreHttpStatus": 409,
+    "restoreErrorCode": "BASELINE_INTEGRITY",
+    "noRecoverySuccessOrRescue": true
+  },
+  "preserved": {
+    "sourceHeadIndexStagingAndWorkingFiles": true,
+    "auditByteForByte": true,
+    "workspaceAndCheckpointUnchanged": true
+  },
+  "reproduction": {
+    "script": "scripts/final-installed-recovery-probe.mjs",
+    "arguments": ["--run", "--checkpoint-only"],
+    "browserArgument": "--browser-cli <absolute Playwright CLI JavaScript entrypoint>"
+  },
+  "outcome": "passed"
+}

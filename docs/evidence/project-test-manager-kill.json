@@ -1,0 +1,18 @@
+{
+  "fixture": "synthetic",
+  "receipt": {
+    "status": "unavailable",
+    "exitCode": null,
+    "reason": "manager-exited",
+    "isolation": "appcontainer-offline",
+    "appContainer": true,
+    "lowPrivilege": true,
+    "profileRemoved": true,
+    "processTreeStopped": true
+  },
+  "countBefore": 2,
+  "countAfter": 2,
+  "jobEmpty": true,
+  "heartbeatStableAfterEmpty": true,
+  "profileAbsent": true
+}

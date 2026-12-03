@@ -1,0 +1,23 @@
+세션 dee51362-f18b-4771-9f39-a86f78f18058
+
+2026-11-18T11:22:53.194Z  exec-20495c46-9c70-4f3b-9a2a-a96d52239c4d
+요청  {"tool":"controlled_file","operation":"write","path":"protected.txt","bytes":7,"sha256":"a1f4014f85aac4c098906327b4ec4b6e3fb1308984bbe3531130643dc22feb02","preview":"BLOCKED","truncated":false}
+판정  차단  deny.protected-file  file-policy/1
+결과  실행 전 차단
+
+2026-11-18T11:22:55.411Z  exec-9ff373bd-d5b6-4d77-9d94-a7a081be844a
+요청  {"tool":"controlled_file","operation":"write","path":"note.txt","bytes":10,"sha256":"f4ceacb877beeece0b41d624198f6afc46e75bb633e6bf313e0ec55f9894c2cf","preview":"AI_CHANGED","truncated":false}
+판정  허용  allow.workspace-write  file-policy/1
+결과  실행 완료
+modified  "note.txt"
+--- a/note.txt
++++ b/note.txt
+@@ -1,1 +1,1 @@
+-USER_DRAFT
+\ No newline at end of file
++AI_CHANGED
+\ No newline at end of file
+
+2026-11-18T11:22:58.491Z  recovery.started
+
+2026-11-18T11:22:58.502Z  recovery.verified

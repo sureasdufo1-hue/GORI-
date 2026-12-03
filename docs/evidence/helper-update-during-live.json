@@ -1,0 +1,92 @@
+{
+  "live": true,
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.169.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-6.2-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a205b9-1139-7832-8ba5-9831d1a1b4a3",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-ab32d991-cb0b-4eb0-afb3-44bf3ed54129",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-499181a7-16c5-479b-b4a7-8de2f5a208da",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-238a98a7-1c59-4ad7-aa00-3e5d5627f717",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\fcb74555-44c9-4662-b6e7-6995ef717320",
+  "commit": "5c5887c9e2623bde07740cfae00bd906f5f2706c",
+  "before": {
+    "head": "9d993f9ddf0a838820775ef014eb9ff693383b8a",
+    "index": "1aa6aacd48577c88b92b370fbbdacac8711b22dc60df0bb9cded97847c422b53",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "DRAFT",
+    "b": "B_WORKING_DRAFT",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "update": {
+    "publishedAfter": "a.txt",
+    "catalogAfter": "2",
+    "receipt": {
+      "type": "session.applied",
+      "sessionId": "fcb74555-44c9-4662-b6e7-6995ef717320",
+      "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\recover-apply-bwZbwk\\source",
+      "commit": "5c5887c9e2623bde07740cfae00bd906f5f2706c",
+      "paths": [
+        "a.txt",
+        "b.txt",
+        "c.txt"
+      ]
+    },
+    "calls": [
+      {
+        "command": "apply",
+        "version": "1"
+      },
+      {
+        "command": "apply",
+        "version": "1"
+      },
+      {
+        "command": "apply",
+        "version": "1"
+      }
+    ],
+    "exit": 0,
+    "after": {
+      "head": "9d993f9ddf0a838820775ef014eb9ff693383b8a",
+      "index": "1aa6aacd48577c88b92b370fbbdacac8711b22dc60df0bb9cded97847c422b53",
+      "staged": "STAGED",
+      "stagedB": "B_STAGED",
+      "a": "AI A",
+      "b": null,
+      "c": "AI C",
+      "keep": "new unrelated draft"
+    }
+  }
+}

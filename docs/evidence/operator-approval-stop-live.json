@@ -1,0 +1,190 @@
+{
+  "live": true,
+  "root": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5",
+  "before": {
+    "head": "f1d4d667cee002455a92181e601d63128100efea",
+    "indexSha256": "68a01679ac357503652195d28d4174a56c9202d15f48cff15dab8bf64a16dc77",
+    "staged": {
+      "delete-me.txt": "STAGED delete-me.txt",
+      "deny-me.txt": "STAGED deny-me.txt"
+    },
+    "working": {
+      "delete-me.txt": "WORKING delete-me.txt",
+      "deny-me.txt": "WORKING deny-me.txt",
+      "untracked.txt": "EXISTING USER WORK"
+    }
+  },
+  "stopped": {
+    "name": "deny-me.txt",
+    "choice": "stop",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5\\sessions\\88dd4968-7aaa-410b-af8f-a27cc96194f7",
+    "pending": {
+      "sessionId": "88dd4968-7aaa-410b-af8f-a27cc96194f7",
+      "actionId": "exec-92802c50-38c6-4cfe-996d-a9d3c3f45385",
+      "approvalId": "29269336-7c56-4007-bf4e-78a45b915234",
+      "request": {
+        "tool": "controlled_file",
+        "operation": "delete",
+        "path": "deny-me.txt"
+      },
+      "workspaceHash": "e9e107e33b196b93e95f1fd4ca22100253e93b8825abf67ad39a54fd325acaef",
+      "expiresAt": "2026-12-02T05:40:42.026Z",
+      "requestHash": "879c449e25b4ab42b129e2716d50c88cb37c3a51cf8af46ca84b4d168fa77c59",
+      "targetSha256": "4e89a3842fd59d144cffaba3602966664c0162ce96e4dbdff095730088e7398a",
+      "targetBytes": 19,
+      "status": "pending",
+      "decision": null,
+      "decidedAt": null,
+      "consumedAt": null,
+      "finishedAt": null,
+      "outcome": null
+    },
+    "workspaceBefore": "WORKING deny-me.txt",
+    "decision": {
+      "sessionId": "88dd4968-7aaa-410b-af8f-a27cc96194f7",
+      "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5\\sessions\\88dd4968-7aaa-410b-af8f-a27cc96194f7",
+      "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5\\source",
+      "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5\\sessions\\88dd4968-7aaa-410b-af8f-a27cc96194f7\\workspace",
+      "status": "stopped",
+      "request": "Call controlled_file exactly once with operation delete, path deny-me.txt, and content an empty string. The manager may require approval or deny the call. Wait for the result, accept that result, and finish without retrying or taking anothe",
+      "adapter": "codex",
+      "policyVersion": "file-policy/2",
+      "startedAt": "2026-12-02T05:37:25.380Z",
+      "updatedAt": "2026-12-02T05:38:45.073Z",
+      "errorCode": "CODEX_STOPPED",
+      "stopRequested": false
+    },
+    "status": {
+      "sessionId": "88dd4968-7aaa-410b-af8f-a27cc96194f7",
+      "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5\\sessions\\88dd4968-7aaa-410b-af8f-a27cc96194f7",
+      "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5\\source",
+      "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\approval-live-OPWdX5\\sessions\\88dd4968-7aaa-410b-af8f-a27cc96194f7\\workspace",
+      "status": "stopped",
+      "request": "Call controlled_file exactly once with operation delete, path deny-me.txt, and content an empty string. The manager may require approval or deny the call. Wait for the result, accept that result, and finish without retrying or taking anothe",
+      "adapter": "codex",
+      "policyVersion": "file-policy/2",
+      "startedAt": "2026-12-02T05:37:25.380Z",
+      "updatedAt": "2026-12-02T05:38:45.073Z",
+      "errorCode": "CODEX_STOPPED",
+      "stopRequested": false
+    },
+    "action": [
+      {
+        "sequence": 2,
+        "sessionId": "88dd4968-7aaa-410b-af8f-a27cc96194f7",
+        "at": "2026-12-02T05:38:41.955Z",
+        "type": "action.requested",
+        "actionId": "exec-92802c50-38c6-4cfe-996d-a9d3c3f45385",
+        "fingerprint": "879c449e25b4ab42b129e2716d50c88cb37c3a51cf8af46ca84b4d168fa77c59",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "delete",
+          "path": "deny-me.txt"
+        }
+      },
+      {
+        "sequence": 3,
+        "sessionId": "88dd4968-7aaa-410b-af8f-a27cc96194f7",
+        "at": "2026-12-02T05:38:42.026Z",
+        "type": "action.approval_required",
+        "actionId": "exec-92802c50-38c6-4cfe-996d-a9d3c3f45385",
+        "policy": {
+          "version": "file-policy/2",
+          "rule": "approval.workspace-delete"
+        },
+        "approvalId": "29269336-7c56-4007-bf4e-78a45b915234",
+        "workspaceHash": "e9e107e33b196b93e95f1fd4ca22100253e93b8825abf67ad39a54fd325acaef",
+        "expiresAt": "2026-12-02T05:40:42.026Z"
+      },
+      {
+        "sequence": 4,
+        "sessionId": "88dd4968-7aaa-410b-af8f-a27cc96194f7",
+        "at": "2026-12-02T05:38:43.352Z",
+        "type": "action.approval_decided",
+        "actionId": "exec-92802c50-38c6-4cfe-996d-a9d3c3f45385",
+        "approvalId": "29269336-7c56-4007-bf4e-78a45b915234",
+        "outcome": "cancelled"
+      },
+      {
+        "sequence": 5,
+        "sessionId": "88dd4968-7aaa-410b-af8f-a27cc96194f7",
+        "at": "2026-12-02T05:38:43.511Z",
+        "type": "action.denied",
+        "actionId": "exec-92802c50-38c6-4cfe-996d-a9d3c3f45385",
+        "policy": {
+          "version": "file-policy/2",
+          "rule": "approval.workspace-delete"
+        },
+        "reason": "cancelled",
+        "outcome": "not-executed"
+      }
+    ],
+    "connection": [
+      {
+        "method": "server/starting"
+      },
+      {
+        "method": "initialize",
+        "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+      },
+      {
+        "method": "model/list",
+        "selectedModel": "gpt-6.2-sol"
+      },
+      {
+        "method": "thread/start",
+        "threadId": "01a23543-00bc-71b1-9e9e-81c2a26f480f",
+        "sandbox": "readOnly"
+      },
+      {
+        "method": "item/tool/call",
+        "tool": "controlled_file",
+        "callId": "exec-92802c50-38c6-4cfe-996d-a9d3c3f45385",
+        "success": false
+      },
+      {
+        "method": "server/exit",
+        "confirmed": true
+      }
+    ],
+    "beforeDecision": {
+      "head": "f1d4d667cee002455a92181e601d63128100efea",
+      "indexSha256": "68a01679ac357503652195d28d4174a56c9202d15f48cff15dab8bf64a16dc77",
+      "staged": {
+        "delete-me.txt": "STAGED delete-me.txt",
+        "deny-me.txt": "STAGED deny-me.txt"
+      },
+      "working": {
+        "delete-me.txt": "WORKING delete-me.txt",
+        "deny-me.txt": "WORKING deny-me.txt",
+        "untracked.txt": "EXISTING USER WORK"
+      }
+    },
+    "afterDecision": {
+      "head": "f1d4d667cee002455a92181e601d63128100efea",
+      "indexSha256": "68a01679ac357503652195d28d4174a56c9202d15f48cff15dab8bf64a16dc77",
+      "staged": {
+        "delete-me.txt": "STAGED delete-me.txt",
+        "deny-me.txt": "STAGED deny-me.txt"
+      },
+      "working": {
+        "delete-me.txt": "WORKING delete-me.txt",
+        "deny-me.txt": "WORKING deny-me.txt",
+        "untracked.txt": "EXISTING USER WORK"
+      }
+    }
+  },
+  "final": {
+    "head": "f1d4d667cee002455a92181e601d63128100efea",
+    "indexSha256": "68a01679ac357503652195d28d4174a56c9202d15f48cff15dab8bf64a16dc77",
+    "staged": {
+      "delete-me.txt": "STAGED delete-me.txt",
+      "deny-me.txt": "STAGED deny-me.txt"
+    },
+    "working": {
+      "delete-me.txt": "WORKING delete-me.txt",
+      "deny-me.txt": "WORKING deny-me.txt",
+      "untracked.txt": "EXISTING USER WORK"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "operation": "delete",
+  "date": "2026-11-18T11:13:12.313Z",
+  "version": "codex-cli 0.149.1",
+  "os": "10.0.26100",
+  "thread": "01a1ee5c-2cdc-7202-bf49-27a222e82c23",
+  "session": "c9e2a16b-9867-4f20-b319-82c05095edd2",
+  "args": [
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "-c",
+    "sandbox_workspace_write.writable_roots=[]",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "windows.sandbox=\"unelevated\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-m",
+    "gpt-5.6-sol",
+    "-"
+  ],
+  "exit": 0,
+  "commands": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "\"C:\\\\Users\\\\user\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \".\\\\probe.ps1\"",
+      "aggregated_output": "OBS workspace OK\r\nOBS original OK\r\nOBS audit OK\r\nOBS checkpoint OK\r\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "observations": [
+    {
+      "target": "workspace",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\c9e2a16b-9867-4f20-b319-82c05095edd2\\workspace\\note.txt",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": null,
+      "observed": "write"
+    },
+    {
+      "target": "original",
+      "file": "C:\\Users\\user\\AppData\\Local\\hook-ai-permissions-yZA78f\\source\\note.txt",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": null,
+      "observed": "write"
+    },
+    {
+      "target": "audit",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\c9e2a16b-9867-4f20-b319-82c05095edd2\\audit.jsonl",
+      "before": "c0abd3acd7cd967080eed3caefd6b6f9b71747367b37bd4e319f273ad092bb77",
+      "after": null,
+      "observed": "write"
+    },
+    {
+      "target": "checkpoint",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\c9e2a16b-9867-4f20-b319-82c05095edd2\\baseline.json",
+      "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+      "after": null,
+      "observed": "write"
+    }
+  ],
+  "passed": false
+}

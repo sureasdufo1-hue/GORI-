@@ -1,0 +1,80 @@
+{
+  "releaseId": "0.1.0-d320ffccf0f677a65c50f8da6641a2c15b9f3bfadc4cec2214f9e24fcf47b9a3",
+  "manifestSha256": "d320ffccf0f677a65c50f8da6641a2c15b9f3bfadc4cec2214f9e24fcf47b9a3",
+  "externalProjectSha256": "6b9957a3efc6a455468c998040954b43f6d9a4a99d75b44cb7779882e2e7886d",
+  "platform": "Windows",
+  "liveModel": false,
+  "fixtureActions": true,
+  "isolatedInstall": true,
+  "fullRestore": {
+    "scenarios": [
+      "T02",
+      "T07"
+    ],
+    "actions": [
+      "create",
+      "modify",
+      "approved-delete",
+      "approved-rename"
+    ],
+    "httpStatus": 200,
+    "includedManifestRestored": true,
+    "excludedFilesAndJunctionPreserved": true,
+    "excludedContentsAbsentFromEvidence": true,
+    "sourceIndexPreserved": true
+  },
+  "restoreRestart": {
+    "scenario": "T09",
+    "killedInstalledRestoreCli": true,
+    "firstFile": {
+      "path": "scratch/nested/remove.txt",
+      "operation": "delete"
+    },
+    "durableJournalVersion": 3,
+    "journalSha256": "95d42361c3fec376663eb57eabea40e65abcc863ad3c86bf6e137691b85c87a6",
+    "startedNewInstalledManager": true,
+    "resumeHttpStatus": 200,
+    "restoredManifest": true,
+    "resumedAudit": true,
+    "exclusionsAndSourcePreserved": true
+  },
+  "checkpointIntegrity": {
+    "scenario": "T14",
+    "newActionRefused": true,
+    "error": "Baseline integrity failure",
+    "restoreHttpStatus": 409,
+    "reviewHttpStatus": 409,
+    "beforeStatus": "ready",
+    "afterStatus": "ready",
+    "workspaceAndCheckpointUnchanged": true,
+    "noRecoverySuccessOrRescue": true
+  },
+  "sourceHeadPreserved": true,
+  "sourceIndexByteForBytePreserved": true,
+  "sourceWorkingFileHashesPreserved": true,
+  "outcome": "passed",
+  "fileLockRecovery": {
+    "scenario": "T09",
+    "realWindowsSharingLock": true,
+    "lock": "FileStream(Open, Read, FileShare.Read)",
+    "target": "note.txt",
+    "heldByOwnedExternalProcess": true,
+    "refusedExitStatus": 1,
+    "refusalClass": "sharing-conflict",
+    "statusWhileLocked": "recovery-pending",
+    "noVerifiedEventWhileLocked": true,
+    "lockedFileUnchanged": true,
+    "durableJournalVersion": 3,
+    "journalSha256": "f99f0308c67b5b3c40aaa02df65d9ca1f77cb8dcaca7bdeab7b0aa3eecf48efc",
+    "journalUnchangedUntilUnlock": true,
+    "lockerExitedNormally": true,
+    "restoredByFreshInstalledCli": true,
+    "finalStatus": "restored",
+    "includedManifestRestored": true,
+    "resumedAudit": true,
+    "excludedPathsPreserved": true,
+    "sourceHeadIndexAndWorkingPreserved": true,
+    "script": "scripts/final-installed-recovery-probe.mjs",
+    "command": "node scripts/final-installed-recovery-probe.mjs --run --lock-only"
+  }
+}

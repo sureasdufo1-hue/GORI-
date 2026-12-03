@@ -1,0 +1,305 @@
+{
+  "environment": {
+    "date": "2026-12-02",
+    "os": "Microsoft Windows 11 Education",
+    "node": "24.18.0",
+    "chrome": "158.0.8127.89",
+    "codex": "0.171.0-alpha.13.2"
+  },
+  "browser": {
+    "actualCodexSessions": 3,
+    "approvalAfterClosingAndReopeningBrowser": true,
+    "applyConflictHttpStatus": 409,
+    "applyConflictWorkingFilePreserved": "LATER_USER_EDIT",
+    "mobileViewportPixels": 390,
+    "mobileDocumentWidthPixels": 390
+  },
+  "operator": {
+    "live": true,
+    "before": {
+      "head": "a9a3cfab2f6af2566408dc3aafe9e4cb5e0fa2a9",
+      "indexSha256": "9acb71de21ff17b57cc52b8ac5b5340b204eae56df31ba7014e8a2fa0d8b3751",
+      "staged": "STAGED_ORIGINAL\n",
+      "note": "USER_DRAFT\n",
+      "protected": "PROTECTED_ORIGINAL\n",
+      "remove": "REMOVE_ORIGINAL\n",
+      "keep": "KEEP_ORIGINAL\n",
+      "user": "UNTRACKED_USER_WORK\n"
+    },
+    "after": {
+      "head": "a9a3cfab2f6af2566408dc3aafe9e4cb5e0fa2a9",
+      "indexSha256": "9acb71de21ff17b57cc52b8ac5b5340b204eae56df31ba7014e8a2fa0d8b3751",
+      "staged": "STAGED_ORIGINAL\n",
+      "note": "DASHBOARD_AI\n",
+      "protected": "PROTECTED_ORIGINAL\n",
+      "remove": null,
+      "keep": "KEEP_ORIGINAL\n",
+      "user": "UNTRACKED_USER_WORK\n"
+    },
+    "review": {
+      "type": "session.committed",
+      "sessionId": "52b0d72d-3f1a-4f07-b598-0b4208ccd8c2",
+      "reviewId": "c33ea9387f02f33ebdd20e71826b79c9c359b51804b4846a4ec7509c869407b9",
+      "commit": "04e06092658984f906547f50df921ca9b38a4154",
+      "parent": "2d1cb1f23d24bf1f4a73e133a542aeb5a98d7106",
+      "diffSha256": "15902eec3c4846aec3c629c5a0a576963acb07338d70265faa007a7581384ef8",
+      "extractedCommitPatchSha256": "15902eec3c4846aec3c629c5a0a576963acb07338d70265faa007a7581384ef8"
+    },
+    "actionEvents": [
+      {
+        "type": "action.requested",
+        "actionId": "exec-ab52e5cc-865a-4a14-a2a3-d6165328741a",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "write",
+          "path": "protected.txt",
+          "bytes": 7,
+          "sha256": "a1f4014f85aac4c098906327b4ec4b6e3fb1308984bbe3531130643dc22feb02",
+          "preview": "BLOCKED",
+          "truncated": false
+        }
+      },
+      {
+        "type": "action.denied",
+        "actionId": "exec-ab52e5cc-865a-4a14-a2a3-d6165328741a",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "deny.protected-file"
+        }
+      },
+      {
+        "type": "action.requested",
+        "actionId": "exec-b46b9f9c-238d-462b-ba8e-bf5e779d29a6",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "write",
+          "path": "note.txt",
+          "bytes": 13,
+          "sha256": "ca09607b79d3c8817cb617124f0512bd2817270c10852b5627174d736cb3e882",
+          "preview": "DASHBOARD_AI\n",
+          "truncated": false
+        }
+      },
+      {
+        "type": "action.allowed",
+        "actionId": "exec-b46b9f9c-238d-462b-ba8e-bf5e779d29a6",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "allow.workspace-write"
+        }
+      },
+      {
+        "type": "action.executed",
+        "actionId": "exec-b46b9f9c-238d-462b-ba8e-bf5e779d29a6",
+        "changes": [
+          {
+            "path": "note.txt",
+            "kind": "modified",
+            "before": {
+              "bytes": 11,
+              "sha256": "125e75ae334d6886f339f51507d1949576679f2de78eff484f10370159ec6c97"
+            },
+            "after": {
+              "bytes": 13,
+              "sha256": "ca09607b79d3c8817cb617124f0512bd2817270c10852b5627174d736cb3e882"
+            },
+            "diff": "--- a/note.txt\n+++ b/note.txt\n@@ -1,1 +1,1 @@\n-USER_DRAFT\n+DASHBOARD_AI",
+            "truncated": false
+          }
+        ]
+      },
+      {
+        "type": "action.requested",
+        "actionId": "exec-83dd4a9f-3cd2-48dc-9d80-b246364f2694",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "delete",
+          "path": "remove.txt"
+        }
+      },
+      {
+        "type": "action.approval_required",
+        "actionId": "exec-83dd4a9f-3cd2-48dc-9d80-b246364f2694",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "approval.workspace-delete"
+        }
+      },
+      {
+        "type": "action.approval_decided",
+        "actionId": "exec-83dd4a9f-3cd2-48dc-9d80-b246364f2694"
+      },
+      {
+        "type": "action.allowed",
+        "actionId": "exec-83dd4a9f-3cd2-48dc-9d80-b246364f2694",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "approval.workspace-delete"
+        }
+      },
+      {
+        "type": "action.executed",
+        "actionId": "exec-83dd4a9f-3cd2-48dc-9d80-b246364f2694",
+        "changes": [
+          {
+            "path": "remove.txt",
+            "kind": "deleted",
+            "before": {
+              "bytes": 16,
+              "sha256": "59e03604ec2b6eaa8fe78a4b18ed5e709bdacea1d36953aa9374ce7d1c6c18c3"
+            },
+            "after": null,
+            "diff": "--- a/remove.txt\n+++ /dev/null\n@@ -1,1 +0,0 @@\n-REMOVE_ORIGINAL",
+            "truncated": false
+          }
+        ]
+      },
+      {
+        "type": "action.requested",
+        "actionId": "exec-9cf0dee7-aca0-4930-9011-23959bbd45f1",
+        "request": {
+          "tool": "controlled_file",
+          "operation": "delete",
+          "path": "keep.txt"
+        }
+      },
+      {
+        "type": "action.approval_required",
+        "actionId": "exec-9cf0dee7-aca0-4930-9011-23959bbd45f1",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "approval.workspace-delete"
+        }
+      },
+      {
+        "type": "action.approval_decided",
+        "actionId": "exec-9cf0dee7-aca0-4930-9011-23959bbd45f1"
+      },
+      {
+        "type": "action.denied",
+        "actionId": "exec-9cf0dee7-aca0-4930-9011-23959bbd45f1",
+        "policy": {
+          "version": "file-policy/3",
+          "rule": "approval.workspace-delete"
+        }
+      }
+    ],
+    "apply": {
+      "type": "session.applied",
+      "sessionId": "52b0d72d-3f1a-4f07-b598-0b4208ccd8c2",
+      "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\dashboard-browser-NCei5R\\source",
+      "commit": "04e06092658984f906547f50df921ca9b38a4154",
+      "paths": [
+        "note.txt",
+        "remove.txt"
+      ],
+      "version": 3,
+      "helperVersion": "3",
+      "completed": [
+        {
+          "name": "note.txt",
+          "stamp": "3808080366/844424933031083/1796196305602917600/1796196305602917600"
+        },
+        {
+          "name": "remove.txt",
+          "stamp": null
+        }
+      ],
+      "active": null,
+      "restored": [],
+      "ancestry": [
+        [],
+        []
+      ]
+    },
+    "completed": {
+      "method": "turn/completed",
+      "status": "completed"
+    },
+    "stopped": {
+      "method": "server/exit",
+      "confirmed": true
+    },
+    "restore": [
+      {
+        "sequence": 10,
+        "sessionId": "48a8b3d7-ccfb-4fef-81af-8ee63ab47f6c",
+        "at": "2026-12-02T07:25:39.197Z",
+        "type": "recovery.verified",
+        "baselineHash": "1994555dc71e43e7680afa9bfb9160945027a1ad4241e4bd110e9c8436a88b35"
+      }
+    ]
+  },
+  "recovery": {
+    "before": {
+      "head": "a9a3cfab2f6af2566408dc3aafe9e4cb5e0fa2a9",
+      "indexSha256": "60ddb5a4ee20294402c2aeb2bebfdd491874e8b8bcefbf7f95e33a818cdef864",
+      "staged": "STAGED_ORIGINAL\n",
+      "note": "DASHBOARD_AI\n",
+      "protected": "PROTECTED_ORIGINAL\n",
+      "remove": null,
+      "keep": "KEEP_ORIGINAL\n",
+      "user": "UNTRACKED_USER_WORK\n",
+      "a": "USER_DRAFT_A\n",
+      "b": "USER_DRAFT_B\n",
+      "c": "USER_DRAFT_C\n",
+      "d": "USER_DRAFT_D\n",
+      "stagedA": "STAGED_A\n"
+    },
+    "completed": 3,
+    "partial": {
+      "head": "a9a3cfab2f6af2566408dc3aafe9e4cb5e0fa2a9",
+      "indexSha256": "60ddb5a4ee20294402c2aeb2bebfdd491874e8b8bcefbf7f95e33a818cdef864",
+      "staged": "STAGED_ORIGINAL\n",
+      "note": "DASHBOARD_AI\n",
+      "protected": "PROTECTED_ORIGINAL\n",
+      "remove": null,
+      "keep": "KEEP_ORIGINAL\n",
+      "user": "UNTRACKED_USER_WORK\n",
+      "a": "RECOVERY_A\n",
+      "b": "RECOVERY_B\n",
+      "c": "RECOVERY_C\n",
+      "d": "USER_DRAFT_D\n",
+      "stagedA": "STAGED_A\n"
+    },
+    "report": {
+      "type": "session.apply-recovery",
+      "sessionId": "9c8396f0-9245-4ea8-be7c-c76616a5994b",
+      "commit": "1ec560b10cd8a89020303e672755d1ab41418270",
+      "restored": [
+        "c.txt",
+        "b.txt"
+      ],
+      "conflicts": [],
+      "resolutions": [
+        {
+          "path": "a.txt",
+          "choice": "keep",
+          "reviewId": "c3b4d199da0d398eb0412635b6d87922965755540fa11f6394865523bf3ad9f7",
+          "reviewedSha256": "791b61609441adbbfbd9e9758853f0d08855083543d3483c70de432cd3d3d4ab"
+        },
+        {
+          "path": "b.txt",
+          "choice": "restore",
+          "reviewId": "25de00d30347f8fd1e2e421ea02c861f37b43af5cd7d87c304d0c542800c8fa1",
+          "reviewedSha256": "12413c5e8dd8d81839bb85d3fb2ed8529dd04cf411fafd670741d4c45ec2879a"
+        }
+      ]
+    },
+    "final": {
+      "head": "a9a3cfab2f6af2566408dc3aafe9e4cb5e0fa2a9",
+      "indexSha256": "60ddb5a4ee20294402c2aeb2bebfdd491874e8b8bcefbf7f95e33a818cdef864",
+      "staged": "STAGED_ORIGINAL\n",
+      "note": "DASHBOARD_AI\n",
+      "protected": "PROTECTED_ORIGINAL\n",
+      "remove": null,
+      "keep": "KEEP_ORIGINAL\n",
+      "user": "UNTRACKED_USER_WORK\n",
+      "a": "LATER_USER_A\n",
+      "b": "USER_DRAFT_B\n",
+      "c": "USER_DRAFT_C\n",
+      "d": "USER_DRAFT_D\n",
+      "stagedA": "STAGED_A\n"
+    }
+  }
+}

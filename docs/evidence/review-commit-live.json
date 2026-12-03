@@ -1,0 +1,63 @@
+{
+  "live": true,
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\96ba53b9-51c8-47c4-a88b-c39b764454ec",
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-5.6-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a1eea5-b00e-7c60-8123-7713e9cc4429",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-99492fd1-b2e6-482d-9838-fb918773dce4",
+      "success": false
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-26dc4ad0-6f12-43aa-9f90-d60c85429975",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "review": {
+    "type": "session.committed",
+    "sessionId": "96ba53b9-51c8-47c4-a88b-c39b764454ec",
+    "reviewId": "c10092aeefc87338f2679d1f0aa4263987d816f86d8b03e90a7da28873c6c5e5",
+    "commit": "e45d51b185f86f0020f6d35a2be4cca5c8c43c8e",
+    "parent": "e02705e3f8cb7bd16852ec1fdbc56b713fd2c868",
+    "diffSha256": "7eff6a82cb915283fa4ed1b2251ebaacfef6719bca6e758c25979579702ff757"
+  },
+  "staleExit": 1,
+  "staleMessage": "Workspace contains unaudited changes; commit blocked",
+  "reviewedSha256": "7eff6a82cb915283fa4ed1b2251ebaacfef6719bca6e758c25979579702ff757",
+  "committedSha256": "7eff6a82cb915283fa4ed1b2251ebaacfef6719bca6e758c25979579702ff757",
+  "before": {
+    "head": "ce6431e9c7511d3e0661fb421d75f64a9adca0a7",
+    "index": "97bdb6dc80bcdf1140a92d023619bea89dad004649dfed35164793397825051e",
+    "staged": "STAGED",
+    "working": "USER_DRAFT",
+    "untracked": "KEEP",
+    "status": "MM note.txt\n?? protected.txt\n"
+  },
+  "after": {
+    "head": "ce6431e9c7511d3e0661fb421d75f64a9adca0a7",
+    "index": "97bdb6dc80bcdf1140a92d023619bea89dad004649dfed35164793397825051e",
+    "staged": "STAGED",
+    "working": "USER_DRAFT",
+    "untracked": "KEEP",
+    "status": "MM note.txt\n?? protected.txt\n"
+  }
+}

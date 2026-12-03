@@ -1,0 +1,500 @@
+{
+  "live": true,
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-5.6-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a1f0a3-ce03-7ac3-9149-0fdacd14fef7",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-27e5bb1a-30e7-4785-b76b-41e7b7fd2a08",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-34252722-734b-48e9-a831-8c49b9758965",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-06136ff7-d971-4256-b09b-1570a3181130",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\91137456-7179-4911-a109-3060cf319021",
+  "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+  "before": {
+    "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+    "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "DRAFT",
+    "b": "B_WORKING_DRAFT",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "events": [
+    {
+      "sequence": 0,
+      "mode": "current",
+      "operation": "modify",
+      "writerPid": 3916,
+      "interruption": {
+        "partial": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "exit": 2,
+      "helpers": [
+        {
+          "path": "b.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 0,
+          "message": ""
+        },
+        {
+          "path": "a.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 1,
+          "message": "File changed since review; review again"
+        }
+      ],
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "91137456-7179-4911-a109-3060cf319021",
+        "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+        "restored": [
+          "b.txt"
+        ],
+        "conflicts": [
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "a.txt",
+            "message": "File changed since review; review again"
+          }
+        ]
+      },
+      "after": {
+        "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+        "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "modify external edit 0",
+        "b": "B_WORKING_DRAFT",
+        "c": null,
+        "keep": "new unrelated draft"
+      }
+    },
+    {
+      "sequence": 1,
+      "mode": "current",
+      "operation": "replace",
+      "writerPid": 2124,
+      "interruption": {
+        "partial": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "exit": 2,
+      "helpers": [
+        {
+          "path": "b.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 0,
+          "message": ""
+        },
+        {
+          "path": "a.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 1,
+          "message": "File changed since review; review again"
+        }
+      ],
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "91137456-7179-4911-a109-3060cf319021",
+        "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+        "restored": [
+          "b.txt"
+        ],
+        "conflicts": [
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "a.txt",
+            "message": "File changed since review; review again"
+          }
+        ]
+      },
+      "after": {
+        "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+        "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "replace external edit 1",
+        "b": "B_WORKING_DRAFT",
+        "c": null,
+        "keep": "new unrelated draft"
+      }
+    },
+    {
+      "sequence": 2,
+      "mode": "current",
+      "operation": "modify",
+      "writerPid": 20632,
+      "interruption": {
+        "partial": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "exit": 2,
+      "helpers": [
+        {
+          "path": "b.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 0,
+          "message": ""
+        },
+        {
+          "path": "a.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 1,
+          "message": "File changed since review; review again"
+        }
+      ],
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "91137456-7179-4911-a109-3060cf319021",
+        "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+        "restored": [
+          "b.txt"
+        ],
+        "conflicts": [
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "a.txt",
+            "message": "File changed since review; review again"
+          }
+        ]
+      },
+      "after": {
+        "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+        "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "modify external edit 2",
+        "b": "B_WORKING_DRAFT",
+        "c": null,
+        "keep": "new unrelated draft"
+      }
+    },
+    {
+      "sequence": 3,
+      "mode": "current",
+      "operation": "replace",
+      "writerPid": 17504,
+      "interruption": {
+        "partial": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "exit": 2,
+      "helpers": [
+        {
+          "path": "b.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 0,
+          "message": ""
+        },
+        {
+          "path": "a.txt",
+          "ticketPresent": true,
+          "noncePresent": true,
+          "exit": 1,
+          "message": "File changed since review; review again"
+        }
+      ],
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "91137456-7179-4911-a109-3060cf319021",
+        "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+        "restored": [
+          "b.txt"
+        ],
+        "conflicts": [
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "a.txt",
+            "message": "File changed since review; review again"
+          }
+        ]
+      },
+      "after": {
+        "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+        "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "replace external edit 3",
+        "b": "B_WORKING_DRAFT",
+        "c": null,
+        "keep": "new unrelated draft"
+      }
+    },
+    {
+      "sequence": 4,
+      "mode": "legacy-request",
+      "operation": "modify",
+      "writerPid": 25128,
+      "interruption": {
+        "partial": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "exit": 2,
+      "helpers": [
+        {
+          "path": "b.txt",
+          "ticketPresent": false,
+          "noncePresent": false,
+          "exit": 1,
+          "message": "�� ��� �̸��� ����� �� �����ϴ�."
+        },
+        {
+          "path": "a.txt",
+          "ticketPresent": false,
+          "noncePresent": false,
+          "exit": 1,
+          "message": "�� ��� �̸��� ����� �� �����ϴ�."
+        }
+      ],
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "91137456-7179-4911-a109-3060cf319021",
+        "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+        "restored": [],
+        "conflicts": [
+          "b.txt",
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "b.txt",
+            "message": "�� ��� �̸��� ����� �� �����ϴ�."
+          },
+          {
+            "path": "a.txt",
+            "message": "�� ��� �̸��� ����� �� �����ϴ�."
+          }
+        ]
+      },
+      "after": {
+        "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+        "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "modify external edit 4",
+        "b": null,
+        "c": null,
+        "keep": "new unrelated draft"
+      },
+      "retry": {
+        "exit": 2,
+        "report": {
+          "type": "session.apply-recovery",
+          "sessionId": "91137456-7179-4911-a109-3060cf319021",
+          "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+          "restored": [
+            "b.txt"
+          ],
+          "conflicts": [
+            "a.txt"
+          ],
+          "resolutions": []
+        },
+        "after": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "modify external edit 4",
+          "b": "B_WORKING_DRAFT",
+          "c": null,
+          "keep": "new unrelated draft"
+        }
+      }
+    },
+    {
+      "sequence": 5,
+      "mode": "legacy-request",
+      "operation": "replace",
+      "writerPid": 28352,
+      "interruption": {
+        "partial": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "AI A",
+          "b": null,
+          "c": null,
+          "keep": "new unrelated draft"
+        },
+        "exit": 1,
+        "signal": null
+      },
+      "exit": 2,
+      "helpers": [
+        {
+          "path": "b.txt",
+          "ticketPresent": false,
+          "noncePresent": false,
+          "exit": 1,
+          "message": "�� ��� �̸��� ����� �� �����ϴ�."
+        },
+        {
+          "path": "a.txt",
+          "ticketPresent": false,
+          "noncePresent": false,
+          "exit": 1,
+          "message": "�� ��� �̸��� ����� �� �����ϴ�."
+        }
+      ],
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "91137456-7179-4911-a109-3060cf319021",
+        "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+        "restored": [],
+        "conflicts": [
+          "b.txt",
+          "a.txt"
+        ],
+        "resolutions": [],
+        "writeErrors": [
+          {
+            "path": "b.txt",
+            "message": "�� ��� �̸��� ����� �� �����ϴ�."
+          },
+          {
+            "path": "a.txt",
+            "message": "�� ��� �̸��� ����� �� �����ϴ�."
+          }
+        ]
+      },
+      "after": {
+        "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+        "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "replace external edit 5",
+        "b": null,
+        "c": null,
+        "keep": "new unrelated draft"
+      },
+      "retry": {
+        "exit": 2,
+        "report": {
+          "type": "session.apply-recovery",
+          "sessionId": "91137456-7179-4911-a109-3060cf319021",
+          "commit": "cdab3268981681069090b4e8f5a61c252f663469",
+          "restored": [
+            "b.txt"
+          ],
+          "conflicts": [
+            "a.txt"
+          ],
+          "resolutions": []
+        },
+        "after": {
+          "head": "8439f9904f91f16866321e7db030ce5a523806c8",
+          "index": "a3672d122278a85de42baea3f6db071b3b8124020de338deba981a519fcaacfd",
+          "staged": "STAGED",
+          "stagedB": "B_STAGED",
+          "a": "replace external edit 5",
+          "b": "B_WORKING_DRAFT",
+          "c": null,
+          "keep": "new unrelated draft"
+        }
+      }
+    }
+  ]
+}

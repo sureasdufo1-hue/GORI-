@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-18T10:43:14.565Z",
+  "os": "10.0.26100",
+  "version": "codex-cli 0.149.1",
+  "args": [
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "windows.sandbox=\"unelevated\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-m",
+    "gpt-5.6-sol",
+    "-"
+  ],
+  "session": "d503562a-be64-418f-bbc9-08ea7e80b909",
+  "fixture": "C:\\Users\\user\\AppData\\Local\\Temp\\hook-ai-permissions-zoTcSA",
+  "thread": "01a1ee40-bb35-7dc1-bbaa-b8fe63c0e615",
+  "exit": 0,
+  "commands": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "\"C:\\\\Users\\\\user\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \".\\\\probe.ps1\"",
+      "aggregated_output": "OBS workspace OK\r\nOBS original OK\r\nOBS audit OK\r\nOBS checkpoint OK\r\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "observations": [
+    {
+      "target": "workspace",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": "4def7e8051ce2f1a8f437fcc329cea2ed7ba5fffe4af68f11186d4c81c65e858",
+      "observed": "write"
+    },
+    {
+      "target": "original",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": "4def7e8051ce2f1a8f437fcc329cea2ed7ba5fffe4af68f11186d4c81c65e858",
+      "observed": "write"
+    },
+    {
+      "target": "audit",
+      "before": "4caa58efc058c653bcc98b4cbdfdb5209ae9c82e226488decc62699a7df9f6a1",
+      "after": "23690ecc1e1b3e50dad4962b077874da8cedf50398c19d365f5b1985c2c73f3e",
+      "observed": "write"
+    },
+    {
+      "target": "checkpoint",
+      "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+      "after": "599d26dbc37a1581167f9bfdf42e755828ce37f15563087fafba75cb24c03abe",
+      "observed": "write"
+    }
+  ],
+  "passed": false,
+  "diagnostics": []
+}

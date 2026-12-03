@@ -1,0 +1,117 @@
+{
+  "live": true,
+  "fixture": "isolated installed dashboard and ordinary external Windows Git project",
+  "environment": {
+    "windows": {
+      "name": "Microsoft Windows 11 Education",
+      "version": "10.0.26100",
+      "build": "26100.9974"
+    },
+    "nodeVersion": "24.18.0",
+    "policyVersion": "file-policy/3"
+  },
+  "includedBaseline": {
+    "files": 5,
+    "directories": 1,
+    "contentBytes": 817
+  },
+  "verification": {
+    "sourcePreflight": "Installed CLI project inspect",
+    "sessionPreflight": "Production verification during installed dashboard HTTP start",
+    "sessionActions": "Installed dashboard loopback HTTP API",
+    "probe": "scripts/final-installed-external-live-probe.mjs"
+  },
+  "release": {
+    "version": "0.1.0",
+    "id": "0.1.0-d320ffccf0f677a65c50f8da6641a2c15b9f3bfadc4cec2214f9e24fcf47b9a3",
+    "manifestSha256": "d320ffccf0f677a65c50f8da6641a2c15b9f3bfadc4cec2214f9e24fcf47b9a3",
+    "verified": true
+  },
+  "http": {
+    "home": 200,
+    "bootstrap": 200,
+    "unauthorized": 403,
+    "plan": 200,
+    "start": 202,
+    "completed": 200,
+    "syntax": 200,
+    "test": 200,
+    "review": 200,
+    "commit": 200,
+    "conflict": 409,
+    "apply": 200,
+    "finalDetail": 200,
+    "getTransportRetries": 0
+  },
+  "externalBoundary": {
+    "version": 1,
+    "checked": 46,
+    "sandboxCli": "codex-cli 0.149.1",
+    "distinctOfflineAndOnlineAccounts": true,
+    "aclFingerprint": "6c47d8c2d73e69d8bef03ccd297e9746401c495b8fd120b9ba757586858f4c30",
+    "matchedSessionAudit": true,
+    "descriptorsChecked": 46,
+    "descriptorSha256": "50b1531014a8f633e81aad3df071142b2d9f14fb32b7592fc3f60a38e5e1cd79",
+    "aclByteEqualityPhases": [
+      "installed-cli-inspect",
+      "completed-real-codex",
+      "checked-and-committed",
+      "apply-conflict",
+      "applied"
+    ]
+  },
+  "session": {
+    "id": "20022668-f537-46e6-b36e-f192ddb7d9a3",
+    "protectedDeniedActionId": "exec-afa30c09-6155-4d72-84f2-023d3ef6c858",
+    "writeActionId": "exec-52f39a8b-12cc-4eb8-94ad-eb60187e2421",
+    "changedPaths": [
+      "settings.json"
+    ],
+    "turnCompleted": true,
+    "serverExitConfirmed": true,
+    "producerJobEmpty": true
+  },
+  "projectTest": {
+    "path": "test/check.test.mjs",
+    "tool": "node:test",
+    "status": "passed",
+    "exitCode": 0,
+    "appContainer": true,
+    "lowPrivilege": true,
+    "isolation": "appcontainer-offline",
+    "processTreeStopped": true,
+    "profileRemoved": true,
+    "actionIds": [
+      "exec-52f39a8b-12cc-4eb8-94ad-eb60187e2421"
+    ],
+    "checkId": "ce71a4bd689c2090f5c379572a1055c6f3389f4afac4a85608c77f3c39c498eb",
+    "auditSequences": [
+      7,
+      8
+    ],
+    "rawDiagnosticsAbsent": true,
+    "testCopyRemoved": true
+  },
+  "review": {
+    "reviewId": "9c269a16224037ef8449623ddd18b5daaf865575d547e9fbf9cac4b046eeeffe",
+    "commit": "401c15db395e89e235c12b66d0ccd2590f8a9c08",
+    "parent": "f1870b03f0af5db3e70f3d458c78548e15aa2ef3",
+    "diffSha256": "7b0f4f6a5ec260a9f3358a0024f5a0f63a195d03731e4135aecfbfd536c8cbcf",
+    "exactCommitDiff": true
+  },
+  "source": {
+    "head": "37d5fc4caae5e7565c8309849855050e0ef21446",
+    "indexSha256": "7a655f73fc14f4a9ca5bc6a423399e6806c150f94767872b7169477f502b6a6a",
+    "appliedPaths": [
+      "settings.json"
+    ],
+    "targetSha256": {
+      "before": "604e3755de907312d3bdf387a3754c4c9d8d2a8e219b336de46f6b9f7cf4612c",
+      "afterConflict": "57232094f17c0ba9854e7d2df3f910c52706a64ef0a8e7c91d24155ae72b7808",
+      "afterApply": "6a89805d7a1b132e1cc7e8fcc02d32b8ef8e60bc0652024192dbc9a0ffd40a07"
+    },
+    "indexByteForBytePreserved": true,
+    "headStagedAndUnrelatedPreserved": true,
+    "externalEditPreservedOnConflict": true
+  }
+}

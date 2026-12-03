@@ -1,0 +1,58 @@
+{
+  "mode": "offline readiness measurement on normally writable Windows host storage",
+  "releaseId": "0.1.0-90d086d9cd72d2b8947118a39ef9106cf8a55875672a4658d575eb1ea2e6b57c",
+  "packageSha256": "4c2a64e4f891bde5451337974e1fa9c585a81408a1d1105738f941142407f010",
+  "manifestSha256": "90d086d9cd72d2b8947118a39ef9106cf8a55875672a4658d575eb1ea2e6b57c",
+  "gateSha256": "13420aaa7869c90d7699f757ee8139298663388d4ed7e62b20ad2f17b300f2f2",
+  "installedManifestVerified": true,
+  "policyVersion": "file-policy/3",
+  "nodeVersion": "v24.18.0",
+  "windowsRelease": "10.0.26100",
+  "measuredAtUtc": "2026-12-02T10:35:43.178Z",
+  "command": "node .local/storage-readiness-90d086d9-20261202/measure.mjs",
+  "sourcePayloadBytes": 14336,
+  "proposedRealPrompt": "Use controlled_file to replace the entire content of case.txt with exactly \"Storage trial complete.\" followed by one newline. Change no other files.",
+  "exactReplacement": "Storage trial complete.\n",
+  "T03": {
+    "publishedSessionsBeforeRelease": 1,
+    "baselineExistedBeforeRelease": false,
+    "selectedFile": "baseline.json",
+    "requestedBytes": 19248,
+    "beforeBytes": 0,
+    "savedCheckpointBytes": 19248,
+    "savedCheckpointSha256": "0d7a225e410b97d71474b7076fbc4183ad891697fb2770d03c6c2ab30ab982d2",
+    "checkpointMatchesEarlier": true,
+    "outcome": "returned",
+    "sessionStatus": "ready"
+  },
+  "T04": {
+    "before": {
+      "allocationBytes": 4096,
+      "eofBytes": 1660
+    },
+    "auditSha256": "1d023fa5371dd22235f7cde6dc5c1ba6e6468bed26c38d111de6e989f33c8437",
+    "intentMatches": true,
+    "replacementWrittenBeforeAppend": true,
+    "selectedFile": "audit.jsonl",
+    "actionId": "offline-readiness-write-1",
+    "requestedBytes": 15403,
+    "logicalEofBeyondPreAppendAllocationBytes": 12967,
+    "after": {
+      "allocationBytes": 20480,
+      "eofBytes": 17063
+    },
+    "inputFileBytes": 14336,
+    "resultFileBytes": 24,
+    "diffBytes": 14647,
+    "exactAppendLengthAndPrefixPreserved": true,
+    "actionIntentCleared": true,
+    "outcome": "returned",
+    "sessionStatus": "ready"
+  },
+  "earlierCheckpointAndAuditUnchanged": true,
+  "originalHeadIndexStagingWorkAndUntrackedUnchanged": true,
+  "modelUsed": false,
+  "nativeStorageExhaustionTested": false,
+  "volumeConfigurationChanged": false,
+  "vmUsed": false
+}

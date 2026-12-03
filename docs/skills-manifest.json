@@ -1,0 +1,111 @@
+{
+  "installedDate": "2026-10-26",
+  "source": "https://github.com/openai/skills",
+  "requestedRef": "main",
+  "scope": "project",
+  "skills": [
+    {
+      "name": "cli-creator",
+      "path": ".agents/skills/cli-creator/SKILL.md",
+      "sha256": "24058EABF0AAFCE6DEF3FB937AC93CBE3FA341C653C658DC589EDB77F73D6152"
+    },
+    {
+      "name": "playwright",
+      "path": ".agents/skills/playwright/SKILL.md",
+      "sha256": "0FFAABCC8E0990627C4725F18BF1C7955534A796C1C199E872909DE2013CE6A8"
+    },
+    {
+      "name": "security-best-practices",
+      "path": ".agents/skills/security-best-practices/SKILL.md",
+      "sha256": "7B3DAE1FFC5434D890F3C65C8F552AF52D0307FAB3B35DEC13013C9CA3844C4F"
+    },
+    {
+      "name": "security-threat-model",
+      "path": ".agents/skills/security-threat-model/SKILL.md",
+      "sha256": "1283C0DD62A8104D9EDDA4583569B5D8510B4DDAA45120687C999250FD96BAD2"
+    },
+    {
+      "name": "systematic-debugging",
+      "path": ".agents/skills/systematic-debugging/SKILL.md",
+      "sha256": "51C6435D98C83C42C96BA7C35725A0B2C376CD487FB1A4E6BD0DDBE7E33EF202",
+      "source": "https://github.com/obra/superpowers",
+      "requestedRef": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "files": [
+        {
+          "path": ".agents/skills/systematic-debugging/condition-based-waiting-example.ts",
+          "sha256": "40AE5EBE497FDF310200E43FE986552546D0A22837C0D39E855DB1CFD33EB88E"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/condition-based-waiting.md",
+          "sha256": "E89FEC8400D6CD50F43407CEC9FAB50976BA4D55D0EC2EB51C0BD68036B54C26"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/CREATION-LOG.md",
+          "sha256": "C24733A5B1821BD6BED1FC950261F0B9F4E90097E0BBB96459D8179713730789"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/defense-in-depth.md",
+          "sha256": "1E175FB86FC357E58C6AEBF5441E481E1B7868B4380C0456B63A17EEFBD18BA7"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/find-polluter.sh",
+          "sha256": "DD7B8F13C4CC2A24B33FF87B18DA9248F3E1C80A085C3316224F69FF0FA5C43C"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/root-cause-tracing.md",
+          "sha256": "75B933B6A8C40BDB2031B10F21654395B56EC6AB6BC7B018C18D3FE57AEB7FB8"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/SKILL.md",
+          "sha256": "51C6435D98C83C42C96BA7C35725A0B2C376CD487FB1A4E6BD0DDBE7E33EF202"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/test-academic.md",
+          "sha256": "FE2BA480D78AC0D686DC025F41C2A32A43D642BF533F91B0C6053A04D35D6486"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/test-pressure-1.md",
+          "sha256": "0B6A915DB0054577819834C79BE9EB614E97BDDBA10D73768E1FBE91CFED048A"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/test-pressure-2.md",
+          "sha256": "B2030AEFFBA07050E8AD573DDF87486457C4A016A786BB326235BEBD856F2016"
+        },
+        {
+          "path": ".agents/skills/systematic-debugging/test-pressure-3.md",
+          "sha256": "96B50A52E2C7989C9CF20FB752C47C1E9A3A70DC362F8F7989F8F5B64DAC7708"
+        }
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "path": ".agents/skills/test-driven-development/SKILL.md",
+      "sha256": "64B03FCE4AEE5A97A93160CEA8111F3BA13A17B7C001DB4BD5836D67FD10705D",
+      "source": "https://github.com/obra/superpowers",
+      "requestedRef": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "files": [
+        {
+          "path": ".agents/skills/test-driven-development/SKILL.md",
+          "sha256": "64B03FCE4AEE5A97A93160CEA8111F3BA13A17B7C001DB4BD5836D67FD10705D"
+        },
+        {
+          "path": ".agents/skills/test-driven-development/writing-good-tests.md",
+          "sha256": "51471C853306FF92CA8BB41DCAEA05F31C0E46B03651F8F3C99754B7172F4AE1"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "path": ".agents/skills/verification-before-completion/SKILL.md",
+      "sha256": "2BEFE7FC55BCADAA3D97DD9E8EFEB633D2561C0EBE74C5A8B17C4D9E7E4520B3",
+      "source": "https://github.com/obra/superpowers",
+      "requestedRef": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+      "files": [
+        {
+          "path": ".agents/skills/verification-before-completion/SKILL.md",
+          "sha256": "2BEFE7FC55BCADAA3D97DD9E8EFEB633D2561C0EBE74C5A8B17C4D9E7E4520B3"
+        }
+      ]
+    }
+  ]
+}

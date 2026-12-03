@@ -1,0 +1,6 @@
+{"method":"initialize","userAgent":"Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"}
+{"method":"model/list","selectedModel":"gpt-5.6-sol"}
+{"method":"thread/start","threadId":"01a1ee1b-f28b-7670-b620-e1e69c1e05c3"}
+{"method":"item/tool/call","tool":"controlled_file","callId":"exec-8923398d-f4bc-4d1a-87d0-7d93eab6fc20","success":false}
+{"method":"item/tool/call","tool":"controlled_file","callId":"exec-c52f5c82-e48b-4681-b9fb-221198dc563e","success":true}
+{"method":"turn/completed","status":"completed"}

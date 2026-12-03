@@ -1,0 +1,186 @@
+[
+  {
+    "live": true,
+    "scenario": "recover",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\source",
+    "sessions": [
+      {
+        "id": "ba42a891-3990-4805-a383-77f4aa9420ad",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\storage-a\\ba42a891-3990-4805-a383-77f4aa9420ad",
+        "commit": "b1957d65b0cad069553247fce2baa12151d9ce93",
+        "connection": [
+          {
+            "method": "initialize",
+            "userAgent": "Codex Desktop/0.171.0-alpha.13 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+          },
+          {
+            "method": "model/list",
+            "selectedModel": "gpt-6.2-sol"
+          },
+          {
+            "method": "thread/start",
+            "threadId": "01a20b70-629f-7802-af0c-a361203b29d0",
+            "sandbox": "readOnly"
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-0ab3d88e-15f1-445f-bd8c-226a4b0e7cce",
+            "success": true
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-85fee61a-5ea2-4934-970f-3803a3ec50ae",
+            "success": true
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "id": "45b45fd7-0237-4ad2-9550-0b502e7121e8",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\storage-b\\45b45fd7-0237-4ad2-9550-0b502e7121e8",
+        "commit": "33a1b0ad008ef962771b3706916dfe26c137060d",
+        "connection": [
+          {
+            "method": "initialize",
+            "userAgent": "Codex Desktop/0.171.0-alpha.13 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+          },
+          {
+            "method": "model/list",
+            "selectedModel": "gpt-6.2-sol"
+          },
+          {
+            "method": "thread/start",
+            "threadId": "01a20b70-aa14-73a3-ad82-fa83ec5fa88e",
+            "sandbox": "readOnly"
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-bd8512bf-6e9d-43b6-ae32-380494e6a6a4",
+            "success": true
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-b0ce8e7a-aab3-4458-b59f-fc6d6d5631e9",
+            "success": true
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "original": {
+      "head": "8f8fca9bdbd9a3a7ba0c921dc92fcedc2dadfd79",
+      "indexSha256": "527ab0925c26b5078bc1ea052702d0ef5b96253c1544032fdbbf6a47abf129f5",
+      "stagedA": "STAGED a.txt",
+      "stagedB": "STAGED b.txt",
+      "a": "A USER DRAFT",
+      "b": "B USER DRAFT",
+      "c": null,
+      "keep": "new unrelated user work"
+    },
+    "result": {
+      "journalsAtBlock": {
+        "a": {
+          "type": "session.applied",
+          "sessionId": "ba42a891-3990-4805-a383-77f4aa9420ad",
+          "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\source",
+          "commit": "b1957d65b0cad069553247fce2baa12151d9ce93",
+          "paths": [
+            "a.txt",
+            "b.txt"
+          ],
+          "version": 3,
+          "helperVersion": "2",
+          "completed": [
+            {
+              "name": "a.txt",
+              "stamp": "3808080366/21110623254099583/1795488309655545200/1795488309655545200"
+            }
+          ],
+          "active": null,
+          "restored": []
+        },
+        "b": null
+      },
+      "crash": {
+        "exit": 1,
+        "partial": {
+          "head": "8f8fca9bdbd9a3a7ba0c921dc92fcedc2dadfd79",
+          "indexSha256": "527ab0925c26b5078bc1ea052702d0ef5b96253c1544032fdbbf6a47abf129f5",
+          "stagedA": "STAGED a.txt",
+          "stagedB": "STAGED b.txt",
+          "a": "A AI",
+          "b": "B USER DRAFT",
+          "c": null,
+          "keep": "new unrelated user work"
+        }
+      },
+      "blocked": {
+        "exit": 1,
+        "message": "Pending project recovery for session ba42a891-3990-4805-a383-77f4aa9420ad. Run node scripts/session-git.mjs recover-apply \"C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\storage-a\\ba42a891-3990-4805-a383-77f4aa9420ad\"",
+        "helperCalls": 0
+      },
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "ba42a891-3990-4805-a383-77f4aa9420ad",
+        "commit": "b1957d65b0cad069553247fce2baa12151d9ce93",
+        "restored": [
+          "a.txt"
+        ],
+        "conflicts": [],
+        "resolutions": []
+      },
+      "afterRecovery": {
+        "head": "8f8fca9bdbd9a3a7ba0c921dc92fcedc2dadfd79",
+        "indexSha256": "527ab0925c26b5078bc1ea052702d0ef5b96253c1544032fdbbf6a47abf129f5",
+        "stagedA": "STAGED a.txt",
+        "stagedB": "STAGED b.txt",
+        "a": "A USER DRAFT",
+        "b": "B USER DRAFT",
+        "c": null,
+        "keep": "new unrelated user work"
+      },
+      "retried": {
+        "exit": 0,
+        "message": ""
+      },
+      "final": {
+        "head": "8f8fca9bdbd9a3a7ba0c921dc92fcedc2dadfd79",
+        "indexSha256": "527ab0925c26b5078bc1ea052702d0ef5b96253c1544032fdbbf6a47abf129f5",
+        "stagedA": "STAGED a.txt",
+        "stagedB": "STAGED b.txt",
+        "a": "A USER DRAFT",
+        "b": "B AI",
+        "c": "B NEW AI",
+        "keep": "new unrelated user work"
+      },
+      "helpers": [
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\storage-a\\ba42a891-3990-4805-a383-77f4aa9420ad",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\source\\a.txt"
+        },
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\storage-a\\ba42a891-3990-4805-a383-77f4aa9420ad",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\source\\a.txt"
+        },
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\storage-b\\45b45fd7-0237-4ad2-9550-0b502e7121e8",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\source\\b.txt"
+        },
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\storage-b\\45b45fd7-0237-4ad2-9550-0b502e7121e8",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JieZW7\\source\\c.txt"
+        }
+      ]
+    }
+  }
+]

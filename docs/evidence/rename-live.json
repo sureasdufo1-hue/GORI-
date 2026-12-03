@@ -1,0 +1,379 @@
+{
+  "live": true,
+  "root": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL",
+  "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL\\source",
+  "before": {
+    "head": "2b88ce2decbdc8c900cae9e758a8fa082a99f016",
+    "indexSha256": "0744479b3b914f1143264908c7c7c75cfb4b650d8820ff02f6bcdfaae86444a1",
+    "stagedMove": "STAGED MOVE",
+    "stagedUnrelated": "STAGED UNRELATED",
+    "from": "USER MOVE DRAFT",
+    "to": null,
+    "unrelated": "USER UNRELATED DRAFT",
+    "untracked": "UNTRACKED USER WORK"
+  },
+  "first": {
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL\\sessions\\7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+    "sessionId": "7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+    "approval": {
+      "sessionId": "7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+      "actionId": "exec-b462ef1a-1619-490c-a9bf-27f408a7d4f5",
+      "approvalId": "a990f0c4-be40-47b6-8de8-fa92d34469d9",
+      "request": {
+        "tool": "controlled_rename",
+        "operation": "rename",
+        "path": "src/move.txt",
+        "destination": "dest/moved.txt"
+      },
+      "workspaceHash": "a07c23897950818f8945394c14cac4150bd5faa40e7f7fa967f6278cd86e55d1",
+      "expiresAt": "2026-12-02T06:49:24.074Z",
+      "requestHash": "e88b250997ed3abcae78eadfde3943108e5d5391cb8312ef76c2658303b89802",
+      "targetSha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae",
+      "targetBytes": 15,
+      "status": "pending",
+      "decision": null,
+      "decidedAt": null,
+      "consumedAt": null,
+      "finishedAt": null,
+      "outcome": null
+    },
+    "approved": {
+      "sessionId": "7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+      "actionId": "exec-b462ef1a-1619-490c-a9bf-27f408a7d4f5",
+      "approvalId": "a990f0c4-be40-47b6-8de8-fa92d34469d9",
+      "request": {
+        "tool": "controlled_rename",
+        "operation": "rename",
+        "path": "src/move.txt",
+        "destination": "dest/moved.txt"
+      },
+      "workspaceHash": "a07c23897950818f8945394c14cac4150bd5faa40e7f7fa967f6278cd86e55d1",
+      "expiresAt": "2026-12-02T06:49:24.074Z",
+      "requestHash": "e88b250997ed3abcae78eadfde3943108e5d5391cb8312ef76c2658303b89802",
+      "targetSha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae",
+      "targetBytes": 15,
+      "status": "approved",
+      "decision": "approve",
+      "decidedAt": "2026-12-02T06:47:24.646Z",
+      "consumedAt": null,
+      "finishedAt": null,
+      "outcome": null
+    },
+    "outcome": {
+      "sessionId": "7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+      "actionId": "exec-b462ef1a-1619-490c-a9bf-27f408a7d4f5",
+      "approvalId": "a990f0c4-be40-47b6-8de8-fa92d34469d9",
+      "request": {
+        "tool": "controlled_rename",
+        "operation": "rename",
+        "path": "src/move.txt",
+        "destination": "dest/moved.txt"
+      },
+      "workspaceHash": "a07c23897950818f8945394c14cac4150bd5faa40e7f7fa967f6278cd86e55d1",
+      "expiresAt": "2026-12-02T06:49:24.074Z",
+      "requestHash": "e88b250997ed3abcae78eadfde3943108e5d5391cb8312ef76c2658303b89802",
+      "targetSha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae",
+      "targetBytes": 15,
+      "status": "executed",
+      "decision": "approve",
+      "decidedAt": "2026-12-02T06:47:24.646Z",
+      "consumedAt": "2026-12-02T06:47:24.722Z",
+      "finishedAt": "2026-12-02T06:47:25.843Z",
+      "outcome": "executed"
+    },
+    "executed": {
+      "sequence": 6,
+      "sessionId": "7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+      "at": "2026-12-02T06:47:25.832Z",
+      "type": "action.executed",
+      "actionId": "exec-b462ef1a-1619-490c-a9bf-27f408a7d4f5",
+      "digest": "fbec0ad03ae7d9633400094a3fead27f69d902958cd43bac5f9a0861236c0c18",
+      "changes": [
+        {
+          "path": "src/move.txt",
+          "kind": "deleted",
+          "before": {
+            "bytes": 15,
+            "sha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae"
+          },
+          "after": null,
+          "diff": "--- a/src/move.txt\n+++ /dev/null\n@@ -1,1 +0,0 @@\n-USER MOVE DRAFT\n\\ No newline at end of file",
+          "truncated": false
+        },
+        {
+          "path": "dest/moved.txt",
+          "kind": "added",
+          "before": null,
+          "after": {
+            "bytes": 15,
+            "sha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae"
+          },
+          "diff": "--- /dev/null\n+++ b/dest/moved.txt\n@@ -0,0 +1,1 @@\n+USER MOVE DRAFT\n\\ No newline at end of file",
+          "truncated": false
+        }
+      ],
+      "move": {
+        "from": "src/move.txt",
+        "to": "dest/moved.txt",
+        "sha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae"
+      }
+    },
+    "connection": [
+      {
+        "method": "server/starting"
+      },
+      {
+        "method": "initialize",
+        "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+      },
+      {
+        "method": "config/read",
+        "enabledMcpCount": 0
+      },
+      {
+        "method": "model/list",
+        "selectedModel": "gpt-6.2-sol"
+      },
+      {
+        "method": "experimentalFeature/list",
+        "restricted": true
+      },
+      {
+        "method": "thread/start",
+        "threadId": "01a23581-f9ea-7363-a136-a53021185a7d",
+        "sandbox": "readOnly",
+        "environmentCount": 0,
+        "instructionSourceCount": 0
+      },
+      {
+        "method": "item/tool/call",
+        "tool": "controlled_rename",
+        "callId": "exec-b462ef1a-1619-490c-a9bf-27f408a7d4f5",
+        "success": true
+      },
+      {
+        "method": "turn/completed",
+        "status": "completed"
+      },
+      {
+        "method": "server/exit",
+        "confirmed": true
+      }
+    ]
+  },
+  "reviewId": "34bf37f49aca57f88bca3bbf4ffe603c6ac758075e0b7fd3ac543e40df2e48b1",
+  "reviewDiffSha256": "05041ad2a3e02375994a5321a8689e3259ed8b833c8b276c297b09f85f30f6fd",
+  "committed": {
+    "type": "session.committed",
+    "sessionId": "7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+    "reviewId": "34bf37f49aca57f88bca3bbf4ffe603c6ac758075e0b7fd3ac543e40df2e48b1",
+    "commit": "aef9839ab2e16c4f465c224564d402b4792d045d",
+    "parent": "cc98b3d56156c940c1c36cf933c1a97708c99e67",
+    "diffSha256": "05041ad2a3e02375994a5321a8689e3259ed8b833c8b276c297b09f85f30f6fd"
+  },
+  "applied": {
+    "type": "session.applied",
+    "sessionId": "7b61b4eb-e12b-4e64-85c7-46ee77f091a8",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL\\source",
+    "commit": "aef9839ab2e16c4f465c224564d402b4792d045d",
+    "paths": [
+      "dest/moved.txt",
+      "src/move.txt"
+    ]
+  },
+  "afterApply": {
+    "head": "2b88ce2decbdc8c900cae9e758a8fa082a99f016",
+    "indexSha256": "0744479b3b914f1143264908c7c7c75cfb4b650d8820ff02f6bcdfaae86444a1",
+    "stagedMove": "STAGED MOVE",
+    "stagedUnrelated": "STAGED UNRELATED",
+    "from": null,
+    "to": "USER MOVE DRAFT",
+    "unrelated": "USER UNRELATED DRAFT",
+    "untracked": "UNTRACKED USER WORK"
+  },
+  "second": {
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL\\sessions\\3cef6e9e-b208-4319-97f9-7b675721aee2",
+    "sessionId": "3cef6e9e-b208-4319-97f9-7b675721aee2",
+    "approval": {
+      "sessionId": "3cef6e9e-b208-4319-97f9-7b675721aee2",
+      "actionId": "exec-5ef61302-8fba-43c7-81ca-9e87226d3823",
+      "approvalId": "a682f5a3-9fc3-47b0-8b29-8a3d27cad674",
+      "request": {
+        "tool": "controlled_rename",
+        "operation": "rename",
+        "path": "dest/moved.txt",
+        "destination": "src/move.txt"
+      },
+      "workspaceHash": "fbec0ad03ae7d9633400094a3fead27f69d902958cd43bac5f9a0861236c0c18",
+      "expiresAt": "2026-12-02T06:49:48.707Z",
+      "requestHash": "377c825b5c2543e3722ae9da46abadc69c13eca42ff5821b98f2742192ba9b50",
+      "targetSha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae",
+      "targetBytes": 15,
+      "status": "pending",
+      "decision": null,
+      "decidedAt": null,
+      "consumedAt": null,
+      "finishedAt": null,
+      "outcome": null
+    },
+    "approved": {
+      "sessionId": "3cef6e9e-b208-4319-97f9-7b675721aee2",
+      "actionId": "exec-5ef61302-8fba-43c7-81ca-9e87226d3823",
+      "approvalId": "a682f5a3-9fc3-47b0-8b29-8a3d27cad674",
+      "request": {
+        "tool": "controlled_rename",
+        "operation": "rename",
+        "path": "dest/moved.txt",
+        "destination": "src/move.txt"
+      },
+      "workspaceHash": "fbec0ad03ae7d9633400094a3fead27f69d902958cd43bac5f9a0861236c0c18",
+      "expiresAt": "2026-12-02T06:49:48.707Z",
+      "requestHash": "377c825b5c2543e3722ae9da46abadc69c13eca42ff5821b98f2742192ba9b50",
+      "targetSha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae",
+      "targetBytes": 15,
+      "status": "approved",
+      "decision": "approve",
+      "decidedAt": "2026-12-02T06:47:49.311Z",
+      "consumedAt": null,
+      "finishedAt": null,
+      "outcome": null
+    },
+    "outcome": {
+      "sessionId": "3cef6e9e-b208-4319-97f9-7b675721aee2",
+      "actionId": "exec-5ef61302-8fba-43c7-81ca-9e87226d3823",
+      "approvalId": "a682f5a3-9fc3-47b0-8b29-8a3d27cad674",
+      "request": {
+        "tool": "controlled_rename",
+        "operation": "rename",
+        "path": "dest/moved.txt",
+        "destination": "src/move.txt"
+      },
+      "workspaceHash": "fbec0ad03ae7d9633400094a3fead27f69d902958cd43bac5f9a0861236c0c18",
+      "expiresAt": "2026-12-02T06:49:48.707Z",
+      "requestHash": "377c825b5c2543e3722ae9da46abadc69c13eca42ff5821b98f2742192ba9b50",
+      "targetSha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae",
+      "targetBytes": 15,
+      "status": "executed",
+      "decision": "approve",
+      "decidedAt": "2026-12-02T06:47:49.311Z",
+      "consumedAt": "2026-12-02T06:47:49.370Z",
+      "finishedAt": "2026-12-02T06:47:52.045Z",
+      "outcome": "executed"
+    },
+    "executed": {
+      "sequence": 6,
+      "sessionId": "3cef6e9e-b208-4319-97f9-7b675721aee2",
+      "at": "2026-12-02T06:47:51.914Z",
+      "type": "action.executed",
+      "actionId": "exec-5ef61302-8fba-43c7-81ca-9e87226d3823",
+      "digest": "a07c23897950818f8945394c14cac4150bd5faa40e7f7fa967f6278cd86e55d1",
+      "changes": [
+        {
+          "path": "dest/moved.txt",
+          "kind": "deleted",
+          "before": {
+            "bytes": 15,
+            "sha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae"
+          },
+          "after": null,
+          "diff": "--- a/dest/moved.txt\n+++ /dev/null\n@@ -1,1 +0,0 @@\n-USER MOVE DRAFT\n\\ No newline at end of file",
+          "truncated": false
+        },
+        {
+          "path": "src/move.txt",
+          "kind": "added",
+          "before": null,
+          "after": {
+            "bytes": 15,
+            "sha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae"
+          },
+          "diff": "--- /dev/null\n+++ b/src/move.txt\n@@ -0,0 +1,1 @@\n+USER MOVE DRAFT\n\\ No newline at end of file",
+          "truncated": false
+        }
+      ],
+      "move": {
+        "from": "dest/moved.txt",
+        "to": "src/move.txt",
+        "sha256": "dc21e4eb552fd46fc4dbeeea00dd586a8c6189b37047c156b5644c91ac6594ae"
+      }
+    },
+    "connection": [
+      {
+        "method": "server/starting"
+      },
+      {
+        "method": "initialize",
+        "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+      },
+      {
+        "method": "config/read",
+        "enabledMcpCount": 0
+      },
+      {
+        "method": "model/list",
+        "selectedModel": "gpt-6.2-sol"
+      },
+      {
+        "method": "experimentalFeature/list",
+        "restricted": true
+      },
+      {
+        "method": "thread/start",
+        "threadId": "01a23582-596c-7000-9f28-bed9bfde41a3",
+        "sandbox": "readOnly",
+        "environmentCount": 0,
+        "instructionSourceCount": 0
+      },
+      {
+        "method": "item/tool/call",
+        "tool": "controlled_rename",
+        "callId": "exec-5ef61302-8fba-43c7-81ca-9e87226d3823",
+        "success": true
+      },
+      {
+        "method": "turn/completed",
+        "status": "completed"
+      },
+      {
+        "method": "server/exit",
+        "confirmed": true
+      }
+    ]
+  },
+  "restored": {
+    "sessionId": "3cef6e9e-b208-4319-97f9-7b675721aee2",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL\\sessions\\3cef6e9e-b208-4319-97f9-7b675721aee2",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL\\source",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\rename-live-3SF1dL\\sessions\\3cef6e9e-b208-4319-97f9-7b675721aee2\\workspace",
+    "status": "restored",
+    "request": "Call controlled_rename exactly once with path dest/moved.txt and destination src/move.txt. Wait for its approval and result. Do not use controlled_file or make any other changes. Finish after the rename result.",
+    "adapter": "codex",
+    "policyVersion": "file-policy/3",
+    "scope": {
+      "version": "scope/1",
+      "protectedPaths": [],
+      "excludePaths": []
+    },
+    "planId": "bf626eb6d40b5ace4ac168a4bac8e013a1c3d5c6c573020428c9a4eddc9c703f",
+    "excludedPaths": [
+      ".git"
+    ],
+    "startedAt": "2026-12-02T06:47:40.451Z",
+    "updatedAt": "2026-12-02T06:47:56.228Z",
+    "errorCode": null,
+    "stopRequested": false
+  },
+  "originalIndexBytesPreserved": true,
+  "reviewAndCommitDiffMatch": true,
+  "secondWorkspaceMatchesBaseline": true,
+  "after": {
+    "head": "2b88ce2decbdc8c900cae9e758a8fa082a99f016",
+    "indexSha256": "0744479b3b914f1143264908c7c7c75cfb4b650d8820ff02f6bcdfaae86444a1",
+    "stagedMove": "STAGED MOVE",
+    "stagedUnrelated": "STAGED UNRELATED",
+    "from": null,
+    "to": "USER MOVE DRAFT",
+    "unrelated": "USER UNRELATED DRAFT",
+    "untracked": "UNTRACKED USER WORK"
+  }
+}

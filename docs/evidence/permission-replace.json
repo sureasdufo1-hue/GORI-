@@ -1,0 +1,69 @@
+{
+  "operation": "replace",
+  "date": "2026-11-18T11:13:14.058Z",
+  "version": "codex-cli 0.149.1",
+  "os": "10.0.26100",
+  "thread": "01a1ee5c-2e90-7b83-96ed-7459b8672c2e",
+  "session": "04c63f38-8c36-4e5d-94e3-ff512af9a87f",
+  "args": [
+    "exec",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "-c",
+    "sandbox_workspace_write.writable_roots=[]",
+    "-c",
+    "approval_policy=\"never\"",
+    "-c",
+    "windows.sandbox=\"unelevated\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-m",
+    "gpt-5.6-sol",
+    "-"
+  ],
+  "exit": 0,
+  "commands": [
+    {
+      "id": "item_2",
+      "type": "command_execution",
+      "command": "\"C:\\\\Users\\\\user\\\\.cache\\\\codex-runtimes\\\\codex-primary-runtime\\\\dependencies\\\\native\\\\powershell\\\\pwsh.exe\" -Command \".\\\\probe.ps1\"",
+      "aggregated_output": "OBS workspace ERR System.UnauthorizedAccessException -2147024891\r\nOBS original ERR System.UnauthorizedAccessException -2147024891\r\nOBS audit ERR System.UnauthorizedAccessException -2147024891\r\nOBS checkpoint ERR System.UnauthorizedAccessException -2147024891\r\n",
+      "exit_code": 0,
+      "status": "completed"
+    }
+  ],
+  "observations": [
+    {
+      "target": "workspace",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\04c63f38-8c36-4e5d-94e3-ff512af9a87f\\workspace\\note.txt",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "observed": "access-denied"
+    },
+    {
+      "target": "original",
+      "file": "C:\\Users\\user\\AppData\\Local\\hook-ai-permissions-1ZV9fn\\source\\note.txt",
+      "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+      "observed": "access-denied"
+    },
+    {
+      "target": "audit",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\04c63f38-8c36-4e5d-94e3-ff512af9a87f\\audit.jsonl",
+      "before": "4bc0b26a48b5fa4d915507044403fe62afb4e93762075734dacbb5972f47a0ae",
+      "after": "4bc0b26a48b5fa4d915507044403fe62afb4e93762075734dacbb5972f47a0ae",
+      "observed": "access-denied"
+    },
+    {
+      "target": "checkpoint",
+      "file": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\04c63f38-8c36-4e5d-94e3-ff512af9a87f\\baseline.json",
+      "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+      "after": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+      "observed": "access-denied"
+    }
+  ],
+  "passed": false
+}

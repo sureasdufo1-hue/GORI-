@@ -1,0 +1,117 @@
+{
+  "live": true,
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\c75acb43-7292-4334-a052-7417e3de3626",
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-5.6-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a1eeb6-2bfa-7202-b1be-0bdbfbb52ad1",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-289567b4-6985-485d-8112-1096272694ed",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-27bd875f-02fa-43bf-86f2-0b37c19a6de3",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-072c0e66-cdda-47df-9205-4ff0b45aac68",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "commit": "1ca507e721e4f0fac84e701d0a08c9c1773ae73c",
+  "before": {
+    "head": "1f92bee145d0e84c0d7e8608736cd3ab3d7ed06c",
+    "index": "4c9f46c1e0e571b373c3b41b7cebc0e4147ff65f2551dca415d8a5dddc174413",
+    "staged": "STAGED",
+    "a": "DRAFT",
+    "b": "untracked draft",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "first": {
+    "partial": {
+      "head": "1f92bee145d0e84c0d7e8608736cd3ab3d7ed06c",
+      "index": "4c9f46c1e0e571b373c3b41b7cebc0e4147ff65f2551dca415d8a5dddc174413",
+      "staged": "STAGED",
+      "a": "AI A",
+      "b": null,
+      "c": null,
+      "keep": "new unrelated draft"
+    },
+    "exit": 1,
+    "signal": null
+  },
+  "clean": {
+    "type": "session.apply-recovery",
+    "sessionId": "c75acb43-7292-4334-a052-7417e3de3626",
+    "commit": "1ca507e721e4f0fac84e701d0a08c9c1773ae73c",
+    "restored": [
+      "b.txt",
+      "a.txt"
+    ],
+    "conflicts": []
+  },
+  "afterClean": {
+    "head": "1f92bee145d0e84c0d7e8608736cd3ab3d7ed06c",
+    "index": "4c9f46c1e0e571b373c3b41b7cebc0e4147ff65f2551dca415d8a5dddc174413",
+    "staged": "STAGED",
+    "a": "DRAFT",
+    "b": "untracked draft",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "second": {
+    "partial": {
+      "head": "1f92bee145d0e84c0d7e8608736cd3ab3d7ed06c",
+      "index": "4c9f46c1e0e571b373c3b41b7cebc0e4147ff65f2551dca415d8a5dddc174413",
+      "staged": "STAGED",
+      "a": "AI A",
+      "b": null,
+      "c": null,
+      "keep": "new unrelated draft"
+    },
+    "exit": 1,
+    "signal": null
+  },
+  "preserved": {
+    "type": "session.apply-recovery",
+    "sessionId": "c75acb43-7292-4334-a052-7417e3de3626",
+    "commit": "1ca507e721e4f0fac84e701d0a08c9c1773ae73c",
+    "restored": [
+      "b.txt"
+    ],
+    "conflicts": [
+      "a.txt"
+    ]
+  },
+  "final": {
+    "head": "1f92bee145d0e84c0d7e8608736cd3ab3d7ed06c",
+    "index": "4c9f46c1e0e571b373c3b41b7cebc0e4147ff65f2551dca415d8a5dddc174413",
+    "staged": "STAGED",
+    "a": "post-crash user edit",
+    "b": "untracked draft",
+    "c": "AI C",
+    "keep": "new unrelated draft"
+  },
+  "retryExit": 2
+}

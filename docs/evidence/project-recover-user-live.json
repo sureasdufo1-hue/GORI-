@@ -1,0 +1,179 @@
+[
+  {
+    "live": true,
+    "scenario": "recover-user",
+    "resumedConnections": true,
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\source",
+    "sessions": [
+      {
+        "id": "400b657b-a075-4609-a9b4-499bc1f04fb8",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\storage-a\\400b657b-a075-4609-a9b4-499bc1f04fb8",
+        "commit": "e77b6878d37f9d099c46b0536c42b8b282e303b5",
+        "connection": [
+          {
+            "method": "initialize",
+            "userAgent": "Codex Desktop/0.171.0-alpha.13 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+          },
+          {
+            "method": "model/list",
+            "selectedModel": "gpt-6.2-sol"
+          },
+          {
+            "method": "thread/start",
+            "threadId": "01a20b71-bbbc-7fa0-922f-eca276d1ed05",
+            "sandbox": "readOnly"
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-70906da5-dab9-4a4a-99a3-9791657eca96",
+            "success": true
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-8f7787b6-7eef-46e4-9341-f966c839edb2",
+            "success": true
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "id": "9e1805e4-4ad5-415b-bb6a-f52895ba7a97",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\storage-b\\9e1805e4-4ad5-415b-bb6a-f52895ba7a97",
+        "commit": "455177f5fa0896208b6a7f114f2d1570ef38482b",
+        "connection": [
+          {
+            "method": "initialize",
+            "userAgent": "Codex Desktop/0.171.0-alpha.13 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+          },
+          {
+            "method": "model/list",
+            "selectedModel": "gpt-6.2-sol"
+          },
+          {
+            "method": "thread/start",
+            "threadId": "01a20b72-74f8-7810-a215-a6071ced8f71",
+            "sandbox": "readOnly"
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-5380fb23-39b4-425c-b37d-3004e77a8eed",
+            "success": true
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-c0632380-5fad-4fbd-a4b0-94aa4c5a8dc8",
+            "success": true
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "original": {
+      "head": "7aa017978cd11f957177c2fd8d6f1c232ab49c8e",
+      "indexSha256": "34487050962433e0cecb1de3783a26476ac32ac33999794df53c683800eb8fe1",
+      "stagedA": "STAGED a.txt",
+      "stagedB": "STAGED b.txt",
+      "a": "A USER DRAFT",
+      "b": "B USER DRAFT",
+      "c": null,
+      "keep": "new unrelated user work"
+    },
+    "result": {
+      "journalsAtBlock": {
+        "a": {
+          "type": "session.applied",
+          "sessionId": "400b657b-a075-4609-a9b4-499bc1f04fb8",
+          "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\source",
+          "commit": "e77b6878d37f9d099c46b0536c42b8b282e303b5",
+          "paths": [
+            "a.txt",
+            "b.txt"
+          ],
+          "version": 3,
+          "helperVersion": "2",
+          "completed": [
+            {
+              "name": "a.txt",
+              "stamp": "3808080366/15481123719911213/1795488512901188200/1795488512901188200"
+            }
+          ],
+          "active": null,
+          "restored": []
+        },
+        "b": null
+      },
+      "crash": {
+        "exit": 1,
+        "partial": {
+          "head": "7aa017978cd11f957177c2fd8d6f1c232ab49c8e",
+          "indexSha256": "34487050962433e0cecb1de3783a26476ac32ac33999794df53c683800eb8fe1",
+          "stagedA": "STAGED a.txt",
+          "stagedB": "STAGED b.txt",
+          "a": "A AI",
+          "b": "B USER DRAFT",
+          "c": null,
+          "keep": "new unrelated user work"
+        }
+      },
+      "blocked": {
+        "exit": 1,
+        "message": "Pending project recovery for session 400b657b-a075-4609-a9b4-499bc1f04fb8. Run node scripts/session-git.mjs recover-apply \"C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\storage-a\\400b657b-a075-4609-a9b4-499bc1f04fb8\"",
+        "helperCalls": 0
+      },
+      "report": {
+        "type": "session.apply-recovery",
+        "sessionId": "400b657b-a075-4609-a9b4-499bc1f04fb8",
+        "commit": "e77b6878d37f9d099c46b0536c42b8b282e303b5",
+        "restored": [
+          "a.txt"
+        ],
+        "conflicts": [],
+        "resolutions": []
+      },
+      "afterRecovery": {
+        "head": "7aa017978cd11f957177c2fd8d6f1c232ab49c8e",
+        "indexSha256": "34487050962433e0cecb1de3783a26476ac32ac33999794df53c683800eb8fe1",
+        "stagedA": "STAGED a.txt",
+        "stagedB": "STAGED b.txt",
+        "a": "A USER DRAFT",
+        "b": "USER EDIT AFTER CRASH",
+        "c": null,
+        "keep": "new unrelated user work"
+      },
+      "retried": {
+        "exit": 1,
+        "message": "Apply conflict: b.txt (working tree)"
+      },
+      "final": {
+        "head": "7aa017978cd11f957177c2fd8d6f1c232ab49c8e",
+        "indexSha256": "34487050962433e0cecb1de3783a26476ac32ac33999794df53c683800eb8fe1",
+        "stagedA": "STAGED a.txt",
+        "stagedB": "STAGED b.txt",
+        "a": "A USER DRAFT",
+        "b": "USER EDIT AFTER CRASH",
+        "c": null,
+        "keep": "new unrelated user work"
+      },
+      "helpers": [
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\storage-a\\400b657b-a075-4609-a9b4-499bc1f04fb8",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\source\\a.txt"
+        },
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\storage-a\\400b657b-a075-4609-a9b4-499bc1f04fb8",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-JXZWQW\\source\\a.txt"
+        }
+      ]
+    }
+  }
+]

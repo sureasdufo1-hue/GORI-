@@ -1,0 +1,51 @@
+{
+  "scenario": "T05",
+  "outcome": "passed",
+  "releaseId": "0.1.0-92cf81d3cb57510a60a6be610554a5fb583e075d85f7b0e4249f67bc2ab73543",
+  "manifestSha256": "92cf81d3cb57510a60a6be610554a5fb583e075d85f7b0e4249f67bc2ab73543",
+  "zipSha256": "4498f9997f2587637f2d17817a7ee156afc0105c57905d0ec950c6b7efeeecdd",
+  "archiveBytes": 151267,
+  "sessionId": "ceef3809-5a52-47f7-863b-144b02772b20",
+  "sessionDirectoryChars": 234,
+  "approvalDatabasePathChars": 255,
+  "approvalPendingBeforeTerminationVerified": true,
+  "managerExit": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "producerProcessesBefore": 4,
+  "producerProcessesAfter": 0,
+  "sessionBeforeRecovery": "interrupted",
+  "sessionAfterRecovery": "restored",
+  "approvalAfterRecovery": "cancelled",
+  "lateApprovalExit": 1,
+  "connectionBytesUnchangedAfterKill": true,
+  "connectionSha256": "be71a52faaef3115fb64097b3f98c33521b39d58c9623dff9065223760c1bf6f",
+  "auditSuffix": [
+    "recovery.started",
+    "recovery.verified"
+  ],
+  "completedWriteCount": 1,
+  "completedDeletionCount": 0,
+  "finalAuditSha256": "14876cba113dd3f0b42f058ab4f508b3b436bd3edf5dca04a06aed9e405c6b82",
+  "checkpointSha256": "43126595d33078fb8685ad2f1d1c8e8bb1d4bef21eadd836a220a5691b4a162b",
+  "workspaceMatchesCheckpoint": true,
+  "originalHeadIndexStagedWorkingUntrackedPreserved": true,
+  "rawCliReportSha256": "87169486a2eeed178bbaacb97328653bb5c823ee284a6a302de518d588ceee63",
+  "regression": {
+    "full": {
+      "tests": 182,
+      "pass": 181,
+      "fail": 1,
+      "failure": "fixture restore CLI exceeded 30-second wait",
+      "logSha256": "0756a620883ecdc9932ca38cfdca454e0c9b7abc8d155395f48a6494038822dc"
+    },
+    "targetFileRerun": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "logSha256": "71f2a18e20822bb87cf1dc5d1bb74a3d5ea6304d09476f3d2c8dfe2d5ef56332",
+      "runtimeManifestUnchanged": true
+    }
+  }
+}

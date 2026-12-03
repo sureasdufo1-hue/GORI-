@@ -1,0 +1,144 @@
+[
+  {
+    "live": true,
+    "scenario": "concurrent",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\source",
+    "sessions": [
+      {
+        "id": "7e10ebcf-661d-4b6e-9147-6b260fd973c0",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\storage-a\\7e10ebcf-661d-4b6e-9147-6b260fd973c0",
+        "commit": "cafc4dd89c0af9da3825c98e6992b1f6d42d903f",
+        "connection": [
+          {
+            "method": "initialize",
+            "userAgent": "Codex Desktop/0.171.0-alpha.13 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+          },
+          {
+            "method": "model/list",
+            "selectedModel": "gpt-6.2-sol"
+          },
+          {
+            "method": "thread/start",
+            "threadId": "01a20b69-a138-7a11-b6cd-c303cbe57957",
+            "sandbox": "readOnly"
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-8368454a-c8f6-43f6-a8b4-3956466c8da8",
+            "success": true
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-c8a58100-622f-41dc-a027-fbbf55dafcf0",
+            "success": true
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      },
+      {
+        "id": "782006f2-c0c7-4d6e-942c-757ab02fa04d",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\storage-b\\782006f2-c0c7-4d6e-942c-757ab02fa04d",
+        "commit": "c4cd4dbab8d5094021e4cc3bc42ea5fbc0004fb1",
+        "connection": [
+          {
+            "method": "initialize",
+            "userAgent": "Codex Desktop/0.171.0-alpha.13 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+          },
+          {
+            "method": "model/list",
+            "selectedModel": "gpt-6.2-sol"
+          },
+          {
+            "method": "thread/start",
+            "threadId": "01a20b6a-2fe8-76e1-afcb-8c67397fdca4",
+            "sandbox": "readOnly"
+          },
+          {
+            "method": "item/tool/call",
+            "tool": "controlled_file",
+            "callId": "exec-1f45e8a9-cf02-4f86-b284-424e699d57d7",
+            "success": true
+          },
+          {
+            "method": "turn/completed",
+            "status": "completed"
+          }
+        ]
+      }
+    ],
+    "original": {
+      "head": "4b24174cf9ef110f43637f853bd85aded5ec4acf",
+      "indexSha256": "6abcec2c86edb3c0cab5f807045c348f596a7a5be3682ec0d0deb425a7cd621b",
+      "stagedA": "STAGED a.txt",
+      "stagedB": "STAGED b.txt",
+      "a": "A USER DRAFT",
+      "b": "B USER DRAFT",
+      "c": null,
+      "keep": "new unrelated user work"
+    },
+    "result": {
+      "journalsAtBlock": {
+        "a": {
+          "type": "session.applied",
+          "sessionId": "7e10ebcf-661d-4b6e-9147-6b260fd973c0",
+          "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\source",
+          "commit": "cafc4dd89c0af9da3825c98e6992b1f6d42d903f",
+          "paths": [
+            "a.txt",
+            "b.txt"
+          ],
+          "version": 3,
+          "helperVersion": "2",
+          "completed": [],
+          "active": null,
+          "restored": []
+        },
+        "b": null
+      },
+      "blocked": {
+        "exit": 1,
+        "message": "Project busy: another manager operation is running; Pending project recovery for session 7e10ebcf-661d-4b6e-9147-6b260fd973c0. Run node scripts/session-git.mjs recover-apply \"C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\storage-a\\7e10ebcf-661d-4b6e-9147-6b260fd973c0\"",
+        "helperCalls": 0
+      },
+      "applied": {
+        "type": "session.applied",
+        "sessionId": "7e10ebcf-661d-4b6e-9147-6b260fd973c0",
+        "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\source",
+        "commit": "cafc4dd89c0af9da3825c98e6992b1f6d42d903f",
+        "paths": [
+          "a.txt",
+          "b.txt"
+        ]
+      },
+      "afterA": {
+        "head": "4b24174cf9ef110f43637f853bd85aded5ec4acf",
+        "indexSha256": "6abcec2c86edb3c0cab5f807045c348f596a7a5be3682ec0d0deb425a7cd621b",
+        "stagedA": "STAGED a.txt",
+        "stagedB": "STAGED b.txt",
+        "a": "A AI",
+        "b": "A SECOND AI",
+        "c": null,
+        "keep": "new unrelated user work"
+      },
+      "retried": {
+        "exit": 1,
+        "message": "Apply conflict: a.txt (working tree)"
+      },
+      "helpers": [
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\storage-a\\7e10ebcf-661d-4b6e-9147-6b260fd973c0",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\source\\a.txt"
+        },
+        {
+          "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\storage-a\\7e10ebcf-661d-4b6e-9147-6b260fd973c0",
+          "target": "\\\\?\\C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\project-coordination-ADByLG\\source\\b.txt"
+        }
+      ]
+    }
+  }
+]

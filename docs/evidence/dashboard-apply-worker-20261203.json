@@ -1,0 +1,815 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "environment": {
+    "edition": "Windows 11 Education",
+    "build": "10.0.26100",
+    "git": "git version 2.55.0.windows.2",
+    "node": "v24.18.0"
+  },
+  "runtime": {
+    "baselineDashboardSha256": "65ec551f78884afa728499f9b875b153d73f84dd808674b9d887d4d38d3531c5",
+    "dashboardServerSha256": "60b623bbbe8afef8606f86330c9e39f289e176aa3e457e90a4e0a26fbb20af8a",
+    "workerSha256": "854de99a8ab84aa658f41690c3663b871a514761ceec69a79013e2fb6fa4aaf7",
+    "applyEngineSha256": "6ee0f86b158ed5c90f8ebf92e7f29dba552cba4e79d86f031525f03c85b94a44"
+  },
+  "baseline": {
+    "mode": "baseline",
+    "sessionId": "ade9aede-e075-4e4b-883a-03cfd0804a27",
+    "initialDashboardPid": 9172,
+    "dashboardPid": 35096,
+    "baseline": {
+      "sha256": "8fb8299e8abc77401088612867c5aab25e5cc81b3cbf833f76d5db3bd4923eaf",
+      "files": 64,
+      "directories": 13
+    },
+    "externalConflict": {
+      "status": 409,
+      "error": "Apply conflict: package.json (working tree)",
+      "editPreserved": true,
+      "journalCreated": false,
+      "receiptCreated": false
+    },
+    "interrupted": {
+      "pid": 9172,
+      "ppid": 1344,
+      "path": ".gitignore",
+      "time": 1796254088809,
+      "completed": [
+        {
+          "name": ".gitignore",
+          "stamp": "3808080366/562949956469813/1796254088221893800/1796254088220385300"
+        }
+      ],
+      "applyResponseStatus": null,
+      "dashboardRestarted": true,
+      "stagedStatePreserved": true
+    },
+    "recovery": {
+      "status": 200,
+      "milliseconds": 15771.672599999998,
+      "processIds": [
+        35096
+      ],
+      "operations": {
+        "git:rev-parse": 2,
+        "git:rev-list": 1,
+        "git:fast-import": 1,
+        "git:mktree": 4,
+        "git:diff": 1,
+        "git:ls-files": 1,
+        "git:diff-tree": 1,
+        "git:ls-tree": 2,
+        "git:cat-file": 2,
+        "guarded-write": 1
+      },
+      "concurrent": {
+        "detail": {
+          "count": 1,
+          "overlappedGit": 1,
+          "completedBeforeAction": 0,
+          "maximumMs": 15627.664000000004,
+          "maximumOverlappingMs": 15627.664000000004
+        },
+        "list": {
+          "count": 1,
+          "overlappedGit": 1,
+          "completedBeforeAction": 0,
+          "maximumMs": 15785.239299999994,
+          "maximumOverlappingMs": 15785.239299999994
+        },
+        "bootstrap": {
+          "count": 1,
+          "overlappedGit": 1,
+          "completedBeforeAction": 0,
+          "maximumMs": 15785.331600000005,
+          "maximumOverlappingMs": 15785.331600000005
+        }
+      },
+      "samples": [
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254094478,
+          "endTime": 1796254110106,
+          "milliseconds": 15627.664000000004,
+          "startedDuringGit": true,
+          "completedBeforeAction": false
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254094479,
+          "endTime": 1796254110264,
+          "milliseconds": 15785.239299999994,
+          "startedDuringGit": true,
+          "completedBeforeAction": false
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254094479,
+          "endTime": 1796254110264,
+          "milliseconds": 15785.331600000005,
+          "startedDuringGit": true,
+          "completedBeforeAction": false
+        }
+      ],
+      "restored": [
+        ".gitignore"
+      ],
+      "conflicts": [],
+      "preApplyWorkingStateRestored": true
+    },
+    "apply": {
+      "status": 200,
+      "milliseconds": 17278.5622,
+      "processIds": [
+        35096
+      ],
+      "operations": {
+        "git:rev-parse": 2,
+        "git:rev-list": 1,
+        "git:fast-import": 1,
+        "git:mktree": 4,
+        "git:diff": 1,
+        "git:ls-files": 1,
+        "git:diff-tree": 1,
+        "git:ls-tree": 2,
+        "git:cat-file": 2,
+        "guarded-write": 2
+      },
+      "concurrent": {
+        "detail": {
+          "count": 1,
+          "overlappedGit": 1,
+          "completedBeforeAction": 0,
+          "maximumMs": 17065.9804,
+          "maximumOverlappingMs": 17065.9804
+        },
+        "list": {
+          "count": 1,
+          "overlappedGit": 1,
+          "completedBeforeAction": 0,
+          "maximumMs": 17095.827699999994,
+          "maximumOverlappingMs": 17095.827699999994
+        },
+        "bootstrap": {
+          "count": 1,
+          "overlappedGit": 1,
+          "completedBeforeAction": 0,
+          "maximumMs": 17106.058099999995,
+          "maximumOverlappingMs": 17106.058099999995
+        }
+      },
+      "samples": [
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254112878,
+          "endTime": 1796254129943,
+          "milliseconds": 17065.9804,
+          "startedDuringGit": true,
+          "completedBeforeAction": false
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254112878,
+          "endTime": 1796254129973,
+          "milliseconds": 17095.827699999994,
+          "startedDuringGit": true,
+          "completedBeforeAction": false
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254112878,
+          "endTime": 1796254129984,
+          "milliseconds": 17106.058099999995,
+          "startedDuringGit": true,
+          "completedBeforeAction": false
+        }
+      ],
+      "paths": [
+        ".gitignore",
+        "package.json"
+      ],
+      "commit": "1819d475e285f221c39ad8178c50783f20cd00c0",
+      "unrelatedWorkingFilesPreserved": true
+    },
+    "source": {
+      "head": "44ca74d526466fa11e95b84313b8c341bf4cebad",
+      "indexSha256": "11f5a606f7e8e1d08c027bd54809b54aa0465fc5cf980260ed9e665c8afbe277",
+      "stageListingSha256": "5c3e88ef0dcdbb83de85319667acc29c83656f1812df99a9c6090fde5c69b499",
+      "stagedPackageSha256": "8e7eaf9f031746c402545b38c84791c2f3a5ed7d54ce3d4c45cff7e3c03ba8ba",
+      "workingFiles": 64,
+      "workingBeforeSha256": "63328f2a6ea31fe08abb16e3a3a0277de4c7409ad7d17b081d5f16d5ea1b53e2",
+      "workingAfterSha256": "daf01b8a67d34883550c5c909d71e1a41ba37edec93d425dd1cbd9af166d761a"
+    },
+    "rawReport": ".local/dashboard-apply-worker-pilot/r-Qj5vhq/report.json",
+    "rawTraceSha256": "071e65161531c55f407fce6e4edf8b55463432dfe8db77bfda72f8f3c363f626"
+  },
+  "candidate": {
+    "mode": "candidate",
+    "sessionId": "ade9aede-e075-4e4b-883a-03cfd0804a27",
+    "initialDashboardPid": 19160,
+    "dashboardPid": 19160,
+    "baseline": {
+      "sha256": "8fb8299e8abc77401088612867c5aab25e5cc81b3cbf833f76d5db3bd4923eaf",
+      "files": 64,
+      "directories": 13
+    },
+    "externalConflict": {
+      "status": 409,
+      "error": "Apply conflict: package.json (working tree)",
+      "editPreserved": true,
+      "journalCreated": false,
+      "receiptCreated": false
+    },
+    "interrupted": {
+      "pid": 22732,
+      "ppid": 19160,
+      "path": ".gitignore",
+      "time": 1796254208182,
+      "completed": [
+        {
+          "name": ".gitignore",
+          "stamp": "3808080366/1407374886617936/1796254207780150500/1796254207780150500"
+        }
+      ],
+      "applyResponseStatus": 503,
+      "dashboardRestarted": false,
+      "stagedStatePreserved": true
+    },
+    "recovery": {
+      "status": 200,
+      "milliseconds": 10883.212699999996,
+      "processIds": [
+        29528
+      ],
+      "operations": {
+        "git:rev-parse": 2,
+        "git:rev-list": 1,
+        "git:fast-import": 1,
+        "git:mktree": 4,
+        "git:diff": 1,
+        "git:ls-files": 1,
+        "git:diff-tree": 1,
+        "git:ls-tree": 2,
+        "git:cat-file": 2,
+        "guarded-write": 1
+      },
+      "concurrent": {
+        "detail": {
+          "count": 8,
+          "overlappedGit": 7,
+          "completedBeforeAction": 7,
+          "maximumMs": 99.70390000000043,
+          "maximumOverlappingMs": 99.70390000000043
+        },
+        "list": {
+          "count": 8,
+          "overlappedGit": 7,
+          "completedBeforeAction": 7,
+          "maximumMs": 131.88549999999668,
+          "maximumOverlappingMs": 131.88549999999668
+        },
+        "bootstrap": {
+          "count": 8,
+          "overlappedGit": 7,
+          "completedBeforeAction": 7,
+          "maximumMs": 139.7335000000021,
+          "maximumOverlappingMs": 139.7335000000021
+        }
+      },
+      "samples": [
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254212233,
+          "endTime": 1796254212333,
+          "milliseconds": 99.70390000000043,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254212234,
+          "endTime": 1796254212365,
+          "milliseconds": 131.88549999999668,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254212234,
+          "endTime": 1796254212374,
+          "milliseconds": 139.7335000000021,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254212572,
+          "endTime": 1796254212628,
+          "milliseconds": 55.630199999999604,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254212573,
+          "endTime": 1796254212652,
+          "milliseconds": 79.29089999999997,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254212573,
+          "endTime": 1796254212656,
+          "milliseconds": 83.52100000000064,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254212839,
+          "endTime": 1796254212883,
+          "milliseconds": 44.619200000001,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": false,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254212839,
+          "endTime": 1796254212902,
+          "milliseconds": 62.80240000000049,
+          "startedDuringGit": false,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254212840,
+          "endTime": 1796254212902,
+          "milliseconds": 62.81920000000537,
+          "startedDuringGit": false,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254213097,
+          "endTime": 1796254213160,
+          "milliseconds": 63.13500000000204,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254213097,
+          "endTime": 1796254213225,
+          "milliseconds": 127.1707000000024,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254213098,
+          "endTime": 1796254213227,
+          "milliseconds": 129.48519999999553,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254213413,
+          "endTime": 1796254213446,
+          "milliseconds": 39.234000000004016,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254213414,
+          "endTime": 1796254213478,
+          "milliseconds": 63.956899999997404,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254213414,
+          "endTime": 1796254213478,
+          "milliseconds": 64.32889999999315,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254213673,
+          "endTime": 1796254213725,
+          "milliseconds": 51.893700000000536,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254213673,
+          "endTime": 1796254213785,
+          "milliseconds": 111.37260000000242,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254213673,
+          "endTime": 1796254213785,
+          "milliseconds": 111.51140000000305,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254213975,
+          "endTime": 1796254214013,
+          "milliseconds": 38.272100000001956,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254213975,
+          "endTime": 1796254214034,
+          "milliseconds": 58.818499999993946,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254213975,
+          "endTime": 1796254214034,
+          "milliseconds": 59.11230000000069,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254214221,
+          "endTime": 1796254214251,
+          "milliseconds": 30.465400000000955,
+          "applyOperation": "recover-apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254214221,
+          "endTime": 1796254214275,
+          "milliseconds": 53.742200000000594,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254214221,
+          "endTime": 1796254214275,
+          "milliseconds": 54.13350000000355,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        }
+      ],
+      "restored": [
+        ".gitignore"
+      ],
+      "conflicts": [],
+      "preApplyWorkingStateRestored": true
+    },
+    "apply": {
+      "status": 200,
+      "milliseconds": 12690.664400000001,
+      "processIds": [
+        16288
+      ],
+      "operations": {
+        "git:rev-parse": 2,
+        "git:rev-list": 1,
+        "git:fast-import": 1,
+        "git:mktree": 4,
+        "git:diff": 1,
+        "git:ls-files": 1,
+        "git:diff-tree": 1,
+        "git:ls-tree": 2,
+        "git:cat-file": 2,
+        "guarded-write": 2
+      },
+      "concurrent": {
+        "detail": {
+          "count": 8,
+          "overlappedGit": 8,
+          "completedBeforeAction": 8,
+          "maximumMs": 380.024599999997,
+          "maximumOverlappingMs": 380.024599999997
+        },
+        "list": {
+          "count": 8,
+          "overlappedGit": 8,
+          "completedBeforeAction": 8,
+          "maximumMs": 428.62420000000566,
+          "maximumOverlappingMs": 428.62420000000566
+        },
+        "bootstrap": {
+          "count": 8,
+          "overlappedGit": 8,
+          "completedBeforeAction": 8,
+          "maximumMs": 429.26290000000154,
+          "maximumOverlappingMs": 429.26290000000154
+        }
+      },
+      "samples": [
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254222705,
+          "endTime": 1796254222763,
+          "milliseconds": 57.51740000000427,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254222706,
+          "endTime": 1796254222864,
+          "milliseconds": 157.87489999999525,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254222706,
+          "endTime": 1796254222885,
+          "milliseconds": 179.068299999999,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254223077,
+          "endTime": 1796254223166,
+          "milliseconds": 89.53049999999348,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254223077,
+          "endTime": 1796254223211,
+          "milliseconds": 133.94510000000446,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254223077,
+          "endTime": 1796254223227,
+          "milliseconds": 150.2690999999977,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254223412,
+          "endTime": 1796254223792,
+          "milliseconds": 380.024599999997,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254223412,
+          "endTime": 1796254223841,
+          "milliseconds": 428.62420000000566,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254223412,
+          "endTime": 1796254223842,
+          "milliseconds": 429.26290000000154,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254224029,
+          "endTime": 1796254224155,
+          "milliseconds": 125.9314000000013,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254224030,
+          "endTime": 1796254224195,
+          "milliseconds": 165.6640999999945,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254224030,
+          "endTime": 1796254224196,
+          "milliseconds": 165.87810000000172,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254224378,
+          "endTime": 1796254224465,
+          "milliseconds": 86.44309999999678,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254224379,
+          "endTime": 1796254224580,
+          "milliseconds": 201.49599999999919,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254224379,
+          "endTime": 1796254224588,
+          "milliseconds": 209.0527000000002,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254224771,
+          "endTime": 1796254224842,
+          "milliseconds": 71.0957999999955,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254224771,
+          "endTime": 1796254224880,
+          "milliseconds": 109.13470000000234,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254224771,
+          "endTime": 1796254224881,
+          "milliseconds": 109.35100000000239,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254225072,
+          "endTime": 1796254225154,
+          "milliseconds": 81.97980000000098,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254225072,
+          "endTime": 1796254225193,
+          "milliseconds": 121.0364999999947,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254225072,
+          "endTime": 1796254225194,
+          "milliseconds": 121.30010000000038,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "detail",
+          "status": 200,
+          "startTime": 1796254225377,
+          "endTime": 1796254225400,
+          "milliseconds": 23.050799999997253,
+          "applyOperation": "apply",
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "list",
+          "status": 200,
+          "startTime": 1796254225377,
+          "endTime": 1796254225468,
+          "milliseconds": 91.11509999999544,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        },
+        {
+          "label": "bootstrap",
+          "status": 200,
+          "startTime": 1796254225377,
+          "endTime": 1796254225469,
+          "milliseconds": 91.40959999999905,
+          "startedDuringGit": true,
+          "completedBeforeAction": true
+        }
+      ],
+      "paths": [
+        ".gitignore",
+        "package.json"
+      ],
+      "commit": "1819d475e285f221c39ad8178c50783f20cd00c0",
+      "unrelatedWorkingFilesPreserved": true
+    },
+    "source": {
+      "head": "44ca74d526466fa11e95b84313b8c341bf4cebad",
+      "indexSha256": "11f5a606f7e8e1d08c027bd54809b54aa0465fc5cf980260ed9e665c8afbe277",
+      "stageListingSha256": "5c3e88ef0dcdbb83de85319667acc29c83656f1812df99a9c6090fde5c69b499",
+      "stagedPackageSha256": "8e7eaf9f031746c402545b38c84791c2f3a5ed7d54ce3d4c45cff7e3c03ba8ba",
+      "workingFiles": 64,
+      "workingBeforeSha256": "63328f2a6ea31fe08abb16e3a3a0277de4c7409ad7d17b081d5f16d5ea1b53e2",
+      "workingAfterSha256": "daf01b8a67d34883550c5c909d71e1a41ba37edec93d425dd1cbd9af166d761a"
+    },
+    "rawReport": ".local/dashboard-apply-worker-pilot/r-utwz6W/report.json",
+    "rawTraceSha256": "aa0813212fdfa1d8e1245463e22dab45b2a2ee2e4d65e08cd1e4b2c25b7961ce"
+  },
+  "tests": {
+    "tests": 18,
+    "pass": 18,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "installedZipApply": true,
+    "logSha256": "d14da28afa012c12c53be29123005c446db28f9a58bc08247933d111125a9ce1",
+    "log": ".local/dashboard-apply-worker-pilot/regression.txt"
+  }
+}

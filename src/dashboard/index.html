@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>고리 작업 관리</title>
+  <link rel="icon" type="image/png" href="/gori-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dashboard.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">작업 공간으로 건너뛰기</a>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="/gori-icon.png" width="36" height="36" alt="">
+      <span class="brand-name">고리</span>
+    </div>
+    <div class="topbar-tools">
+      <span class="connection" id="connection-status" role="status">연결 확인 중</span>
+      <button class="icon-button" id="refresh-sessions" type="button" aria-label="새로고침" title="새로고침">
+        <span aria-hidden="true">↻</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="rail" aria-labelledby="session-list-heading">
+      <nav class="workspace-nav" aria-label="작업 공간">
+        <button class="workspace-link" id="open-home" type="button" aria-current="page">프로젝트 홈</button>
+        <button class="button primary rail-new" id="new-session" type="button">
+          <span aria-hidden="true">+</span> 새 작업
+        </button>
+      </nav>
+      <div class="rail-heading">
+        <h2 id="session-list-heading">세션 목록</h2>
+        <span id="session-count" class="rail-count">0</span>
+      </div>
+      <nav aria-label="세션 선택">
+        <ul class="session-list" id="session-list"></ul>
+      </nav>
+      <p class="rail-note" id="session-list-note">세션을 불러오고 있습니다.</p>
+    </aside>
+
+    <main class="workspace" id="workspace">
+      <div class="workspace-inner">
+        <p class="notice error" id="global-error" role="alert" hidden></p>
+        <details class="storage-panel" id="storage-panel">
+          <summary>저장 공간</summary>
+          <div class="storage-body">
+            <div class="section-heading">
+              <p id="storage-summary">저장 공간을 확인하는 중입니다.</p>
+              <button class="button small" id="refresh-storage" type="button">다시 확인</button>
+            </div>
+            <div id="storage-report" aria-live="polite"></div>
+            <p class="notice" id="storage-feedback" role="status" hidden></p>
+          </div>
+        </details>
+
+        <section class="home" id="empty-state" aria-labelledby="welcome-heading">
+          <div class="page-heading home-heading" id="home-hero">
+            <div>
+              <h1 id="welcome-heading" tabindex="-1">프로젝트 홈</h1>
+              <p id="home-description">프로젝트를 열어 새 작업을 시작하거나 진행 중인 세션을 확인하세요.</p>
+              <button class="button primary" id="open-start" type="button">새 작업 시작</button>
+            </div>
+            <img id="home-mascot" class="home-mascot" src="/mascot/idle.png" width="152" height="152"
+              alt="" loading="lazy" decoding="async" hidden>
+          </div>
+          <div class="home-grid">
+            <section id="home-attention" class="home-panel home-attention" aria-labelledby="home-attention-heading" hidden>
+              <h2 id="home-attention-heading">확인할 세션</h2>
+              <ul id="home-attention-list" class="home-list"></ul>
+            </section>
+            <section id="home-projects" class="home-panel" aria-labelledby="home-projects-heading">
+              <h2 id="home-projects-heading">저장한 프로젝트</h2>
+              <ul id="home-project-list" class="home-list"></ul>
+              <p id="home-projects-empty" class="home-empty">저장한 프로젝트가 없습니다. 새 작업에서 프로젝트 폴더를 입력하고 저장할 수 있습니다.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="start-panel" id="start-panel" aria-labelledby="start-heading" hidden>
+          <div class="page-heading">
+            <div>
+              <h1 id="start-heading">새 작업</h1>
+              <p>폴더와 작업 범위를 확인한 뒤 Codex에 요청을 보냅니다.</p>
+            </div>
+            <button class="button" id="cancel-start" type="button">뒤로</button>
+          </div>
+          <form id="start-form" class="start-form">
+            <ol class="start-steps" aria-label="새 작업 단계">
+              <li id="stage-project" aria-current="step">프로젝트</li>
+              <li id="stage-scope">보호 범위</li>
+              <li id="stage-request">작업 요청</li>
+            </ol>
+            <section class="saved-projects" id="saved-projects" aria-labelledby="saved-projects-heading">
+              <h2 id="saved-projects-heading">저장한 프로젝트</h2>
+              <div class="form-field">
+                <label for="saved-project-select">프로젝트 선택</label>
+                <div class="saved-project-controls">
+                  <select id="saved-project-select"><option value="">저장한 프로젝트가 없습니다.</option></select>
+                  <button class="button small" id="use-saved-project" type="button" disabled>불러오기</button>
+                  <button class="button small" id="remove-saved-project" type="button" disabled>목록에서 제거</button>
+                </div>
+                <p class="field-hint source-path" id="saved-project-path"></p>
+              </div>
+            </section>
+            <div class="form-field">
+              <label for="source">프로젝트 폴더</label>
+              <input id="source" name="source" type="text" placeholder="C:\Projects\my-project" required spellcheck="false" autocomplete="off" aria-describedby="source-hint">
+              <p class="field-hint" id="source-hint">일반 로컬 Git 폴더의 권한은 세션을 시작할 때 확인합니다.</p>
+            </div>
+            <details class="scope-options">
+              <summary>작업 범위 설정</summary>
+              <p class="field-hint">프로젝트 상대 경로를 한 줄에 하나씩 입력하세요.</p>
+              <div class="scope-fields">
+                <div class="form-field">
+                  <label for="protected-paths">보호 경로</label>
+                  <textarea id="protected-paths" rows="2" spellcheck="false" placeholder="config"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="excluded-paths">제외 경로</label>
+                  <textarea id="excluded-paths" rows="2" spellcheck="false" placeholder="generated"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="context-paths">읽기 허용 경로</label>
+                  <textarea id="context-paths" rows="2" spellcheck="false" placeholder="docs/spec.md"></textarea>
+                </div>
+              </div>
+            </details>
+            <div class="saved-project-save">
+              <button class="button small" id="save-project" type="button" disabled>프로젝트와 기본 범위 저장</button>
+              <span class="field-hint">폴더 경로와 위의 경로 설정만 저장합니다.</span>
+            </div>
+            <p class="notice" id="project-feedback" role="status" hidden></p>
+            <div class="plan-actions">
+              <button class="button" id="preview-plan" type="button" disabled>작업 범위 미리보기</button>
+              <p id="plan-status" class="field-hint" role="status"></p>
+            </div>
+            <div id="plan-result" class="plan-result" hidden></div>
+            <section id="request-step" class="request-step" aria-labelledby="request-label" hidden>
+              <div class="form-field">
+                <label id="request-label" for="request">Codex 작업 요청</label>
+                <textarea id="request" name="request" rows="5" required placeholder="예: README.md의 설치 안내를 업데이트해 주세요."></textarea>
+              </div>
+              <div class="form-footer">
+                <button class="button primary" id="start-session" type="submit" disabled>세션 시작</button>
+              </div>
+            </section>
+            <p class="notice" id="start-feedback" role="status" hidden></p>
+          </form>
+        </section>
+
+        <section id="session-view" aria-labelledby="session-title" hidden>
+          <div class="page-heading session-heading">
+            <div class="session-title-block">
+              <div class="title-line">
+                <h1 id="session-title" tabindex="-1">세션</h1>
+                <span id="session-status" class="badge"></span>
+              </div>
+              <p id="session-source" class="source-path"></p>
+            </div>
+            <div class="session-controls">
+              <button class="button danger" id="stop-session" type="button" data-action="stop">세션 중지</button>
+            </div>
+          </div>
+          <p class="notice error" id="detail-error" role="alert" hidden></p>
+          <p class="notice attention" id="integrity-notice" role="status" hidden></p>
+          <p class="notice" id="action-feedback" role="status" hidden></p>
+
+          <section class="workflow" aria-labelledby="workflow-title">
+            <div class="workflow-intro">
+              <img id="workflow-mascot" class="dashboard-mascot" width="88" height="88" alt="" decoding="async" hidden>
+              <div aria-live="polite" aria-atomic="true">
+                <h2 id="workflow-title">세션 상태 확인 중</h2>
+                <p id="workflow-hint"></p>
+              </div>
+            </div>
+            <div class="workflow-actions">
+              <button class="button primary" id="review-session" type="button" data-action="review" hidden>최종 diff 검토</button>
+              <button class="button primary" id="commit-session" type="button" data-action="commit" disabled hidden>세션에 변경 확정</button>
+              <button class="button primary" id="apply-session" type="button" data-action="apply" disabled hidden>원본에 반영</button>
+              <button class="button primary" id="next-view" type="button" hidden></button>
+            </div>
+            <section class="approvals" id="approval-panel" aria-label="승인 요청" hidden>
+              <div id="approval-list"></div>
+            </section>
+          </section>
+
+          <div class="session-summary">
+            <div>
+              <h2>작업 요청</h2>
+              <p id="session-request" class="session-request"></p>
+            </div>
+            <dl class="session-meta">
+              <div><dt>시작</dt><dd id="session-started"></dd></div>
+              <div><dt>연결</dt><dd id="session-adapter"></dd></div>
+              <div><dt>세션 ID</dt><dd><code id="session-id"></code></dd></div>
+            </dl>
+          </div>
+
+          <div class="session-tabs" role="tablist" aria-label="세션 상세 보기">
+            <button id="changes-tab" type="button" role="tab" data-session-tab="changes" aria-controls="tab-changes" aria-selected="true">변경 파일</button>
+            <button id="audit-tab" type="button" role="tab" data-session-tab="audit" aria-controls="tab-audit" aria-selected="false" tabindex="-1">감사 기록</button>
+            <button id="checks-tab" type="button" role="tab" data-session-tab="checks" aria-controls="tab-checks" aria-selected="false" tabindex="-1">검사 결과</button>
+          </div>
+
+          <section id="tab-audit" class="ledger-section session-panel" role="tabpanel" aria-labelledby="audit-tab" tabindex="0" hidden>
+            <div class="section-heading">
+              <div class="section-title">
+                <span class="rule-mark" aria-hidden="true"></span>
+                <h2 id="ledger-heading">행동 감사</h2>
+                <span class="count" id="audit-count">0</span>
+              </div>
+              <div class="filters" id="audit-filters" role="group" aria-label="감사 기록 표시">
+                <button type="button" data-filter="all" aria-pressed="true">전체</button>
+                <button type="button" data-filter="changes" aria-pressed="false">파일 변경</button>
+                <button type="button" data-filter="denied" aria-pressed="false">차단</button>
+              </div>
+            </div>
+            <div class="ledger" id="audit-ledger"></div>
+          </section>
+
+          <section id="tab-checks" class="checks-section session-panel" role="tabpanel" aria-labelledby="checks-tab" tabindex="0" hidden>
+            <div class="section-heading">
+              <div class="section-title">
+                <span class="rule-mark" aria-hidden="true"></span>
+                <h2 id="check-heading">변경 검사</h2>
+              </div>
+              <button class="button" id="check-session" type="button" data-action="check" aria-describedby="check-scope-hint">문법 검사 실행</button>
+            </div>
+            <p class="field-hint" id="check-scope-hint">변경된 JSON과 JavaScript의 문법만 확인합니다.</p>
+            <div id="check-result" aria-live="polite" aria-atomic="true"></div>
+            <section class="project-test-panel" aria-labelledby="project-test-heading">
+              <h3 id="project-test-heading">프로젝트 테스트</h3>
+              <p class="field-hint" id="project-test-hint">읽기 전용 작업 사본과 별도 임시 폴더가 있는 격리 환경에서 선택한 프로젝트 코드를 실행합니다.</p>
+              <div class="project-test-controls">
+                <div class="form-field">
+                  <label for="test-path">테스트 파일 상대 경로</label>
+                  <input id="test-path" name="test-path" type="text" placeholder="test/example.test.mjs"
+                    maxlength="1024" autocomplete="off" spellcheck="false" aria-describedby="project-test-hint" disabled>
+                </div>
+                <button class="button" id="test-session" type="button" data-action="test"
+                  aria-describedby="project-test-hint" disabled>프로젝트 테스트 실행</button>
+              </div>
+              <div class="check-project-tests" id="check-tests-status" aria-live="polite" aria-atomic="true">프로젝트 테스트 미실행</div>
+            </section>
+          </section>
+
+          <section id="tab-changes" class="session-panel" role="tabpanel" aria-labelledby="changes-tab" tabindex="0">
+          <section class="review-section" aria-labelledby="review-heading">
+            <div class="section-heading">
+              <div class="section-title">
+                <span class="rule-mark" aria-hidden="true"></span>
+                <h2 id="review-heading">변경 검토</h2>
+              </div>
+              <button class="button small" id="load-accepted-review" type="button" data-action="commit-preview" hidden>확정한 변경 보기</button>
+            </div>
+            <div id="review-output" class="review-output" hidden></div>
+            <p id="review-empty" class="home-empty">검토를 시작하면 바뀐 파일을 여기서 비교할 수 있습니다.</p>
+            <div id="commit-output" class="commit-output" hidden></div>
+            <details id="apply-conflict" class="apply-conflict" hidden>
+              <summary>반영에 충돌한 파일 보기</summary>
+              <ul id="apply-conflict-files" class="conflict-list"></ul>
+              <button id="retry-apply" class="button" type="button" data-action="apply">충돌을 해결한 뒤 다시 반영</button>
+            </details>
+          </section>
+
+          <section id="recovery-panel" class="recovery-section" aria-labelledby="recovery-heading">
+            <div class="section-heading">
+              <div class="section-title">
+                <span class="rule-mark" aria-hidden="true"></span>
+                <h2 id="recovery-heading" tabindex="-1">복구</h2>
+              </div>
+            </div>
+            <div class="recovery-actions">
+              <button class="button" id="restore-session" type="button" data-action="restore">작업 사본을 세션 시작으로 복구</button>
+              <button class="button" id="recover-apply" type="button" data-action="recover-apply">중단된 원본 반영 복구</button>
+            </div>
+            <div id="recovery-output" hidden></div>
+            <div id="conflict-output" hidden></div>
+          </section>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="action-dialog" id="action-dialog" aria-labelledby="confirmation-title" aria-describedby="confirmation-copy">
+    <form method="dialog">
+      <h2 id="confirmation-title"></h2>
+      <p id="confirmation-copy"></p>
+      <div id="confirmation-effects" hidden></div>
+      <div class="dialog-actions">
+        <button type="submit" class="button" value="cancel" autofocus>취소</button>
+        <button type="submit" class="button primary" value="confirm" id="confirm-action">확인</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

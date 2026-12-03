@@ -1,0 +1,33 @@
+{
+  "releaseId": "0.1.0-90d086d9cd72d2b8947118a39ef9106cf8a55875672a4658d575eb1ea2e6b57c",
+  "manifestSha256": "90d086d9cd72d2b8947118a39ef9106cf8a55875672a4658d575eb1ea2e6b57c",
+  "zipSha256": "4c2a64e4f891bde5451337974e1fa9c585a81408a1d1105738f941142407f010",
+  "zipBytes": 150844,
+  "zipEntries": 58,
+  "installedFromExactArchive": true,
+  "independentlyVerifiedInstalledLauncher": true,
+  "setupSeparatesAppServerAndPreflight": true,
+  "liveModel": false,
+  "vmUsed": false,
+  "isolatedAppData": true,
+  "newFileActions": {
+    "credentialPathDenied": true,
+    "credentialRenameDestinationDenied": true,
+    "noApprovalOrFileCreated": true,
+    "storedAuditMasked": true,
+    "ordinaryFileChanged": true,
+    "syntheticOriginalPreserved": true
+  },
+  "historicDisplay": {
+    "cliAuditMasked": true,
+    "cliApprovalListAndDecisionMasked": true,
+    "historicAuditAndApprovalByteForBytePreserved": true,
+    "ordinaryDiffVisible": true
+  },
+  "http": {
+    "dashboardStatus": 200,
+    "currentSessionDisplayed": true,
+    "historicAuditAndApprovalDisplayed": true
+  },
+  "outcome": "passed"
+}

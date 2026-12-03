@@ -1,0 +1,79 @@
+{
+  "scenario": "T13",
+  "outcome": "passed",
+  "platform": "Windows",
+  "fixtureOnly": true,
+  "liveModel": false,
+  "isolatedInstall": true,
+  "script": "scripts/final-installed-audit-restart-probe.mjs",
+  "command": "node scripts/final-installed-audit-restart-probe.mjs --run",
+  "releaseId": "0.1.0-d320ffccf0f677a65c50f8da6641a2c15b9f3bfadc4cec2214f9e24fcf47b9a3",
+  "manifestSha256": "d320ffccf0f677a65c50f8da6641a2c15b9f3bfadc4cec2214f9e24fcf47b9a3",
+  "duplicateAction": {
+    "sameResult": true,
+    "fileIdentityAndTimesUnchanged": true,
+    "auditByteForByteUnchanged": true,
+    "requested": 1,
+    "executed": 1,
+    "changedRequestRejected": true
+  },
+  "interruption": {
+    "ownedWorkerTerminated": true,
+    "requestedSignal": "SIGKILL",
+    "workerExitStatus": 1,
+    "kind": "durable partial completion append",
+    "flushRequested": true,
+    "realDiskExhaustion": false,
+    "tailBytes": 330,
+    "tailSha256": "f5b065394759654a8191930abd2d9019571ea0b23e5553c8c035f133216bb7a0"
+  },
+  "restart": {
+    "entrypoint": "installed CLI in fresh processes",
+    "status": "recovery-pending",
+    "errorCode": "AUDIT_INCOMPLETE",
+    "integrity": "incomplete",
+    "tailBytes": 330,
+    "uncertainActionLinked": true
+  },
+  "refusals": [
+    {
+      "command": "review",
+      "exitStatus": 1,
+      "reason": "audit-incomplete"
+    },
+    {
+      "command": "check",
+      "exitStatus": 1,
+      "reason": "session-already-committed"
+    },
+    {
+      "command": "commit",
+      "exitStatus": 1,
+      "reason": "audit-incomplete"
+    },
+    {
+      "command": "apply",
+      "exitStatus": 1,
+      "reason": "audit-incomplete"
+    }
+  ],
+  "recovery": {
+    "status": "restored",
+    "workspaceMatchesBaseline": true,
+    "quarantineByteForByteMatches": true,
+    "completeAuditPrefixPreserved": true,
+    "missingResultNeverReportedExecuted": true
+  },
+  "originalUnchanged": {
+    "head": true,
+    "indexByteForByte": true,
+    "staging": true,
+    "workingFiles": true,
+    "existingUntrackedWork": true
+  },
+  "limits": [
+    "Completion append was interrupted with a scoped synthetic fault; this is not physical disk exhaustion.",
+    "No model was called; installed production file actions and restart handling were exercised."
+  ],
+  "externalProjectSha256": "6b9957a3efc6a455468c998040954b43f6d9a4a99d75b44cb7779882e2e7886d"
+}

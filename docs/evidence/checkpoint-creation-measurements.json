@@ -1,0 +1,69 @@
+{
+  "releaseId": "0.1.0-d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "manifestSha256": "d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "installedManifestVerifiedBeforeImport": true,
+  "platform": {
+    "os": "Windows 11",
+    "osRelease": "10.0.26100",
+    "windowsBuild": "26100.9974",
+    "node": "24.18.0"
+  },
+  "fixture": {
+    "policyVersion": "file-policy/3",
+    "adapter": "fixture",
+    "syntheticGitProject": true,
+    "separateChildLocalAppData": true,
+    "modelInvoked": false,
+    "physicalVolumeExhaustionTested": false
+  },
+  "timing": {
+    "elapsedMilliseconds": "performance.now from before installed createSession through return after audit publication and registry write; excludes fixture setup and post-run verification",
+    "checkpointWriteAndFlushMilliseconds": "performance.now across the original synchronous writeFileSync call with flush enabled on the staged baseline"
+  },
+  "measurements": [
+    {
+      "sequence": 1,
+      "elapsedMilliseconds": 1540.301,
+      "checkpointWriteAndFlushMilliseconds": 477.729,
+      "checkpointBytes": 757,
+      "decodedFileBytes": 346,
+      "manifestFileCount": 5,
+      "manifestDirectoryCount": 1,
+      "baselineSha256": "4b72147c489b47f4fa54a14f280f78c7374331e7c3e8594ca96db27f0e78e278",
+      "matchesStartupAudit": true,
+      "publishedStatus": "ready"
+    },
+    {
+      "sequence": 2,
+      "elapsedMilliseconds": 783.89,
+      "checkpointWriteAndFlushMilliseconds": 214.343,
+      "checkpointBytes": 757,
+      "decodedFileBytes": 346,
+      "manifestFileCount": 5,
+      "manifestDirectoryCount": 1,
+      "baselineSha256": "4b72147c489b47f4fa54a14f280f78c7374331e7c3e8594ca96db27f0e78e278",
+      "matchesStartupAudit": true,
+      "publishedStatus": "ready"
+    },
+    {
+      "sequence": 3,
+      "elapsedMilliseconds": 1878.121,
+      "checkpointWriteAndFlushMilliseconds": 480.979,
+      "checkpointBytes": 757,
+      "decodedFileBytes": 346,
+      "manifestFileCount": 5,
+      "manifestDirectoryCount": 1,
+      "baselineSha256": "4b72147c489b47f4fa54a14f280f78c7374331e7c3e8594ca96db27f0e78e278",
+      "matchesStartupAudit": true,
+      "publishedStatus": "ready"
+    }
+  ],
+  "checks": {
+    "identicalBaselineHashes": true,
+    "allCheckpointBytesMatchSourceAndWorkspace": true,
+    "gitAndEnvironmentFileExcluded": true,
+    "originalHeadIndexStagingWorkingAndUntrackedPreserved": true
+  },
+  "zipSha256": "9b3d1350749e1d74f2d2d65df5f16cc4c223201a9653228ea54982148681b16e",
+  "outcome": "passed"
+}

@@ -1,0 +1,48 @@
+{
+  "scenario": "T05",
+  "outcome": "passed",
+  "releaseId": "0.1.0-90d086d9cd72d2b8947118a39ef9106cf8a55875672a4658d575eb1ea2e6b57c",
+  "manifestSha256": "90d086d9cd72d2b8947118a39ef9106cf8a55875672a4658d575eb1ea2e6b57c",
+  "zipSha256": "4c2a64e4f891bde5451337974e1fa9c585a81408a1d1105738f941142407f010",
+  "platform": "win32",
+  "node": "v24.18.0",
+  "sessionId": "4d61fd0e-545b-4120-bbbc-f13518db2ffc",
+  "managerExit": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "afterRestartStatus": "interrupted",
+  "afterRecoveryStatus": "restored",
+  "restoreHttpStatus": 200,
+  "lateApprovalHttpStatus": 409,
+  "approvalAfterRecovery": "cancelled",
+  "jobProcessCount": {
+    "before": 4,
+    "after": 0
+  },
+  "checkpointSha256": "43126595d33078fb8685ad2f1d1c8e8bb1d4bef21eadd836a220a5691b4a162b",
+  "checkpointFiles": 3,
+  "workspaceMatchesCheckpoint": true,
+  "originalHead": "7ffe0117037c6bd7a6e51fb6ae872d1cf0065442",
+  "originalIndexSha256": "0d091ebfccd80fe5e076476e60b876cf38716ac5f76ce1982775672b33b95da1",
+  "originalStagedWorkingAndUntrackedPreserved": true,
+  "connectionRecordCount": 10,
+  "connectionBytesUnchangedAfterKill": true,
+  "managedThreadStarts": 1,
+  "completedWriteCount": 1,
+  "completedPendingDeletionCount": 0,
+  "auditSuffixAfterKill": [
+    "recovery.started",
+    "recovery.verified"
+  ],
+  "finalAuditSha256": "bd52d3bb6305756f229eba6b17ab122bd356529d3be1790c06040ab417857528",
+  "rawHarnessReportSha256": "bc87caa9e0b5e8d4a4a6908c9791b7e28456b9bfe22a0fcc0ad88743be1f0713",
+  "firstAttempt": {
+    "result": "test fixture aborted before Codex actions",
+    "approvalDatabasePathChars": 255,
+    "sqliteError": "ERR_SQLITE_ERROR",
+    "sqliteErrcode": 14,
+    "reproducedAt": "BEGIN EXCLUSIVE",
+    "shorterPathSucceeded": true
+  }
+}

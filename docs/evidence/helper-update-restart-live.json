@@ -1,0 +1,138 @@
+{
+  "live": true,
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.169.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-6.2-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a205b7-eff7-77d1-9090-a7f31213ecc2",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-96ed0556-1099-4c3a-9c50-06ed713e8873",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-872b3c0c-2a1f-459e-87db-0e6dd6feea4e",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-223bd12f-b9c9-473f-8d5a-e5d18ebbdb8f",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\bdbb8db6-8f75-4ae7-8386-a77a12d245a8",
+  "commit": "d1b457ceea18be589c11b852466b5d99ac30e420",
+  "before": {
+    "head": "3b90c2116b35cbd94ecda1280ec394fd500ce460",
+    "index": "1b06321a8238bbe115bc19d61093fa9e0bb007b25e09f5888d6759f74a1f4d7e",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "DRAFT",
+    "b": "B_WORKING_DRAFT",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "update": {
+    "published": {
+      "current": "2",
+      "available": [
+        "1",
+        "2"
+      ]
+    },
+    "reinstalled": {
+      "current": "2",
+      "available": [
+        "1",
+        "2"
+      ]
+    },
+    "crashExit": 1,
+    "journalVersion": 3,
+    "helperVersion": "1",
+    "missing": {
+      "exit": 1,
+      "message": "Required write helper 1 unavailable: C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\recover-apply-YCtKzp\\manager\\src\\helpers\\1\\restore-reviewed.ps1 (ENOENT)",
+      "writes": 0,
+      "partial": {
+        "head": "3b90c2116b35cbd94ecda1280ec394fd500ce460",
+        "index": "1b06321a8238bbe115bc19d61093fa9e0bb007b25e09f5888d6759f74a1f4d7e",
+        "staged": "STAGED",
+        "stagedB": "B_STAGED",
+        "a": "user edit after crash",
+        "b": null,
+        "c": null,
+        "keep": "new unrelated draft"
+      }
+    },
+    "report": {
+      "type": "session.apply-recovery",
+      "sessionId": "bdbb8db6-8f75-4ae7-8386-a77a12d245a8",
+      "commit": "d1b457ceea18be589c11b852466b5d99ac30e420",
+      "restored": [
+        "b.txt"
+      ],
+      "conflicts": [
+        "a.txt"
+      ],
+      "resolutions": []
+    },
+    "after": {
+      "head": "3b90c2116b35cbd94ecda1280ec394fd500ce460",
+      "index": "1b06321a8238bbe115bc19d61093fa9e0bb007b25e09f5888d6759f74a1f4d7e",
+      "staged": "STAGED",
+      "stagedB": "B_STAGED",
+      "a": "user edit after crash",
+      "b": "B_WORKING_DRAFT",
+      "c": null,
+      "keep": "new unrelated draft"
+    },
+    "legacyReport": {
+      "type": "session.apply-recovery",
+      "sessionId": "bdbb8db6-8f75-4ae7-8386-a77a12d245a8",
+      "commit": "d1b457ceea18be589c11b852466b5d99ac30e420",
+      "restored": [
+        "b.txt"
+      ],
+      "conflicts": [
+        "a.txt"
+      ],
+      "resolutions": []
+    },
+    "calls": [
+      {
+        "command": "apply",
+        "version": "1"
+      },
+      {
+        "command": "apply",
+        "version": "1"
+      },
+      {
+        "command": "recover-apply",
+        "version": "1"
+      },
+      {
+        "command": "recover-apply",
+        "version": "1"
+      }
+    ]
+  }
+}

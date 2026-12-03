@@ -1,0 +1,25 @@
+{
+  "releaseId": "0.1.0-92cf81d3cb57510a60a6be610554a5fb583e075d85f7b0e4249f67bc2ab73543",
+  "manifestSha256": "92cf81d3cb57510a60a6be610554a5fb583e075d85f7b0e4249f67bc2ab73543",
+  "outcome": "long-session CLI recovery passed",
+  "sessionId": "c54ae8b5-9913-43db-928a-cf6d20fc3790",
+  "sessionDirectoryChars": 234,
+  "approvalDatabasePathChars": 255,
+  "helperPathChars": 251,
+  "applicationInstallationPathChars": 64,
+  "realCodexWriteCompletedBeforeTermination": true,
+  "producerProcessesAfterTermination": 0,
+  "sessionBeforeRecovery": "interrupted",
+  "sessionAfterRecovery": "restored",
+  "checkpointFiles": 3,
+  "checkpointSha256": "43126595d33078fb8685ad2f1d1c8e8bb1d4bef21eadd836a220a5691b4a162b",
+  "workspaceMatchesCheckpoint": true,
+  "originalHeadIndexStagedWorkingUntrackedPreserved": true,
+  "connectionLogUnchanged": true,
+  "auditSuffix": [
+    "recovery.started",
+    "recovery.verified"
+  ],
+  "dashboardProbeOutcome": "/api/sessions/c54ae8b5-9913-43db-928a-cf6d20fc3790: fetch failed",
+  "approvalPendingBeforeTerminationVerified": false
+}

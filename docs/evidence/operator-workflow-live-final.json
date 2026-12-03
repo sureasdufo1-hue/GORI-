@@ -1,0 +1,191 @@
+{
+  "live": true,
+  "root": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW",
+  "before": {
+    "head": "ac88cd490c0609f61d445528213096458eb55da7",
+    "indexSha256": "e089f83e0ec5bc85b975ee86f0c5c1e4fbde25f426466e27bc9f420557480198",
+    "staged": "STAGED",
+    "working": "USER DRAFT",
+    "untracked": "UNTRACKED USER WORK"
+  },
+  "started": {
+    "sessionId": "8aed4e39-11ab-4fb9-af22-a6470755303a",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\8aed4e39-11ab-4fb9-af22-a6470755303a",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\source",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\8aed4e39-11ab-4fb9-af22-a6470755303a\\workspace",
+    "status": "completed",
+    "request": "Call controlled_file exactly once to write note.txt with content OPERATOR_AI. Finish after receiving the tool result.",
+    "adapter": "codex",
+    "policyVersion": "file-policy/1",
+    "startedAt": "2026-12-02T05:28:15.051Z",
+    "updatedAt": "2026-12-02T05:28:32.504Z",
+    "errorCode": null,
+    "stopRequested": false
+  },
+  "reviewId": "f73355c3ab5625218ac9ab774643f0113a61f8874edf13e2ad90a32b30b5d6f0",
+  "accepted": {
+    "type": "session.committed",
+    "sessionId": "8aed4e39-11ab-4fb9-af22-a6470755303a",
+    "reviewId": "f73355c3ab5625218ac9ab774643f0113a61f8874edf13e2ad90a32b30b5d6f0",
+    "commit": "e57ff170300b18592b5ddf51815b73196ceb90ce",
+    "parent": "ce6a84f369ca1fa698cc81bf435a66a2d292ccc0",
+    "diffSha256": "cc5a289edbe9e78f5da12d136b599e151ce0388dd3d36b76ffab73a9ea7bd312"
+  },
+  "applied": {
+    "type": "session.applied",
+    "sessionId": "8aed4e39-11ab-4fb9-af22-a6470755303a",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\source",
+    "commit": "e57ff170300b18592b5ddf51815b73196ceb90ce",
+    "paths": [
+      "note.txt"
+    ]
+  },
+  "afterApply": {
+    "head": "ac88cd490c0609f61d445528213096458eb55da7",
+    "indexSha256": "e089f83e0ec5bc85b975ee86f0c5c1e4fbde25f426466e27bc9f420557480198",
+    "staged": "STAGED",
+    "working": "OPERATOR_AI",
+    "untracked": "UNTRACKED USER WORK"
+  },
+  "firstConnection": [
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-6.2-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a23539-ad74-7fa2-8507-472964c7e5f1",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-e8924937-1f99-4305-938e-6d1cc272adfd",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    },
+    {
+      "method": "server/exit",
+      "confirmed": true
+    }
+  ],
+  "stopStatus": {
+    "sessionId": "c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\source",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf\\workspace",
+    "status": "stopped",
+    "request": "Call controlled_file sequentially 30 times. Write note.txt with the text STOP_PROBE followed by the next step number at each step. Wait for each tool result before requesting the next step. Finish after all 30 results.",
+    "adapter": "codex",
+    "policyVersion": "file-policy/1",
+    "startedAt": "2026-12-02T05:28:39.273Z",
+    "updatedAt": "2026-12-02T05:28:53.294Z",
+    "errorCode": "CODEX_STOPPED",
+    "stopRequested": false
+  },
+  "secondStatus": {
+    "sessionId": "c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\source",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf\\workspace",
+    "status": "stopped",
+    "request": "Call controlled_file sequentially 30 times. Write note.txt with the text STOP_PROBE followed by the next step number at each step. Wait for each tool result before requesting the next step. Finish after all 30 results.",
+    "adapter": "codex",
+    "policyVersion": "file-policy/1",
+    "startedAt": "2026-12-02T05:28:39.273Z",
+    "updatedAt": "2026-12-02T05:28:53.294Z",
+    "errorCode": "CODEX_STOPPED",
+    "stopRequested": false
+  },
+  "restored": {
+    "sessionId": "c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\source",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf\\workspace",
+    "status": "restored",
+    "request": "Call controlled_file sequentially 30 times. Write note.txt with the text STOP_PROBE followed by the next step number at each step. Wait for each tool result before requesting the next step. Finish after all 30 results.",
+    "adapter": "codex",
+    "policyVersion": "file-policy/1",
+    "startedAt": "2026-12-02T05:28:39.273Z",
+    "updatedAt": "2026-12-02T05:28:53.294Z",
+    "errorCode": "CODEX_STOPPED",
+    "stopRequested": false
+  },
+  "secondConnection": [
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-6.2-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a2353a-00d6-7591-a390-09e138818216",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-8a34d907-5e15-47f2-adec-cd7a6e924406",
+      "success": true
+    },
+    {
+      "method": "server/exit",
+      "confirmed": true
+    }
+  ],
+  "listed": {
+    "sessions": [
+      {
+        "sessionId": "c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf",
+        "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\source",
+        "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\c1f7dbab-37e6-473c-9a2f-b5e49fabdedf\\workspace",
+        "status": "restored",
+        "request": "Call controlled_file sequentially 30 times. Write note.txt with the text STOP_PROBE followed by the next step number at each step. Wait for each tool result before requesting the next step. Finish after all 30 results.",
+        "adapter": "codex",
+        "policyVersion": "file-policy/1",
+        "startedAt": "2026-12-02T05:28:39.273Z",
+        "updatedAt": "2026-12-02T05:28:53.294Z",
+        "errorCode": "CODEX_STOPPED",
+        "stopRequested": false
+      },
+      {
+        "sessionId": "8aed4e39-11ab-4fb9-af22-a6470755303a",
+        "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\8aed4e39-11ab-4fb9-af22-a6470755303a",
+        "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\source",
+        "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\operator-live-6XZSrW\\sessions\\8aed4e39-11ab-4fb9-af22-a6470755303a\\workspace",
+        "status": "completed",
+        "request": "Call controlled_file exactly once to write note.txt with content OPERATOR_AI. Finish after receiving the tool result.",
+        "adapter": "codex",
+        "policyVersion": "file-policy/1",
+        "startedAt": "2026-12-02T05:28:15.051Z",
+        "updatedAt": "2026-12-02T05:28:32.504Z",
+        "errorCode": null,
+        "stopRequested": false
+      }
+    ]
+  },
+  "final": {
+    "head": "ac88cd490c0609f61d445528213096458eb55da7",
+    "indexSha256": "e089f83e0ec5bc85b975ee86f0c5c1e4fbde25f426466e27bc9f420557480198",
+    "staged": "STAGED",
+    "working": "OPERATOR_AI",
+    "untracked": "UNTRACKED USER WORK"
+  }
+}

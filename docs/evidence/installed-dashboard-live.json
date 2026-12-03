@@ -1,0 +1,132 @@
+{
+  "live": true,
+  "fixture": "isolated Windows per-user installation and Git project",
+  "isolation": {
+    "localAppDataOverride": true,
+    "defaultInstallationUntouched": true
+  },
+  "releases": {
+    "first": {
+      "version": "0.1.0",
+      "id": "0.1.0-b32c0321bc4a1f5cee699747f246f1628e162cd1d1960c76932c0455521b3d1c",
+      "manifestSha256": "b32c0321bc4a1f5cee699747f246f1628e162cd1d1960c76932c0455521b3d1c"
+    },
+    "second": {
+      "version": "0.1.1",
+      "id": "0.1.1-502908ffdf65042c1c3a1be118427bada6764c1abbd461415319995dc84da770",
+      "manifestSha256": "502908ffdf65042c1c3a1be118427bada6764c1abbd461415319995dc84da770"
+    },
+    "oldManifestPreserved": true,
+    "helpersRetained": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ]
+  },
+  "http": {
+    "firstHome": 200,
+    "firstBootstrap": 200,
+    "initialList": 200,
+    "plan": 200,
+    "start": 202,
+    "completed": 200,
+    "review": 200,
+    "commit": 200,
+    "pendingBeforeUpgrade": 200,
+    "secondHome": 200,
+    "secondBootstrap": 200,
+    "secondList": 200,
+    "pendingAfterUpgrade": 200,
+    "recoverApply": 200,
+    "finalDetail": 200
+  },
+  "session": {
+    "id": "34ad1016-8dbf-4ca8-b36e-3616df0d6ee3",
+    "commit": "5477e813fc4d2a14ed5e983efde057f0ca3fca56",
+    "status": "completed",
+    "toolPaths": [
+      "a.txt",
+      "b.txt"
+    ],
+    "turnCompleted": true,
+    "serverExitConfirmed": true,
+    "evidenceSha256": {
+      "audit.jsonl": "804f0821bd7bdf2f04bf39b9a70c1f006f65347492ac41651e1f5c7fd2c0bbb0",
+      "baseline.json": "50b70e8cd915ea3033c0c53cb290d9fd8408361907e26ff07eb797911e1838c0",
+      "commit-audit.json": "b39a7c553aedbfb218d9c66ee293ce32138f15b38da6a0b3bbd081698718d566",
+      "connection.jsonl": "12bf68c51b4e334fac45588a2cc2f7c318466b4d9b6ee7680f35bf9a654f676c"
+    },
+    "evidenceByteForBytePreserved": true
+  },
+  "interruption": {
+    "commit": "5477e813fc4d2a14ed5e983efde057f0ca3fca56",
+    "completed": "a.txt",
+    "helperVersion": "3",
+    "exitStatus": 1,
+    "signal": null,
+    "firstLauncherStop": {
+      "exit": null,
+      "signal": "SIGTERM"
+    },
+    "pendingObservedBeforeAndAfterUpgrade": true
+  },
+  "recovery": {
+    "type": "session.apply-recovery",
+    "sessionId": "34ad1016-8dbf-4ca8-b36e-3616df0d6ee3",
+    "commit": "5477e813fc4d2a14ed5e983efde057f0ca3fca56",
+    "restored": [
+      "a.txt"
+    ],
+    "conflicts": [],
+    "resolutions": []
+  },
+  "original": {
+    "before": {
+      "head": "321ff633491855a199cf4be087968dbd6de3a000",
+      "indexSha256": "29d9d31bd2bae0ec2f43ccce0b71a1d5d21d3661b7f28fcfcc4b71d5363d8638",
+      "staged": {
+        "a": "A STAGED",
+        "b": "B STAGED"
+      },
+      "working": {
+        "a": "A USER DRAFT",
+        "b": "B USER DRAFT",
+        "unrelated": "UNRELATED USER WORK"
+      }
+    },
+    "partial": {
+      "head": "321ff633491855a199cf4be087968dbd6de3a000",
+      "indexSha256": "29d9d31bd2bae0ec2f43ccce0b71a1d5d21d3661b7f28fcfcc4b71d5363d8638",
+      "staged": {
+        "a": "A STAGED",
+        "b": "B STAGED"
+      },
+      "working": {
+        "a": "INSTALLED DASHBOARD AI A",
+        "b": "B USER DRAFT",
+        "unrelated": "UNRELATED USER WORK"
+      }
+    },
+    "after": {
+      "head": "321ff633491855a199cf4be087968dbd6de3a000",
+      "indexSha256": "29d9d31bd2bae0ec2f43ccce0b71a1d5d21d3661b7f28fcfcc4b71d5363d8638",
+      "staged": {
+        "a": "A STAGED",
+        "b": "B STAGED"
+      },
+      "working": {
+        "a": "A USER DRAFT",
+        "b": "B USER DRAFT",
+        "unrelated": "UNRELATED USER WORK"
+      }
+    },
+    "indexByteForBytePreserved": true
+  },
+  "browser": {
+    "title": "HookAI 작업 세션",
+    "recovery": "복원 1개, 남은 충돌 0개",
+    "session": "실행 완료"
+  }
+}

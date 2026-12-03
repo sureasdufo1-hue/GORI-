@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "browser": {
+    "status": "passed",
+    "model": "deterministic local AppServer fixture",
+    "steps": [
+      {
+        "step": "home",
+        "projectId": "889b1a39a58e7548566d5f08cb3b80d53e141d05513954380d1ec2137be0b199"
+      },
+      {
+        "step": "start-and-reject",
+        "sessionId": "3929cf0f-deba-4de6-8caa-cb0b8d364ab5",
+        "deleteDecision": "denied"
+      },
+      {
+        "step": "file-review",
+        "files": [
+          "notes.txt",
+          "welcome note.txt"
+        ],
+        "selectedDiffIsolated": true
+      },
+      {
+        "step": "commit-only",
+        "commit": "5a15a9c513925f5c9d42e2320d35936fc31bfdd8",
+        "originalUnchanged": true,
+        "indexStable": true
+      },
+      {
+        "step": "apply-conflict",
+        "sourceEditPreserved": true
+      },
+      {
+        "step": "interrupted-apply-recovery",
+        "restored": [
+          "notes.txt"
+        ],
+        "dashboardSurvived": true
+      },
+      {
+        "step": "explicit-original-apply",
+        "commit": "5a15a9c513925f5c9d42e2320d35936fc31bfdd8",
+        "indexStable": true
+      },
+      {
+        "step": "narrow-view",
+        "width": 390,
+        "documentFits": true
+      }
+    ]
+  },
+  "installed": {
+    "releaseId": "0.1.0-2710d080f37d1973f717b5c005289a7d97b4503e889d00cd89a269ff921c44d1",
+    "zipSha256": "4154a4f7d73f15442c1cb9abff00c28545957ddc775c617bbfc30ba622bc1f8b",
+    "bytes": 167354,
+    "setupEntry": true,
+    "openEntry": true,
+    "isolatedInstall": true,
+    "startMenuShortcutCreated": true,
+    "installedManifestVerified": true,
+    "dashboardHttp": 200,
+    "workflowHttp": 200
+  },
+  "desktopLaunch": {
+    "isolatedProfile": true,
+    "launcherPids": [
+      30168,
+      34576
+    ],
+    "sameDashboardReused": true,
+    "browserOpenCallCaptured": true
+  }
+}

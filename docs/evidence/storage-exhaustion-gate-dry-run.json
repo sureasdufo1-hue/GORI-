@@ -1,0 +1,30 @@
+{
+  "releaseId": "0.1.0-d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "manifestSha256": "d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "zipSha256": "9b3d1350749e1d74f2d2d65df5f16cc4c223201a9653228ea54982148681b16e",
+  "mode": "installed-code synchronization dry run",
+  "installedArchiveVerified": true,
+  "testPreloadOutsideRuntime": true,
+  "T03": {
+    "selected": "prepared baseline write",
+    "visibleSessionsUnchangedBeforeRelease": true,
+    "checkpointBytes": 151,
+    "checkpointMatchesEarlier": true,
+    "finalStatus": "ready"
+  },
+  "T04": {
+    "selected": "action.executed append",
+    "workspaceWriteAndDurableIntentObservedBeforeRelease": true,
+    "auditBytesBefore": 1528,
+    "requestedAppendBytes": 646,
+    "exactAppendLengthAndPrefixPreserved": true,
+    "actionIntentCleared": true,
+    "finalStatus": "ready"
+  },
+  "earlierCheckpointAndAuditUnchanged": true,
+  "originalHeadIndexStagingWorkAndUntrackedUnchanged": true,
+  "perProcessLocalAppData": true,
+  "modelUsed": false,
+  "volumeExhaustionTested": false,
+  "volumeConfigurationChanged": false
+}

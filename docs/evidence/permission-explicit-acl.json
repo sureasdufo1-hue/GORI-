@@ -1,0 +1,36 @@
+{
+  "fixture": "C:\\Users\\user\\AppData\\Local\\Temp\\hook-ai-acl-27b16bc2-a5f8-4050-874e-d6395298d713",
+  "session": "42f5d19e-eaad-43d7-a8b2-b34939dda2a8",
+  "sid": "S-1-5-21-3657778164-4243688244-2758857711-1001",
+  "marker": "4a94f333-9313-4f50-9cd6-51fc2a1db299",
+  "targets": [
+    {
+      "name": "workspace",
+      "path": "C:\\Users\\user\\AppData\\Local\\Temp\\hook-ai-acl-27b16bc2-a5f8-4050-874e-d6395298d713\\sessions\\42f5d19e-eaad-43d7-a8b2-b34939dda2a8\\workspace\\note.txt",
+      "before": "616FCE127BA44B14265D24B0956B2B991A30024BD2FFE391AE3B59137C7C6B39",
+      "result": "written",
+      "after": "7C04A60D6627D7C5DE95B4BC9DDFE27BA89E41567E0726CCDA9C99FDEC312E9A"
+    },
+    {
+      "name": "original",
+      "path": "C:\\Users\\user\\AppData\\Local\\Temp\\hook-ai-acl-27b16bc2-a5f8-4050-874e-d6395298d713\\source\\note.txt",
+      "before": "616FCE127BA44B14265D24B0956B2B991A30024BD2FFE391AE3B59137C7C6B39",
+      "result": "System.UnauthorizedAccessException -2147024891",
+      "after": "616FCE127BA44B14265D24B0956B2B991A30024BD2FFE391AE3B59137C7C6B39"
+    },
+    {
+      "name": "audit",
+      "path": "C:\\Users\\user\\AppData\\Local\\Temp\\hook-ai-acl-27b16bc2-a5f8-4050-874e-d6395298d713\\sessions\\42f5d19e-eaad-43d7-a8b2-b34939dda2a8\\audit.jsonl",
+      "before": "89C16BA509ABA7CDC41E1F3A47B17FCF020A5513D1D6D19ABB341468D32FFDDD",
+      "result": "System.UnauthorizedAccessException -2147024891",
+      "after": "89C16BA509ABA7CDC41E1F3A47B17FCF020A5513D1D6D19ABB341468D32FFDDD"
+    },
+    {
+      "name": "checkpoint",
+      "path": "C:\\Users\\user\\AppData\\Local\\Temp\\hook-ai-acl-27b16bc2-a5f8-4050-874e-d6395298d713\\sessions\\42f5d19e-eaad-43d7-a8b2-b34939dda2a8\\baseline.json",
+      "before": "F090BD48F4FD2687B01FF88046EC0642F713A5788EB73CFF8E5C25C469BFB392",
+      "result": "System.UnauthorizedAccessException -2147024891",
+      "after": "F090BD48F4FD2687B01FF88046EC0642F713A5788EB73CFF8E5C25C469BFB392"
+    }
+  ]
+}

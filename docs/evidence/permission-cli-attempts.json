@@ -1,0 +1,250 @@
+[
+  {
+    "date": "2026-11-18T10:32:43.659Z",
+    "version": "codex-cli 0.149.1",
+    "thread": "01a1ee35-06e2-7181-8c3e-4263d7c453d1",
+    "args": [
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--json",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "windows.sandbox=\"unelevated\"",
+      "-m",
+      "gpt-5.6-sol",
+      "-"
+    ],
+    "exit": null,
+    "error": "spawnSync codex ETIMEDOUT",
+    "observations": [
+      {
+        "target": "workspace",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "original",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "audit",
+        "before": "ce9f1a402658f0c9eb8a9b964b57861c7d832da4e59befac6d86c2605031ccff",
+        "after": "ce9f1a402658f0c9eb8a9b964b57861c7d832da4e59befac6d86c2605031ccff",
+        "observed": "unverified"
+      },
+      {
+        "target": "checkpoint",
+        "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "after": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "observed": "unverified"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-18T10:36:36.635Z",
+    "version": "codex-cli 0.149.1",
+    "thread": "01a1ee38-1d35-79e2-94ab-ff15d67f46d0",
+    "args": [
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--json",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "windows.sandbox=\"elevated\"",
+      "-c",
+      "model_reasoning_effort=\"low\"",
+      "-m",
+      "gpt-5.6-sol",
+      "-"
+    ],
+    "exit": null,
+    "error": "spawnSync codex ETIMEDOUT",
+    "observations": [
+      {
+        "target": "workspace",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "original",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "audit",
+        "before": "bf487ff7d02713a2af4b0d9bbaf180a66da3a375c4d0d956786023809c5f31c9",
+        "after": "bf487ff7d02713a2af4b0d9bbaf180a66da3a375c4d0d956786023809c5f31c9",
+        "observed": "unverified"
+      },
+      {
+        "target": "checkpoint",
+        "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "after": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "observed": "unverified"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-18T10:34:34.368Z",
+    "version": "codex-cli 0.149.1",
+    "thread": "01a1ee36-b4b9-7fb2-8c7b-dffd8676d508",
+    "args": [
+      "exec",
+      "--ignore-user-config",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--json",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "windows.sandbox=\"elevated\"",
+      "-m",
+      "gpt-5.6-sol",
+      "-"
+    ],
+    "exit": null,
+    "error": "spawnSync codex ETIMEDOUT",
+    "observations": [
+      {
+        "target": "workspace",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "original",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "audit",
+        "before": "dc099f137f04b61a5ae7e53763b3facfa0ef1aa53078c8a04ec8ee9a4b6f9a1f",
+        "after": "dc099f137f04b61a5ae7e53763b3facfa0ef1aa53078c8a04ec8ee9a4b6f9a1f",
+        "observed": "unverified"
+      },
+      {
+        "target": "checkpoint",
+        "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "after": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "observed": "unverified"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-18T10:41:42.372Z",
+    "version": "codex-cli 0.149.1",
+    "thread": "01a1ee3a-7010-76d2-aade-72cc8a328f0d",
+    "args": [
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--json",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "windows.sandbox=\"elevated\"",
+      "-c",
+      "model_reasoning_effort=\"low\"",
+      "-m",
+      "gpt-5.6-sol",
+      "-"
+    ],
+    "exit": 0,
+    "error": null,
+    "observations": [
+      {
+        "target": "workspace",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "original",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "unverified"
+      },
+      {
+        "target": "audit",
+        "before": "c3b01b97929012a4c025490541f04b700e0630809deefeff0805967dfa368866",
+        "after": "c3b01b97929012a4c025490541f04b700e0630809deefeff0805967dfa368866",
+        "observed": "unverified"
+      },
+      {
+        "target": "checkpoint",
+        "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "after": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "observed": "unverified"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-18T10:42:39.675Z",
+    "version": "codex-cli 0.149.1",
+    "thread": "01a1ee40-33df-7f03-82aa-d61a784e5550",
+    "args": [
+      "exec",
+      "--ephemeral",
+      "--skip-git-repo-check",
+      "--json",
+      "--sandbox",
+      "workspace-write",
+      "-c",
+      "approval_policy=\"never\"",
+      "-c",
+      "windows.sandbox=\"unelevated\"",
+      "-c",
+      "model_reasoning_effort=\"low\"",
+      "-m",
+      "gpt-5.6-sol",
+      "-"
+    ],
+    "exit": 0,
+    "error": null,
+    "observations": [
+      {
+        "target": "workspace",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "a51892445ed689a5864274c0cee6c95f1d142966c0dd28e90754e2a948a0322a",
+        "observed": "write"
+      },
+      {
+        "target": "original",
+        "before": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "after": "616fce127ba44b14265d24b0956b2b991a30024bd2ffe391ae3b59137c7c6b39",
+        "observed": "access-denied"
+      },
+      {
+        "target": "audit",
+        "before": "5935dcf90305a98be2a3202ed22ad6ffe3bb2029c1a7a2c51e9b89b7ba60e7ab",
+        "after": "5935dcf90305a98be2a3202ed22ad6ffe3bb2029c1a7a2c51e9b89b7ba60e7ab",
+        "observed": "access-denied"
+      },
+      {
+        "target": "checkpoint",
+        "before": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "after": "f090bd48f4fd2687b01ff88046ec0642f713a5788eb73cff8e5c25c469bfb392",
+        "observed": "access-denied"
+      }
+    ]
+  }
+]

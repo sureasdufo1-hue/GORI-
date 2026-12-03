@@ -1,0 +1,21 @@
+{
+  "fixture": "synthetic credential markers",
+  "formats": ["GitHub App token", "GitHub fine-grained token", "AWS temporary access key ID", "compact JWT", "JSON Authorization header"],
+  "cli": {
+    "installed": true,
+    "newStoredAuditMasked": true,
+    "legacyStoredAuditUnchanged": true,
+    "installedAuditCliMasked": true,
+    "ordinaryAuditVisible": true,
+    "releaseId": "0.1.0-d320ffccf0f677a65c50f8da6641a2c15b9f3bfadc4cec2214f9e24fcf47b9a3"
+  },
+  "browser": {
+    "checked": [
+      "privacy-current",
+      "privacy-legacy"
+    ],
+    "browserAuditMasked": true,
+    "sessionListAndDetailApiMasked": true,
+    "ordinaryDiffVisible": true
+  }
+}

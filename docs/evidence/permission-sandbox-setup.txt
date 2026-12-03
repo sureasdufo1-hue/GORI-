@@ -1,0 +1,2 @@
+[2026-11-18T10:36:18.214781400+00:00] granting write ACE to C:\Users\user\AppData\Local\hook-ai-permissions-YGXOuS\sessions\f6959654-6745-4e10-9fb9-ab5346f2fbe5\workspace for sandbox group and capability SID
+[2026-11-18T10:36:18.216952700+00:00] granting write ACE to C:\Users\user\AppData\Local\Temp for sandbox group and capability SID

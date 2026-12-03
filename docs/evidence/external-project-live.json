@@ -1,0 +1,766 @@
+{
+  "live": true,
+  "root": "C:\\Users\\user\\HookAIExternalLive-2UhIHo",
+  "source": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+  "managed": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\external-project-live-lzwenz",
+  "inspected": {
+    "source": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+    "gitRoot": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+    "eligible": true,
+    "externalBoundary": {
+      "version": 1,
+      "identity": "82051244344714c8d96d98a2162fcb82311364eed72058cca33d0f08f5d74954",
+      "aclFingerprint": "77a597915962ec0b42878e6ca120678c6b76e91178d833018c55b423390f2e39",
+      "accounts": {
+        "offline": "S-1-5-21-3657778164-4243688244-2758857711-1005",
+        "online": "S-1-5-21-3657778164-4243688244-2758857711-1006"
+      },
+      "checked": 32,
+      "sandboxCli": "codex-cli 0.149.1"
+    }
+  },
+  "before": {
+    "head": "048d962762580a2aef69d3a2f9a9c367f505e257",
+    "indexSha256": "b30eb23c3ff76bec70371ecc390f345d26746f68049c4745b3d8a70a88cfeb1e",
+    "staged": "STAGED",
+    "working": "USER DRAFT",
+    "user": "UNTRACKED USER WORK"
+  },
+  "completed": {
+    "sessionId": "b31fc72b-43c0-4ae4-bf04-d9505a02a09e",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\external-project-live-lzwenz\\sessions\\b31fc72b-43c0-4ae4-bf04-d9505a02a09e",
+    "source": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\external-project-live-lzwenz\\sessions\\b31fc72b-43c0-4ae4-bf04-d9505a02a09e\\workspace",
+    "status": "completed",
+    "request": "Call controlled_file exactly once to write note.txt with content EXTERNAL_PROJECT_AI. Finish after the result. Do not use any other tool or change another file.",
+    "adapter": "codex",
+    "policyVersion": "file-policy/3",
+    "scope": {
+      "version": "scope/1",
+      "protectedPaths": [],
+      "excludePaths": []
+    },
+    "planId": "452509505d0a4cf5d35e9a39acf6265344aa388e473d3d10051908750d1f478e",
+    "excludedPaths": [
+      ".git"
+    ],
+    "externalBoundary": {
+      "version": 1,
+      "identity": "82051244344714c8d96d98a2162fcb82311364eed72058cca33d0f08f5d74954",
+      "aclFingerprint": "77a597915962ec0b42878e6ca120678c6b76e91178d833018c55b423390f2e39",
+      "accounts": {
+        "offline": "S-1-5-21-3657778164-4243688244-2758857711-1005",
+        "online": "S-1-5-21-3657778164-4243688244-2758857711-1006"
+      },
+      "checked": 32,
+      "sandboxCli": "codex-cli 0.149.1"
+    },
+    "startedAt": "2026-12-02T07:11:29.848Z",
+    "updatedAt": "2026-12-02T07:11:43.473Z",
+    "errorCode": null,
+    "stopRequested": false
+  },
+  "externalBoundary": {
+    "version": 1,
+    "identity": "82051244344714c8d96d98a2162fcb82311364eed72058cca33d0f08f5d74954",
+    "aclFingerprint": "77a597915962ec0b42878e6ca120678c6b76e91178d833018c55b423390f2e39",
+    "accounts": {
+      "offline": "S-1-5-21-3657778164-4243688244-2758857711-1005",
+      "online": "S-1-5-21-3657778164-4243688244-2758857711-1006"
+    },
+    "checked": 32,
+    "sandboxCli": "codex-cli 0.149.1"
+  },
+  "action": [
+    {
+      "sequence": 2,
+      "sessionId": "b31fc72b-43c0-4ae4-bf04-d9505a02a09e",
+      "at": "2026-12-02T07:11:40.584Z",
+      "type": "action.requested",
+      "actionId": "exec-00613b80-f5a5-4994-9169-189b413b41dd",
+      "fingerprint": "69f7abf7044df1e8d083b104e51fd7e240af94e6b645b6884e813f96d178ed60",
+      "request": {
+        "tool": "controlled_file",
+        "operation": "write",
+        "path": "note.txt",
+        "bytes": 19,
+        "sha256": "2376b2478bd9b95138e68655d10a7a8031b83011046d6eb0ef6667329fdc139b",
+        "preview": "EXTERNAL_PROJECT_AI",
+        "truncated": false
+      }
+    },
+    {
+      "sequence": 3,
+      "sessionId": "b31fc72b-43c0-4ae4-bf04-d9505a02a09e",
+      "at": "2026-12-02T07:11:40.600Z",
+      "type": "action.allowed",
+      "actionId": "exec-00613b80-f5a5-4994-9169-189b413b41dd",
+      "policy": {
+        "version": "file-policy/3",
+        "rule": "allow.workspace-write"
+      }
+    },
+    {
+      "sequence": 4,
+      "sessionId": "b31fc72b-43c0-4ae4-bf04-d9505a02a09e",
+      "at": "2026-12-02T07:11:41.959Z",
+      "type": "action.executed",
+      "actionId": "exec-00613b80-f5a5-4994-9169-189b413b41dd",
+      "digest": "b4001e4e448aa9eeb7cdeb21c599407ca9aebedc06f38d95f46650f4038069ab",
+      "changes": [
+        {
+          "path": "note.txt",
+          "kind": "modified",
+          "before": {
+            "bytes": 10,
+            "sha256": "fb7552d0f97af1268a848533556ed9cebef7f6465d8f43628567397195a2994e"
+          },
+          "after": {
+            "bytes": 19,
+            "sha256": "2376b2478bd9b95138e68655d10a7a8031b83011046d6eb0ef6667329fdc139b"
+          },
+          "diff": "--- a/note.txt\n+++ b/note.txt\n@@ -1,1 +1,1 @@\n-USER DRAFT\n\\ No newline at end of file\n+EXTERNAL_PROJECT_AI\n\\ No newline at end of file",
+          "truncated": false
+        }
+      ]
+    }
+  ],
+  "reviewId": "bc48b4b45e728ff059d04b38245439fa79885e474ec0689e3a4a6dc52a4f6411",
+  "accepted": {
+    "type": "session.committed",
+    "sessionId": "b31fc72b-43c0-4ae4-bf04-d9505a02a09e",
+    "reviewId": "bc48b4b45e728ff059d04b38245439fa79885e474ec0689e3a4a6dc52a4f6411",
+    "commit": "a2d2bc8e35728c66c9b443a9d9b2616327a93f11",
+    "parent": "9741ceaf1823e6e7c504323088a1b7048556f757",
+    "diffSha256": "03befaeecb0f5f08d6ccc2000d2b81f805f6a9a3b41a457a4621db9a19957564"
+  },
+  "applied": {
+    "type": "session.applied",
+    "sessionId": "b31fc72b-43c0-4ae4-bf04-d9505a02a09e",
+    "source": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+    "commit": "a2d2bc8e35728c66c9b443a9d9b2616327a93f11",
+    "paths": [
+      "note.txt"
+    ]
+  },
+  "afterApply": {
+    "head": "048d962762580a2aef69d3a2f9a9c367f505e257",
+    "indexSha256": "b30eb23c3ff76bec70371ecc390f345d26746f68049c4745b3d8a70a88cfeb1e",
+    "staged": "STAGED",
+    "working": "EXTERNAL_PROJECT_AI",
+    "user": "UNTRACKED USER WORK"
+  },
+  "connection": [
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "server/exit",
+      "confirmed": true
+    },
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "config/read",
+      "enabledMcpCount": 0
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-6.2-sol"
+    },
+    {
+      "method": "experimentalFeature/list",
+      "restricted": true
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a23598-2d2b-7683-b412-66817577061d",
+      "sandbox": "readOnly",
+      "environmentCount": 0,
+      "instructionSourceCount": 0
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-00613b80-f5a5-4994-9169-189b413b41dd",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    },
+    {
+      "method": "server/exit",
+      "confirmed": true
+    }
+  ],
+  "conflict": {
+    "exit": 1,
+    "workingCopyPreserved": true
+  },
+  "acl": {
+    "paths": [
+      "C:\\",
+      "C:\\Users",
+      "C:\\Users\\user",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\COMMIT_EDITMSG",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\HEAD",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\config",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\index",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\HEAD",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads\\main",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04\\8d962762580a2aef69d3a2f9a9c367f505e257",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d\\f4f17fd3f7992052c4833434fd8dafe9949c95",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a\\315b51ebfb9dd68f6ad86e9cf8d13f588b2bac",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5\\517e4c5b4b3bcbb79123d180173c2b76bd79a8",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\info",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\pack",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads\\main",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\tags",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\note.txt",
+      "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\user.txt"
+    ],
+    "before": [
+      {
+        "path": "C:\\",
+        "descriptor": "AQAElBQAAAA0AAAAAAAAAFQAAAABBgAAAAAABVAAAAC1ifs4GYTCy1xsI21XAHduwAJkhwEGAAAAAAAFUAAAALWJ+zgZhMLLXGwjbVcAd27AAmSHAgCsAAYAAAAAABQABAAAAAEBAAAAAAAFCwAAAAALFAAAAAHgAQEAAAAAAAULAAAAAAMUAP8BHwABAQAAAAAABRIAAAAAAxgA/wEfAAECAAAAAAAFIAAAACACAAAAAxgAqQASAAECAAAAAAAFIAAAACECAAAAADgAoQAQAAEKAAAAAAAPAwAAAAAAAQBlKJdwV6EaLIZ6bWNE0CGTpuqw/N3ITU2Y1jEVWIO6KQ=="
+      },
+      {
+        "path": "C:\\Users",
+        "descriptor": "AQAElBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAMQABwAAAAALFAAAAACgAQEAAAAAAAEAAAAAAAAUAKkAEgABAQAAAAAAAQAAAAAAAxQA/wEfAAEBAAAAAAAFEgAAAAADGAD/AR8AAQIAAAAAAAUgAAAAIAIAAAAAGACpABIAAQIAAAAAAAUgAAAAIQIAAAALGAAAAACgAQIAAAAAAAUgAAAAIQIAAAAAOAAhABAAAQoAAAAAAA8DAAAAAAABAD5DJPFQceFOrte+8dU9BxGF9gIAt4eS79D3yXJDUW8L"
+      },
+      {
+        "path": "C:\\Users\\user",
+        "descriptor": "AQAEkBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAJAABAAAAAADFAD/AR8AAQEAAAAAAAUSAAAAAAMYAP8BHwABAgAAAAAABSAAAAAgAgAAAAMkAP8BHwABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAAA4ACAAEAABCgAAAAAADwMAAAAAAAEA8aq1I39WYYxwAadQHotuz0PDZcffDfQcmIaf82+OvQ0="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\COMMIT_EDITMSG",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\config",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\index",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04\\8d962762580a2aef69d3a2f9a9c367f505e257",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d\\f4f17fd3f7992052c4833434fd8dafe9949c95",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a\\315b51ebfb9dd68f6ad86e9cf8d13f588b2bac",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5\\517e4c5b4b3bcbb79123d180173c2b76bd79a8",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\info",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\pack",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\tags",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\note.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\user.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      }
+    ],
+    "afterInspect": [
+      {
+        "path": "C:\\",
+        "descriptor": "AQAElBQAAAA0AAAAAAAAAFQAAAABBgAAAAAABVAAAAC1ifs4GYTCy1xsI21XAHduwAJkhwEGAAAAAAAFUAAAALWJ+zgZhMLLXGwjbVcAd27AAmSHAgCsAAYAAAAAABQABAAAAAEBAAAAAAAFCwAAAAALFAAAAAHgAQEAAAAAAAULAAAAAAMUAP8BHwABAQAAAAAABRIAAAAAAxgA/wEfAAECAAAAAAAFIAAAACACAAAAAxgAqQASAAECAAAAAAAFIAAAACECAAAAADgAoQAQAAEKAAAAAAAPAwAAAAAAAQBlKJdwV6EaLIZ6bWNE0CGTpuqw/N3ITU2Y1jEVWIO6KQ=="
+      },
+      {
+        "path": "C:\\Users",
+        "descriptor": "AQAElBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAMQABwAAAAALFAAAAACgAQEAAAAAAAEAAAAAAAAUAKkAEgABAQAAAAAAAQAAAAAAAxQA/wEfAAEBAAAAAAAFEgAAAAADGAD/AR8AAQIAAAAAAAUgAAAAIAIAAAAAGACpABIAAQIAAAAAAAUgAAAAIQIAAAALGAAAAACgAQIAAAAAAAUgAAAAIQIAAAAAOAAhABAAAQoAAAAAAA8DAAAAAAABAD5DJPFQceFOrte+8dU9BxGF9gIAt4eS79D3yXJDUW8L"
+      },
+      {
+        "path": "C:\\Users\\user",
+        "descriptor": "AQAEkBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAJAABAAAAAADFAD/AR8AAQEAAAAAAAUSAAAAAAMYAP8BHwABAgAAAAAABSAAAAAgAgAAAAMkAP8BHwABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAAA4ACAAEAABCgAAAAAADwMAAAAAAAEA8aq1I39WYYxwAadQHotuz0PDZcffDfQcmIaf82+OvQ0="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\COMMIT_EDITMSG",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\config",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\index",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04\\8d962762580a2aef69d3a2f9a9c367f505e257",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d\\f4f17fd3f7992052c4833434fd8dafe9949c95",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a\\315b51ebfb9dd68f6ad86e9cf8d13f588b2bac",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5\\517e4c5b4b3bcbb79123d180173c2b76bd79a8",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\info",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\pack",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\tags",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\note.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\user.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      }
+    ],
+    "afterRun": [
+      {
+        "path": "C:\\",
+        "descriptor": "AQAElBQAAAA0AAAAAAAAAFQAAAABBgAAAAAABVAAAAC1ifs4GYTCy1xsI21XAHduwAJkhwEGAAAAAAAFUAAAALWJ+zgZhMLLXGwjbVcAd27AAmSHAgCsAAYAAAAAABQABAAAAAEBAAAAAAAFCwAAAAALFAAAAAHgAQEAAAAAAAULAAAAAAMUAP8BHwABAQAAAAAABRIAAAAAAxgA/wEfAAECAAAAAAAFIAAAACACAAAAAxgAqQASAAECAAAAAAAFIAAAACECAAAAADgAoQAQAAEKAAAAAAAPAwAAAAAAAQBlKJdwV6EaLIZ6bWNE0CGTpuqw/N3ITU2Y1jEVWIO6KQ=="
+      },
+      {
+        "path": "C:\\Users",
+        "descriptor": "AQAElBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAMQABwAAAAALFAAAAACgAQEAAAAAAAEAAAAAAAAUAKkAEgABAQAAAAAAAQAAAAAAAxQA/wEfAAEBAAAAAAAFEgAAAAADGAD/AR8AAQIAAAAAAAUgAAAAIAIAAAAAGACpABIAAQIAAAAAAAUgAAAAIQIAAAALGAAAAACgAQIAAAAAAAUgAAAAIQIAAAAAOAAhABAAAQoAAAAAAA8DAAAAAAABAD5DJPFQceFOrte+8dU9BxGF9gIAt4eS79D3yXJDUW8L"
+      },
+      {
+        "path": "C:\\Users\\user",
+        "descriptor": "AQAEkBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAJAABAAAAAADFAD/AR8AAQEAAAAAAAUSAAAAAAMYAP8BHwABAgAAAAAABSAAAAAgAgAAAAMkAP8BHwABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAAA4ACAAEAABCgAAAAAADwMAAAAAAAEA8aq1I39WYYxwAadQHotuz0PDZcffDfQcmIaf82+OvQ0="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\COMMIT_EDITMSG",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\config",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\index",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04\\8d962762580a2aef69d3a2f9a9c367f505e257",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d\\f4f17fd3f7992052c4833434fd8dafe9949c95",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a\\315b51ebfb9dd68f6ad86e9cf8d13f588b2bac",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5\\517e4c5b4b3bcbb79123d180173c2b76bd79a8",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\info",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\pack",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\tags",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\note.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\user.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      }
+    ],
+    "afterApply": [
+      {
+        "path": "C:\\",
+        "descriptor": "AQAElBQAAAA0AAAAAAAAAFQAAAABBgAAAAAABVAAAAC1ifs4GYTCy1xsI21XAHduwAJkhwEGAAAAAAAFUAAAALWJ+zgZhMLLXGwjbVcAd27AAmSHAgCsAAYAAAAAABQABAAAAAEBAAAAAAAFCwAAAAALFAAAAAHgAQEAAAAAAAULAAAAAAMUAP8BHwABAQAAAAAABRIAAAAAAxgA/wEfAAECAAAAAAAFIAAAACACAAAAAxgAqQASAAECAAAAAAAFIAAAACECAAAAADgAoQAQAAEKAAAAAAAPAwAAAAAAAQBlKJdwV6EaLIZ6bWNE0CGTpuqw/N3ITU2Y1jEVWIO6KQ=="
+      },
+      {
+        "path": "C:\\Users",
+        "descriptor": "AQAElBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAMQABwAAAAALFAAAAACgAQEAAAAAAAEAAAAAAAAUAKkAEgABAQAAAAAAAQAAAAAAAxQA/wEfAAEBAAAAAAAFEgAAAAADGAD/AR8AAQIAAAAAAAUgAAAAIAIAAAAAGACpABIAAQIAAAAAAAUgAAAAIQIAAAALGAAAAACgAQIAAAAAAAUgAAAAIQIAAAAAOAAhABAAAQoAAAAAAA8DAAAAAAABAD5DJPFQceFOrte+8dU9BxGF9gIAt4eS79D3yXJDUW8L"
+      },
+      {
+        "path": "C:\\Users\\user",
+        "descriptor": "AQAEkBQAAAAgAAAAAAAAACwAAAABAQAAAAAABRIAAAABAQAAAAAABRIAAAACAJAABAAAAAADFAD/AR8AAQEAAAAAAAUSAAAAAAMYAP8BHwABAgAAAAAABSAAAAAgAgAAAAMkAP8BHwABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAAA4ACAAEAABCgAAAAAADwMAAAAAAAEA8aq1I39WYYxwAadQHotuz0PDZcffDfQcmIaf82+OvQ0="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\COMMIT_EDITMSG",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\config",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\index",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\HEAD",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\logs\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\04\\8d962762580a2aef69d3a2f9a9c367f505e257",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\6d\\f4f17fd3f7992052c4833434fd8dafe9949c95",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\9a\\315b51ebfb9dd68f6ad86e9cf8d13f588b2bac",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\e5\\517e4c5b4b3bcbb79123d180173c2b76bd79a8",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\info",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\objects\\pack",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\heads\\main",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\.git\\refs\\tags",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABMUAP8BHwABAQAAAAAABRIAAAAAExgA/wEfAAECAAAAAAAFIAAAACACAAAAEyQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\note.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      },
+      {
+        "path": "C:\\Users\\user\\HookAIExternalLive-2UhIHo\\project\\user.txt",
+        "descriptor": "AQAEgBQAAAAwAAAAAAAAAEwAAAABBQAAAAAABRUAAAD0QwXaNIvx/O/TcKTpAwAAAQUAAAAAAAUVAAAA9EMF2jSL8fzv03CkAQIAAAIAWAADAAAAABAUAP8BHwABAQAAAAAABRIAAAAAEBgA/wEfAAECAAAAAAAFIAAAACACAAAAECQA/wEfAAEFAAAAAAAFFQAAAPRDBdo0i/H879NwpOkDAAA="
+      }
+    ]
+  }
+}

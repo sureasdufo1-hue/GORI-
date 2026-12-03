@@ -1,0 +1,209 @@
+{
+  "live": true,
+  "session": "C:\\Users\\user\\AppData\\Local\\HookAI\\sessions\\56cc32b4-84a6-4c4e-a906-ef447f26599d",
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-5.6-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a1eeba-31e3-7e61-befb-a25f2b3db2c3",
+      "sandbox": "readOnly"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-48e1d754-0106-41a7-b851-d3fe96d7893b",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-f2cf941e-4151-429e-b346-e0715ca873e6",
+      "success": true
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-8da4b66a-8f84-4fc1-aeca-82535dcfbbb2",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "commit": "564d52ca9a10455a7d460787b2169f60bfa6abb5",
+  "before": {
+    "head": "221bd87ae00d08bc1b3532cd5018a39ec64aaebf",
+    "index": "e542171a154a7df4c9b57553d4f60f6e34723c5330bf06e960c6c9ffbf79f7c2",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "DRAFT",
+    "b": "B_WORKING_DRAFT",
+    "c": null,
+    "keep": "new unrelated draft"
+  },
+  "crash": {
+    "partial": {
+      "head": "221bd87ae00d08bc1b3532cd5018a39ec64aaebf",
+      "index": "e542171a154a7df4c9b57553d4f60f6e34723c5330bf06e960c6c9ffbf79f7c2",
+      "staged": "STAGED",
+      "stagedB": "B_STAGED",
+      "a": "AI A",
+      "b": null,
+      "c": null,
+      "keep": "new unrelated draft"
+    },
+    "exit": 1,
+    "signal": null
+  },
+  "reviews": [
+    {
+      "path": "a.txt",
+      "commit": "564d52ca9a10455a7d460787b2169f60bfa6abb5",
+      "reviewId": "7db5f0f12719a62dedb54ec4e1232e65567221e220c035cad7f7878dc8fe0f3c",
+      "choices": [
+        "keep",
+        "restore"
+      ],
+      "restore": {
+        "path": "a.txt",
+        "kind": "modified",
+        "before": {
+          "bytes": 20,
+          "sha256": "010f2b4cdb6f9cd88cfd23a928524a7172d92f1aa0cdb709df42b3a834f3d574"
+        },
+        "after": {
+          "bytes": 5,
+          "sha256": "53dd5f4b25e5f226916dff10264af7da41c3fdc8ac9162ca6fae61e734e19d26"
+        },
+        "diff": "--- a/a.txt\n+++ b/a.txt\n@@ -1,1 +1,1 @@\n-post-crash user edit\n\\ No newline at end of file\n+DRAFT\n\\ No newline at end of file",
+        "truncated": false
+      }
+    },
+    {
+      "path": "b.txt",
+      "commit": "564d52ca9a10455a7d460787b2169f60bfa6abb5",
+      "reviewId": "3f905097dca60fd577ba24656e438c5154017883ba874612606413d386e03527",
+      "choices": [
+        "keep",
+        "restore"
+      ],
+      "restore": {
+        "path": "b.txt",
+        "kind": "modified",
+        "before": {
+          "bytes": 23,
+          "sha256": "07b2ba146b3257d63f9305bfcb41bae8c0e34188f8e62e7db5f4f3d71af50884"
+        },
+        "after": {
+          "bytes": 15,
+          "sha256": "f598ebe43c16cf142de6833df870a630b88f9bfdda730f596221c3533bfca9ca"
+        },
+        "diff": "--- a/b.txt\n+++ b/b.txt\n@@ -1,1 +1,1 @@\n-replacement after crash\n\\ No newline at end of file\n+B_WORKING_DRAFT\n\\ No newline at end of file",
+        "truncated": false
+      }
+    },
+    {
+      "path": "a.txt",
+      "commit": "564d52ca9a10455a7d460787b2169f60bfa6abb5",
+      "reviewId": "f9380cc62feb5b6fe72bfeaf206a98c276cc2610b2fdda49272bb595ae88ec3f",
+      "choices": [
+        "keep",
+        "restore"
+      ],
+      "restore": {
+        "path": "a.txt",
+        "kind": "modified",
+        "before": {
+          "bytes": 15,
+          "sha256": "268f8bb08ff374df19f63860e50ea18b832349e895341f6b2dd27e26dad0c2d9"
+        },
+        "after": {
+          "bytes": 5,
+          "sha256": "53dd5f4b25e5f226916dff10264af7da41c3fdc8ac9162ca6fae61e734e19d26"
+        },
+        "diff": "--- a/a.txt\n+++ b/a.txt\n@@ -1,1 +1,1 @@\n-newer user edit\n\\ No newline at end of file\n+DRAFT\n\\ No newline at end of file",
+        "truncated": false
+      }
+    }
+  ],
+  "stale": [
+    {
+      "choice": "keep",
+      "exit": 1,
+      "message": "File changed since review or incorrect review ID; review again"
+    },
+    {
+      "choice": "restore",
+      "exit": 1,
+      "message": "File changed since review or incorrect review ID; review again"
+    }
+  ],
+  "atChange": {
+    "head": "221bd87ae00d08bc1b3532cd5018a39ec64aaebf",
+    "index": "e542171a154a7df4c9b57553d4f60f6e34723c5330bf06e960c6c9ffbf79f7c2",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "newer user edit",
+    "b": "replacement after crash",
+    "c": "AI C",
+    "keep": "new unrelated draft"
+  },
+  "kept": {
+    "type": "session.apply-recovery",
+    "sessionId": "56cc32b4-84a6-4c4e-a906-ef447f26599d",
+    "commit": "564d52ca9a10455a7d460787b2169f60bfa6abb5",
+    "restored": [],
+    "conflicts": [
+      "b.txt"
+    ],
+    "resolutions": [
+      {
+        "path": "a.txt",
+        "choice": "keep",
+        "reviewId": "f9380cc62feb5b6fe72bfeaf206a98c276cc2610b2fdda49272bb595ae88ec3f",
+        "reviewedSha256": "268f8bb08ff374df19f63860e50ea18b832349e895341f6b2dd27e26dad0c2d9"
+      }
+    ]
+  },
+  "restored": {
+    "type": "session.apply-recovery",
+    "sessionId": "56cc32b4-84a6-4c4e-a906-ef447f26599d",
+    "commit": "564d52ca9a10455a7d460787b2169f60bfa6abb5",
+    "restored": [
+      "b.txt"
+    ],
+    "conflicts": [],
+    "resolutions": [
+      {
+        "path": "a.txt",
+        "choice": "keep",
+        "reviewId": "f9380cc62feb5b6fe72bfeaf206a98c276cc2610b2fdda49272bb595ae88ec3f",
+        "reviewedSha256": "268f8bb08ff374df19f63860e50ea18b832349e895341f6b2dd27e26dad0c2d9"
+      },
+      {
+        "path": "b.txt",
+        "choice": "restore",
+        "reviewId": "3f905097dca60fd577ba24656e438c5154017883ba874612606413d386e03527",
+        "reviewedSha256": "07b2ba146b3257d63f9305bfcb41bae8c0e34188f8e62e7db5f4f3d71af50884"
+      }
+    ]
+  },
+  "final": {
+    "head": "221bd87ae00d08bc1b3532cd5018a39ec64aaebf",
+    "index": "e542171a154a7df4c9b57553d4f60f6e34723c5330bf06e960c6c9ffbf79f7c2",
+    "staged": "STAGED",
+    "stagedB": "B_STAGED",
+    "a": "newer user edit",
+    "b": "B_WORKING_DRAFT",
+    "c": "AI C",
+    "keep": "new unrelated draft"
+  }
+}

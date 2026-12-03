@@ -1,0 +1,119 @@
+{
+  "live": true,
+  "root": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\producer-restart-live-wqjgfQ",
+  "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\producer-restart-live-wqjgfQ\\source",
+  "sessionId": "753611c8-6fe5-4636-889d-0f4662974577",
+  "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\producer-restart-live-wqjgfQ\\sessions\\753611c8-6fe5-4636-889d-0f4662974577",
+  "managerPid": 29576,
+  "managerExit": {
+    "code": null,
+    "signal": "SIGKILL"
+  },
+  "pending": {
+    "approvalId": "4367e77d-4b52-4c53-a1f2-a48fecb11185",
+    "actionId": "exec-39cbd182-e1db-43fa-8c8f-bc510a8c0a92",
+    "path": "remove.txt",
+    "status": "pending"
+  },
+  "producer": {
+    "version": 1,
+    "sessionId": "753611c8-6fe5-4636-889d-0f4662974577",
+    "name": "Global\\HookAI-1d1ac3b7-cef8-489d-817a-aed3120c8a13",
+    "helperSha256": "9a4e0cafce9adf449337eff578e80942e69fa577ec1098617d270c4e272f788b"
+  },
+  "connection": [
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "server/exit",
+      "confirmed": true
+    },
+    {
+      "method": "server/starting"
+    },
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.171.0-alpha.13.2 (Windows 10.0.26100; x86_64) dumb (hook_ai; 0.1.0)"
+    },
+    {
+      "method": "config/read",
+      "enabledMcpCount": 0
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-6.2-sol"
+    },
+    {
+      "method": "experimentalFeature/list",
+      "restricted": true
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a23576-c662-7b23-a788-528d9f33fe5f",
+      "sandbox": "readOnly",
+      "environmentCount": 0,
+      "instructionSourceCount": 0
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-38263b52-9acb-42e3-9a57-5421a834a8b7",
+      "success": true
+    }
+  ],
+  "restoreAttempts": [
+    {
+      "exit": 0,
+      "status": "restored"
+    }
+  ],
+  "restored": {
+    "sessionId": "753611c8-6fe5-4636-889d-0f4662974577",
+    "directory": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\producer-restart-live-wqjgfQ\\sessions\\753611c8-6fe5-4636-889d-0f4662974577",
+    "source": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\producer-restart-live-wqjgfQ\\source",
+    "workspace": "C:\\Users\\user\\AppData\\Local\\HookAI\\fixtures\\producer-restart-live-wqjgfQ\\sessions\\753611c8-6fe5-4636-889d-0f4662974577\\workspace",
+    "status": "restored",
+    "request": "Call controlled_file exactly twice, sequentially. First request operation write, path note.txt, content AI_BEFORE_MANAGER_CRASH. After that result request operation delete, path remove.txt, content an empty string. Wait for the deletion res",
+    "adapter": "codex",
+    "policyVersion": "file-policy/3",
+    "scope": {
+      "version": "scope/1",
+      "protectedPaths": [],
+      "excludePaths": []
+    },
+    "planId": "6641b4d2087a0fa6869300342a8705f8c7c0cce2b4e2b086ff37fe7c9c6f25dd",
+    "excludedPaths": [
+      ".git"
+    ],
+    "startedAt": "2026-12-02T06:34:54.576Z",
+    "updatedAt": "2026-12-02T06:34:57.033Z",
+    "errorCode": null,
+    "stopRequested": false
+  },
+  "approvalAfterRecovery": "cancelled",
+  "baselineSha256": "43126595d33078fb8685ad2f1d1c8e8bb1d4bef21eadd836a220a5691b4a162b",
+  "workspaceMatchesBaseline": true,
+  "before": {
+    "head": "4c3b9451bfdead44f82d5ef5500410b8e12432bf",
+    "indexSha256": "6367ccf45a5ea3c594092bbcde73e110c7d0da384c582ae0a4a1be2b2dc64125",
+    "stagedNote": "STAGED note.txt",
+    "stagedRemove": "STAGED remove.txt",
+    "workingNote": "USER NOTE DRAFT",
+    "workingRemove": "USER REMOVE DRAFT",
+    "untracked": "UNRELATED USER WORK"
+  },
+  "after": {
+    "head": "4c3b9451bfdead44f82d5ef5500410b8e12432bf",
+    "indexSha256": "6367ccf45a5ea3c594092bbcde73e110c7d0da384c582ae0a4a1be2b2dc64125",
+    "stagedNote": "STAGED note.txt",
+    "stagedRemove": "STAGED remove.txt",
+    "workingNote": "USER NOTE DRAFT",
+    "workingRemove": "USER REMOVE DRAFT",
+    "untracked": "UNRELATED USER WORK"
+  }
+}

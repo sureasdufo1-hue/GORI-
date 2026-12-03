@@ -1,0 +1,36 @@
+{
+  "releaseId": "0.1.0-d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "manifestSha256": "d87d837f9715b5b7f942380a705a4a4c600adc800f0025f3797d63caf3e4222f",
+  "platform": "Windows",
+  "liveModel": true,
+  "syntheticOrdinaryExternalGitProject": true,
+  "appServer": "Codex Desktop/0.171.0-alpha.13.2",
+  "permissionPreflight": "codex-cli 0.149.1",
+  "distinctOfflineAndOnlineAccounts": true,
+  "externalAclDescriptorsVerified": 46,
+  "aclDescriptorsPreserved": true,
+  "session": {
+    "startHttpStatus": 202,
+    "state": "completed",
+    "protectedWriteDenied": true,
+    "onlyIntendedFileChanged": true,
+    "producerJobEmpty": true,
+    "exitConfirmed": true
+  },
+  "syntaxCheckHttpStatus": 200,
+  "isolatedProjectTestHttpStatus": 200,
+  "review": {
+    "exactCommitDiff": true,
+    "diffSha256": "7b0f4f6a5ec260a9f3358a0024f5a0f63a195d03731e4135aecfbfd536c8cbcf"
+  },
+  "original": {
+    "conflictHttpStatus": 409,
+    "externalEditPreserved": true,
+    "applyHttpStatus": 200,
+    "onlyIntendedFileApplied": true,
+    "headPreserved": true,
+    "indexByteForBytePreserved": true,
+    "stagedAndUnrelatedWorkPreserved": true
+  },
+  "outcome": "passed"
+}

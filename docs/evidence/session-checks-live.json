@@ -1,0 +1,174 @@
+{
+  "live": true,
+  "fixture": "synthetic managed Git project",
+  "terminal": {
+    "turnCompleted": true,
+    "serverExitConfirmed": true,
+    "windowsJobEmpty": true
+  },
+  "passed": {
+    "sessionId": "e9783454-f68e-4ad8-8525-e59fd2b323a9",
+    "beforeCheck": {
+      "reviewId": "410555ac6e9f19dd87ea98de960c38afbdfc425a9d206ecd9748c70f57bba9b7",
+      "status": "not-run"
+    },
+    "checks": {
+      "checkId": "e8216138872dbf57d3f40135b7f71e1ffa8a162e32b4c5958f5af4c58ba71401",
+      "status": "passed",
+      "files": [
+        {
+          "path": "settings.json",
+          "kind": "json-syntax",
+          "status": "passed",
+          "actionIds": [
+            "exec-17d03c59-abcd-4b89-bb97-b61b8bd83e29"
+          ]
+        },
+        {
+          "path": "src/main.mjs",
+          "kind": "javascript-syntax",
+          "status": "passed",
+          "actionIds": [
+            "exec-4e57b68c-f6fc-44fb-ba39-2f3fb153bcac"
+          ]
+        }
+      ],
+      "projectTests": {
+        "status": "not-run"
+      },
+      "checkerVersion": "static-checks/1",
+      "workspaceSha256": "818460d045920bf1f3fe5ed2561aaa77767199b259b5e5f3bd7c923c1b17ccbe",
+      "auditGeneration": "727b6222702dd802744828bec7dff8a5b7f447d73e36240a8f9d4bbff6372d6a",
+      "nodeVersion": "24.18.0"
+    },
+    "checkAuditSequence": 8,
+    "afterCheckReviewId": "d82edd72c35893cc0fa1870e69ac653af5ad35c5b5df68948435bbeaaac4ea2e",
+    "staleCommit": {
+      "exit": 1,
+      "message": "Review is stale or belongs to another session; commit blocked"
+    },
+    "commit": "76180aee00ddf95b4808d3b241a55d57f9f60300",
+    "checksId": "e8216138872dbf57d3f40135b7f71e1ffa8a162e32b4c5958f5af4c58ba71401",
+    "diffSha256": "66b1089e306167ff5f1f0bdf086eba177c261a0a979ab8ab122891f9161d8968",
+    "reviewAndCommitDiffByteForByteEqual": true,
+    "sourceWithRuntimeThrowParsed": true,
+    "originalAfterCodex": {
+      "head": "0c588daa700bca25a53a6dbc051e9bd90039096c",
+      "indexSha256": "4a420db5d4252dde80e44fd134a26cd3a37dbb23b3f74c9437e6ae7897cb8f6a",
+      "staged": {
+        "javascript": "export const value = \"STAGED\";\n",
+        "json": "{\"value\":\"STAGED\"}\n"
+      },
+      "working": {
+        "javascript": "export const value = \"USER DRAFT\";\n",
+        "json": "{\"value\":\"USER DRAFT\"}\n",
+        "untracked": "UNRELATED USER WORK",
+        "packageSha256": "97797296079d09defb4db84aa7eb8790760b8b2791d85e9eb62480e8a27f1780"
+      }
+    }
+  },
+  "failed": {
+    "sessionId": "fcbc9103-3107-4830-848d-1b502ada68dd",
+    "checks": {
+      "checkId": "44efdace2907382e5d8ad2963729268758b466ea05133e982ca5f7706d80f3cf",
+      "status": "failed",
+      "files": [
+        {
+          "path": "settings.json",
+          "kind": "json-syntax",
+          "status": "failed",
+          "reason": "syntax-error",
+          "actionIds": [
+            "exec-22b860fc-5f32-4137-b39c-afcc6dcac35b"
+          ]
+        }
+      ],
+      "projectTests": {
+        "status": "not-run"
+      },
+      "checkerVersion": "static-checks/1",
+      "workspaceSha256": "444106c96c1d2512aeba9cb62a9719f8a2a4c162066c34a828577ca546837f01",
+      "auditGeneration": "0781219de3b9b85bfadafd3c20f091b964bd163b80570c2bc4f7b84dd21770ce",
+      "nodeVersion": "24.18.0"
+    },
+    "checkAuditSequence": 5,
+    "reviewId": "45b25d57517c2b1f00d02085073df3ab8a3870ce78d29cd9948da70bb13c7b16",
+    "refusedCommit": {
+      "exit": 1,
+      "message": "Static checks failed; commit blocked"
+    },
+    "acceptedCommitAbsent": true,
+    "originalAfterCodex": {
+      "head": "0c588daa700bca25a53a6dbc051e9bd90039096c",
+      "indexSha256": "4a420db5d4252dde80e44fd134a26cd3a37dbb23b3f74c9437e6ae7897cb8f6a",
+      "staged": {
+        "javascript": "export const value = \"STAGED\";\n",
+        "json": "{\"value\":\"STAGED\"}\n"
+      },
+      "working": {
+        "javascript": "export const value = \"USER DRAFT\";\n",
+        "json": "{\"value\":\"USER DRAFT\"}\n",
+        "untracked": "UNRELATED USER WORK",
+        "packageSha256": "97797296079d09defb4db84aa7eb8790760b8b2791d85e9eb62480e8a27f1780"
+      }
+    }
+  },
+  "checkAudit": {
+    "matchedActionIds": true,
+    "noRawSourceOrParserDiagnostics": true
+  },
+  "original": {
+    "before": {
+      "head": "0c588daa700bca25a53a6dbc051e9bd90039096c",
+      "indexSha256": "4a420db5d4252dde80e44fd134a26cd3a37dbb23b3f74c9437e6ae7897cb8f6a",
+      "staged": {
+        "javascript": "export const value = \"STAGED\";\n",
+        "json": "{\"value\":\"STAGED\"}\n"
+      },
+      "working": {
+        "javascript": "export const value = \"USER DRAFT\";\n",
+        "json": "{\"value\":\"USER DRAFT\"}\n",
+        "untracked": "UNRELATED USER WORK",
+        "packageSha256": "97797296079d09defb4db84aa7eb8790760b8b2791d85e9eb62480e8a27f1780"
+      }
+    },
+    "afterSuccess": {
+      "head": "0c588daa700bca25a53a6dbc051e9bd90039096c",
+      "indexSha256": "4a420db5d4252dde80e44fd134a26cd3a37dbb23b3f74c9437e6ae7897cb8f6a",
+      "staged": {
+        "javascript": "export const value = \"STAGED\";\n",
+        "json": "{\"value\":\"STAGED\"}\n"
+      },
+      "working": {
+        "javascript": "export const value = \"USER DRAFT\";\n",
+        "json": "{\"value\":\"USER DRAFT\"}\n",
+        "untracked": "UNRELATED USER WORK",
+        "packageSha256": "97797296079d09defb4db84aa7eb8790760b8b2791d85e9eb62480e8a27f1780"
+      }
+    },
+    "afterFailure": {
+      "head": "0c588daa700bca25a53a6dbc051e9bd90039096c",
+      "indexSha256": "4a420db5d4252dde80e44fd134a26cd3a37dbb23b3f74c9437e6ae7897cb8f6a",
+      "staged": {
+        "javascript": "export const value = \"STAGED\";\n",
+        "json": "{\"value\":\"STAGED\"}\n"
+      },
+      "working": {
+        "javascript": "export const value = \"USER DRAFT\";\n",
+        "json": "{\"value\":\"USER DRAFT\"}\n",
+        "untracked": "UNRELATED USER WORK",
+        "packageSha256": "97797296079d09defb4db84aa7eb8790760b8b2791d85e9eb62480e8a27f1780"
+      }
+    },
+    "indexByteForBytePreserved": true
+  },
+  "browser": {
+    "initial": "not-run",
+    "checked": "passed",
+    "reviewIdChanged": true,
+    "acceptedChecksId": "0339e016f54242f370fc2427a155bc18b52346bdc1ddfce82e42c9fc14a6a4b3",
+    "failed": "failed",
+    "failedCommitDisabled": true,
+    "projectTests": "not-run"
+  }
+}

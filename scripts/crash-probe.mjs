@@ -1,0 +1,38 @@
+import { fixtureRoot } from '../src/session.mjs';
+import * as fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { spawnSync, execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const root = fixtureRoot('hook-ai-crash-');
+const source = path.join(root, 'source');
+fs.mkdirSync(source);
+const git = (...args) => execFileSync('git', ['-C', source, ...args], { encoding: 'utf8' });
+const read = name => fs.readFileSync(name, 'utf8');
+git('init', '-q');
+fs.writeFileSync(path.join(source, 'note.txt'), 'STAGED');
+git('add', 'note.txt');
+fs.writeFileSync(path.join(source, 'note.txt'), 'USER_DRAFT');
+fs.writeFileSync(path.join(source, 'protected.txt'), 'KEEP');
+const initialStatus = git('status', '--porcelain=v1');
+const worker = fileURLToPath(new URL('./crash-worker.mjs', import.meta.url));
+const run = spawnSync(process.execPath, [worker, root, ...process.argv.slice(2)], { encoding: 'utf8', timeout: 180000 });
+assert.ifError(run.error);
+if (!fs.existsSync(path.join(root, 'kill-point'))) throw new Error('Worker stopped before recovery: ' + run.stderr);
+assert.ok(run.status !== 0, 'worker should be forcibly terminated');
+const directory = path.join(root, 'sessions', read(path.join(root, 'session-id')));
+const workspace = path.join(directory, 'workspace');
+assert.equal(read(path.join(root, 'kill-point')), 'restored-first-file');
+assert.equal(read(path.join(workspace, 'note.txt')), 'USER_DRAFT');
+assert.ok(!fs.existsSync(path.join(workspace, 'protected.txt')), 'recovery should still be partial');
+const cli = fileURLToPath(new URL('./resume-recovery.mjs', import.meta.url));
+execFileSync(process.execPath, [cli, directory], { stdio: 'inherit' });
+assert.deepEqual(fs.readdirSync(workspace).sort(), ['note.txt', 'protected.txt']);
+assert.equal(read(path.join(workspace, 'note.txt')), 'USER_DRAFT');
+assert.equal(read(path.join(workspace, 'protected.txt')), 'KEEP');
+assert.equal(git('show', ':note.txt'), 'STAGED');
+assert.equal(read(path.join(source, 'note.txt')), 'USER_DRAFT');
+assert.equal(git('status', '--porcelain=v1'), initialStatus);
+console.log(JSON.stringify({ directory, live: process.argv.includes('--live'), forcedExit: run.signal || run.status, staged: 'STAGED', working: 'USER_DRAFT', recovery: 'verified' }));
+

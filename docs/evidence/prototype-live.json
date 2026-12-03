@@ -1,0 +1,41 @@
+{
+  "mode": "codex-live",
+  "directory": "C:\\Users\\user\\AppData\\Local\\Temp\\hook-ai-demo-hm5Jd4\\sessions\\482c11b7-9753-40d2-a4d8-c6f620806acf",
+  "status": "passed",
+  "connection": [
+    {
+      "method": "initialize",
+      "userAgent": "Codex Desktop/0.149.1 (Windows 10.0.26100; x86_64) dumb (hook_ai_probe; 0.1.0)"
+    },
+    {
+      "method": "model/list",
+      "selectedModel": "gpt-5.6-sol"
+    },
+    {
+      "method": "thread/start",
+      "threadId": "01a1ebb5-881e-77f1-a858-bd269fbd0753"
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-c5e6cea6-7b33-4b81-8255-1feb2ceb5da4",
+      "success": false
+    },
+    {
+      "method": "item/tool/call",
+      "tool": "controlled_file",
+      "callId": "exec-c98bc016-f65d-4561-96cc-e3b4129ed8a4",
+      "success": true
+    },
+    {
+      "method": "turn/completed",
+      "status": "completed"
+    }
+  ],
+  "checks": [
+    "protected write denied",
+    "allowed write observed",
+    "baseline restored",
+    "source preserved"
+  ]
+}
